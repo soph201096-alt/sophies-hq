@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#9673C9"><meta name="app-version" content="2026-12-23-temp-storage-v2"><title>Chief of Staff</title><style>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#9673C9"><meta name="app-version" content="2026-12-23-routine-categories-v1"><title>Chief of Staff</title><style>
 :root{color-scheme:light;--purple:#9673C9;--dark:#7952B3;--bg:#EDE5F8;--soft:#F8F5FC;--border:#DCCDEB}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#25212B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main{max-width:1400px;margin:auto;padding:16px}header{background:var(--purple);color:white;text-align:center;border-radius:16px;padding:24px 12px}h1{margin:0;font-size:28px}h2{color:var(--dark);font-size:20px;margin:22px 0 14px}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.department{background:white;border:1px solid var(--border);border-radius:16px;min-height:130px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:inherit;font-weight:500;color:inherit;cursor:pointer;text-align:center;word-break:normal;overflow-wrap:normal;hyphens:none}.department:hover{background:var(--soft)}button:focus-visible,input:focus-visible{outline:3px solid var(--dark);outline-offset:2px}.icon{width:32px;height:32px;flex-shrink:0}.icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}hr{border:0;border-top:1px solid var(--border);margin:24px 0}.assistant{background:white;border:1px solid var(--border);border-radius:16px;padding:18px}.heading{display:flex;align-items:center;gap:10px}.heading h2{margin:0}.message{background:var(--soft);padding:16px;border-radius:12px;margin:18px 0 30px;line-height:1.5}form{display:flex;align-items:center;gap:10px}input{min-width:0;flex:1;border:1px solid var(--border);border-radius:25px;padding:13px;font-size:16px;background:white}.attach,.send{border:0;cursor:pointer;font-size:24px;flex-shrink:0}.attach{background:transparent;color:var(--dark);padding:8px}.send{border-radius:50%;background:var(--purple);color:#201333;width:44px;height:44px}@media(max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:750px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:550px){main{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.department{min-height:110px;font-size:14px}h1{font-size:25px}.assistant{padding:14px}}
 [hidden]{display:none!important}.login{max-width:440px;margin:24px auto;background:white;border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center}.auth-button{background:var(--dark);color:white;border:0;border-radius:12px;padding:14px 20px;font:inherit;cursor:pointer}.account{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;flex-wrap:wrap}.account span{overflow-wrap:anywhere}.status{line-height:1.5;overflow-wrap:anywhere}
 
@@ -53,6 +53,18 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 .po-routine-info{display:grid;gap:10px;border-top:1px solid var(--border);margin-top:14px;padding-top:18px;min-width:0}.po-routine-info h2{margin:0 0 3px;color:var(--dark);font-size:20px}.po-routine-info>button{justify-self:start}.po-routine-info p{margin:4px 0}.po-routine-info .record-card{min-width:0}
 
 .po-info-items{list-style:none;padding:0;margin:0;display:grid;gap:10px}.po-task.po-task-info{grid-template-columns:minmax(0,1fr) auto auto auto}.po-info-items li{padding:12px 14px;background:white;border:1px solid var(--border);border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Personal Routines category groups */
+.po-category{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:white;min-width:0}
+.po-category-toggle{display:flex;width:100%;align-items:center;gap:10px;padding:12px 14px;text-align:left;border:0;background:var(--soft);color:var(--dark);cursor:pointer;font:inherit;font-weight:700;min-height:46px}
+.po-category-title{flex:1;min-width:0;overflow-wrap:anywhere}
+.po-category-count{font-size:12px;font-weight:400;color:#71667f;white-space:nowrap}
+.po-category-arrow{flex:none;font-size:18px;line-height:1;color:var(--dark)}
+.po-category-toggle:focus-visible{outline:2px solid var(--dark);outline-offset:-3px}
+.po-category-body{display:grid;gap:10px;padding:10px;border-top:1px solid var(--border);min-width:0}
+.po-category-body[hidden]{display:none}
+.po-category-empty{margin:2px 0;color:#71667f;font-size:14px}
+@media(max-width:420px){.po-category-toggle{gap:6px;padding:10px}.po-category-body{padding:8px}.po-category-count{font-size:11px}}
 </style></head><body><main><header><a class="hq-home-link" href="https://soph201096-alt.github.io/sophies-hq/" aria-label="Back to Sophie's HQ" title="Back to Sophie's HQ"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z"/></svg></a><h1><button type="button" id="chief-home" aria-label="Chief of Staff — return to home screen">Chief of Staff</button></h1></header><section id="login" class="login"><h2>Welcome</h2><p>Sign in with your Google account to continue.</p><button id="sign-in" class="auth-button" disabled>Sign in with Google</button><p id="auth-status" class="status" role="status">Connecting to Firebase…</p></section><div id="private-app" hidden><div class="account"><span id="account-name"></span><button id="sign-out" class="auth-button">Sign out</button></div><div id="home-view"><section class="assistant po-board" aria-labelledby="po-board-title"><div class="po-board-head"><h2 id="po-board-title">Personal Noticeboard</h2><button id="po-add-notice" class="auth-button" type="button" disabled>+ Add</button><button id="po-refresh" class="nav-back" type="button" aria-label="Refresh notices">Refresh</button></div><div id="po-notices" class="po-notices"></div><p id="po-board-status" class="po-status" role="status"></p></section><section><h2>Staff</h2><div class="grid" id="staff"></div></section><hr><section><h2><button type="button" id="extra-heading" class="extra-heading">Extra Staff</button></h2><div class="grid" id="extra"></div></section><hr><section class="assistant"><div class="heading"><span class="icon" id="assistant-icon" style="color:#9673C9"></span><h2>Chief of Staff Assistant</h2></div><p>Use ChatGPT as your AI assistant without connecting a paid API. Your website records stay here unless you choose to copy and share them.</p><form id="message-form" class="nav-form"><label>What would you like help with?<textarea id="ai-home-text" rows="4" placeholder="Ask your Chief of Staff…"></textarea></label><button class="auth-button" type="submit">Copy question for ChatGPT</button></form><p id="ai-home-status" role="status"></p><p><a id="ai-home-link" class="nav-back" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a></p><details><summary>Set up my dedicated AI assistant</summary><p>Paste your private ChatGPT conversation or Dot address here. Save it once for this browser.</p><form id="ai-link-form" class="nav-form"><label>Private ChatGPT conversation or Dot address<input id="ai-link-input" type="url" autocomplete="off" placeholder="https://chatgpt.com/c/…"></label><button class="auth-button" type="submit">Save assistant link</button><button class="nav-back" id="ai-link-reset" type="button">Remove saved link</button></form><p id="ai-link-status" role="status"></p><p><a id="ai-backup-link" class="nav-back" target="_blank" rel="noopener noreferrer" hidden>Open original chat (backup) ↗</a></p><p>This link is stored on this browser only, not in the public website or database. New tabs open in your current browser unless your device redirects them to the app.</p></details><p>Paste your question into your Chief of Staff assistant. Attach photos or documents there if needed. Nothing is sent automatically.</p></section><section class="assistant" style="margin-top:16px"><h2>Sort with ChatGPT later</h2><p>Save thoughts, questions and things you want to sort out later. Nothing is sent to ChatGPT automatically.</p><form id="ai-later-form" class="nav-form"><label>Your note<textarea id="ai-later-text" rows="4" required maxlength="20000" placeholder="Anything you want to remember…"></textarea></label><button id="ai-later-save" class="auth-button" type="submit" disabled>Save for later</button><button id="ai-later-cancel" class="nav-back" type="button" hidden>Cancel edit</button></form><p id="ai-later-status" role="status"></p><h3>Saved for later</h3><div class="record-actions"><a id="ai-later-link" class="nav-back" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a></div><div id="ai-later-list" class="record-list"></div></section></div>
 <section id="new-view" class="nav-panel" hidden><button id="new-back" class="nav-back" type="button">← Back to Chief of Staff</button><div class="assistant"><h2 id="new-heading"></h2><p id="new-help"></p><form id="new-form" class="nav-form record-form"><div id="new-fields" class="nav-form"></div><button id="new-save" class="auth-button" type="submit">Save entry</button><button id="new-cancel" type="button" class="nav-back" hidden>Cancel edit</button></form><p id="new-status" role="status"></p><div id="new-calc"></div></div><div id="place-search-panel" class="assistant" style="margin-top:16px" hidden><div class="nav-form"><label>Search saved places<input id="place-search" type="search" placeholder="Search by title..." autocomplete="off"></label></div><p id="place-search-status" role="status"></p></div><div id="new-list"></div><div id="new-share" class="assistant" style="margin-top:16px"><h2>Create note to share</h2><div class="record-actions"><button id="new-all" class="nav-back">Select all</button><button id="new-none" class="nav-back">Deselect all</button><button id="new-make" class="auth-button">Create note</button></div><div class="nav-form"><label>Generated note<textarea id="new-note" rows="6"></textarea></label></div><button id="new-copy" class="nav-back">Copy note</button><button id="new-send" class="nav-back">Share note</button></div></section>
 <section id="others-view" class="nav-panel" hidden><button id="others-back" class="nav-back" type="button">← Back to Chief of Staff</button><div class="assistant"><h2>For Others</h2><div class="grid" id="others-teams"></div></div></section><section id="flex-view" class="nav-panel" hidden>
@@ -660,8 +672,9 @@ try {
  for(const id of ['calendar-back','email-back','rem-back','bank-back','records-back'])$(id).addEventListener('click',e=>{if(staffNoteBusy){e.preventDefault();e.stopImmediatePropagation();alert('Please wait for the current action to finish.')}else if(staffNoteDraft()&&!confirm('Return without saving your current note?')){e.preventDefault();e.stopImmediatePropagation()}},true);
  // Personal organisation uses the existing owner-only notes collection, isolated from Notes Staff.
  const poRef=doc(col('note'),'personal-organisation-v1'),poType='personal-organisation-v1';
- const poBlank=()=>({rev:0,notices:[],sections:[],plans:[],routineInfoSections:[],routineInfoLists:[],tempSections:[],tempInfoLists:[]});
+ const poBlank=()=>({rev:0,notices:[],sections:[],plans:[],routineInfoSections:[],routineInfoLists:[],tempSections:[],tempInfoLists:[],routineCategories:[]});
  let poData=poBlank(),poReady=false,poBusy=false,poEpoch=0,poPage='',poSection='',poRoutine='',poEditing=false,poRoutineGroup='sections',poInfoList='';
+ const poCategoryClosed=new Set();
  const poUID=()=>crypto.randomUUID(),poClone=x=>JSON.parse(JSON.stringify(x));
  const poEl=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
  const poButton=(text,fn,primary=false)=>{const b=poEl('button',text,primary?'auth-button':'nav-back');b.type='button';b.disabled=poBusy;b.onclick=fn;return b};
@@ -675,7 +688,10 @@ try {
    section.routines.map(r=>({id:'legacy-routine-'+section.id+'-'+r.id,title:section.title+' — '+r.title,items:r.items.map(i=>({id:i.id,text:i.text}))})):
    [{id:'legacy-section-'+section.id,title:section.title,items:[]}]);
  }
- if(!Array.isArray(d.routineInfoLists))throw Error('Saved Routine Info lists could not be read.');for(const k of ['tempSections','tempInfoLists']){if(d[k]===undefined)d[k]=[];if(!Array.isArray(d[k]))throw Error('Saved Temp Storage could not be read.')}return d;}
+ if(!Array.isArray(d.routineInfoLists))throw Error('Saved Routine Info lists could not be read.');for(const k of ['tempSections','tempInfoLists']){if(d[k]===undefined)d[k]=[];if(!Array.isArray(d[k]))throw Error('Saved Temp Storage could not be read.')}
+ if(d.routineCategories===undefined)d.routineCategories=[];
+ if(!Array.isArray(d.routineCategories)||!d.routineCategories.every(c=>c&&typeof c.id==='string'&&c.id&&typeof c.title==='string'&&c.title.trim())||new Set(d.routineCategories.map(c=>c.id)).size!==d.routineCategories.length)throw Error('Saved routine categories could not be read.');
+ return d;}
  async function poLoad(){if(!permitted()||poBusy||poEditing)return;const g=++poEpoch;poReady=false;poRender();poStatus('Loading saved entries…');try{const d=poDecode(await getDocFromServer(poRef));if(g!==poEpoch||!permitted())return;poData=d;poReady=true;poRender();poStatus('')}catch(e){if(g===poEpoch){poStatus('Could not load saved entries. Refresh to try again.');}}}
  async function poWrite(change,after=()=>{}){if(!poReady||poBusy||!permitted())return;const g=poEpoch,rev=poData.rev;poBusy=true;poStatus('Saving…');$('po-edit-save').disabled=true;try{const next=await runTransaction(db,async tx=>{if(!permitted())throw Error('Sign in again.');const snapshot=await tx.get(poRef),d=poDecode(snapshot);if(d.rev!==rev)throw Error('Conflict');change(d);d.rev++;const body=JSON.stringify(d);if(new TextEncoder().encode(body).length>850000)throw Error('Storage limit');tx.set(poRef,{extraKind:poType,title:'Personal organisation',body,updatedAt:serverTimestamp(),...(snapshot.exists()?{}:{createdAt:serverTimestamp()})},{merge:true});return d});if(g!==poEpoch||!permitted())return;poData=next;poBusy=false;after();poRender();poStatus('Saved.')}catch(e){if(g===poEpoch){poBusy=false;poStatus(e.message==='Conflict'?'Another device changed this data. Cancel any edit and refresh before trying again.':e.message==='Week already exists'?'A plan for that week already exists.':e.message==='Storage limit'?'Storage limit reached. Delete unneeded entries before adding more.':'Could not save. Please try again.');poRender();}}finally{if(g===poEpoch){poBusy=false;$('po-edit-save').disabled=false;}}}
  function poEdit(title,build,save){if(!poReady||poBusy||!permitted())return;poEditing=true;$('po-edit-title').textContent=title;const form=$('po-edit-fields');form.replaceChildren();const get=build(form);$('po-edit-status').textContent='';$('po-edit-save').onclick=()=>{try{const value=get();poWrite(d=>save(d,value),()=>poCloseEdit())}catch(e){$('po-edit-status').textContent=e.message}};$('po-editor').showModal();}
@@ -696,7 +712,79 @@ try {
  function poHome(){if(poBusy)return;if(poTempRoute){poOpen('temp-home');return;}poPage='';poSection='';poRoutine='';poRoutineGroup='sections';poInfoList='';poCloseEdit();$('po-view').hidden=true;homeView.hidden=false;window.scrollTo(0,0);poRender()}
  function poBack(){if(poBusy)return;if(poInfoList){poInfoList='';poRender();window.scrollTo(0,0);return;}if(poRoutine){poRoutine='';poRender()}else if(poSection){poSection='';poRender()}else if(poPage==='temp-home'){if(!poBusy)location.href='https://soph201096-alt.github.io/sophies-hq/'}else poHome()}
  $('po-back').onclick=poBack;$('po-page-refresh').onclick=poLoad;
- function poSectionEdit(s,group=poRoutineGroup){poEdit(s?'Edit section':'Create section',f=>{const [l,i]=poInput('Section name',s?.title);f.append(l);return()=>poRequire(i.value)},(d,v)=>{const list=poSections(d,group);if(s)list.find(x=>x.id===s.id).title=v;else list.push({id:poUID(),title:v,routines:[]})})}
+ // Categories group Personal Routines only. The existing section/routine IDs, items and check states stay intact.
+ const poCategoryOf=(d,s)=>d.routineCategories.some(c=>c.id===s.categoryId)?s.categoryId:'';
+ const poCategorySections=(d,id)=>d.sections.filter(s=>poCategoryOf(d,s)===id);
+ function poCategoryName(v,id=''){
+  const name=poRequire(v);
+  if(name.toLowerCase()==='uncategorised'||poData.routineCategories.some(c=>c.id!==id&&c.title.trim().toLowerCase()===name.toLowerCase()))throw Error('Choose a different category name.');
+  return name;
+ }
+ function poCategorySelect(current=''){
+  const label=poEl('label','Category'),select=poEl('select');
+  for(const c of [{id:'',title:'Uncategorised'},...poData.routineCategories]){const opt=poEl('option',c.title);opt.value=c.id;select.append(opt);}
+  select.value=current;label.append(select);return [label,select];
+ }
+ function poAssignCategory(d,section,id){
+  if(id&&!d.routineCategories.some(c=>c.id===id))throw Error('Category removed');
+  const previous=poCategoryOf(d,section);
+  if(id)section.categoryId=id;else delete section.categoryId;
+  if(previous!==id){poRemove(d.sections,section.id);d.sections.push(section);}
+ }
+ function poCategoryEdit(c){
+  poEdit(c?'Edit category':'Create category',f=>{const [l,i]=poInput('Category name',c?.title);f.append(l);return()=>poCategoryName(i.value,c?.id)},(d,v)=>{
+   if(c){const row=d.routineCategories.find(x=>x.id===c.id);if(!row)throw Error('Removed');row.title=v;}
+   else d.routineCategories.push({id:poUID(),title:v});
+  });
+ }
+ function poCategoryDelete(c){
+  if(!confirm('Delete this category? Its sections and all their routines will be moved to Uncategorised, not deleted.'))return;
+  poWrite(d=>{for(const section of d.sections)if(section.categoryId===c.id)delete section.categoryId;poRemove(d.routineCategories,c.id)},()=>{poCategoryClosed.delete(c.id);poCategoryClosed.delete('')});
+ }
+ function poSectionEdit(s,group=poRoutineGroup){
+  if(group!=='sections'){poEdit(s?'Edit section':'Create section',f=>{const [l,i]=poInput('Section name',s?.title);f.append(l);return()=>poRequire(i.value)},(d,v)=>{const list=poSections(d,group);if(s)list.find(x=>x.id===s.id).title=v;else list.push({id:poUID(),title:v,routines:[]})});return;}
+  poEdit(s?'Edit section':'Create section',f=>{const [l,i]=poInput('Section name',s?.title),[cl,category]=poCategorySelect(s?poCategoryOf(poData,s):'');f.append(l,cl);return()=>{const title=poRequire(i.value),categoryId=category.value;poCategoryClosed.delete(categoryId);return {title,categoryId}}},(d,v)=>{
+   if(s){const section=d.sections.find(x=>x.id===s.id);if(!section)throw Error('Removed');section.title=v.title;poAssignCategory(d,section,v.categoryId);}
+   else {if(v.categoryId&&!d.routineCategories.some(c=>c.id===v.categoryId))throw Error('Category removed');d.sections.push({id:poUID(),title:v.title,routines:[],...(v.categoryId?{categoryId:v.categoryId}:{})});}
+  });
+ }
+ function poSectionMoveCategory(section){
+  poEdit('Move to category',f=>{const [l,select]=poCategorySelect(poCategoryOf(poData,section));f.append(l);return()=>{poCategoryClosed.delete(select.value);return select.value}},(d,id)=>{
+   const row=d.sections.find(x=>x.id===section.id);if(!row)throw Error('Removed');poAssignCategory(d,row,id);
+  });
+ }
+ function poCategoryReorderSection(d,id,dir){
+  const row=d.sections.find(s=>s.id===id);if(!row)throw Error('Removed');
+  const members=poCategorySections(d,poCategoryOf(d,row)),i=members.findIndex(s=>s.id===id),other=members[i+dir];
+  if(!other)return;
+  const a=d.sections.findIndex(s=>s.id===id),b=d.sections.findIndex(s=>s.id===other.id);
+  [d.sections[a],d.sections[b]]=[d.sections[b],d.sections[a]];
+ }
+ function poCategorySectionMoveButtons(list,id){
+  const i=list.findIndex(s=>s.id===id),up=poButton('↑',()=>poWrite(d=>poCategoryReorderSection(d,id,-1))),down=poButton('↓',()=>poWrite(d=>poCategoryReorderSection(d,id,1)));
+  up.disabled=poBusy||i===0;down.disabled=poBusy||i===list.length-1;
+  up.setAttribute('aria-label','Move section up within category');down.setAttribute('aria-label','Move section down within category');return [up,down];
+ }
+ function poRenderCategorisedSections(root){
+  root.append(poActions(poButton('+ Create category',()=>poCategoryEdit(),true),poButton('+ Create section',()=>poSectionEdit(undefined,'sections'),true)));
+  // The built-in Uncategorised group is always present and cannot be renamed or deleted.
+  for(const category of [...poData.routineCategories,{id:'',title:'Uncategorised'}]){
+   const id=category.id,list=poCategorySections(poData,id),group=poEl('section',undefined,'po-category'),head=poEl('button',undefined,'po-category-toggle'),title=poEl('span',category.title,'po-category-title'),count=poEl('span',list.length+' '+(list.length===1?'section':'sections'),'po-category-count'),arrow=poEl('span',undefined,'po-category-arrow'),body=poEl('div',undefined,'po-category-body');
+   head.type='button';arrow.setAttribute('aria-hidden','true');body.id='po-category-'+(id||'uncategorised');head.setAttribute('aria-controls',body.id);
+   const refresh=()=>{const opened=!poCategoryClosed.has(id);head.setAttribute('aria-expanded',String(opened));arrow.textContent=opened?'▾':'▸';body.hidden=!opened;};
+   head.append(title,count,arrow);head.onclick=()=>{if(poCategoryClosed.has(id))poCategoryClosed.delete(id);else poCategoryClosed.add(id);refresh();};refresh();
+   if(id)body.append(poActions(...poMoveButtons(poData.routineCategories,id,d=>d.routineCategories),poButton('Edit category',()=>poCategoryEdit(category)),poButton('Delete category',()=>poCategoryDelete(category))));
+   for(const x of list){const c=poCard(x.title);
+    c.append(poActions(poButton('Open',()=>{poRoutineGroup='sections';poSection=x.id;poRoutine='';poRender();window.scrollTo(0,0)},true),
+     ...poCategorySectionMoveButtons(list,x.id),poButton('Edit',()=>poSectionEdit(x,'sections')),poButton('Move category',()=>poSectionMoveCategory(x)),
+     poButton('Delete',()=>{if(confirm('Delete this section and all its routines?'))poWrite(d=>poRemove(d.sections,x.id))})));
+    body.append(c);
+   }
+   if(!list.length)body.append(poEl('p','No sections yet.','po-category-empty'));
+   group.append(head,body);root.append(group);
+  }
+ }
+
  function poRoutineEdit(r,info=false){const sectionId=poSection,group=poRoutineGroup,page=poPage;poEdit(info?(r?'Edit list':'Create list'):(r?'Edit routine':'Create routine'),f=>{const [l,title]=poInput(info?'List name':'Routine name',r?.title);f.append(l);const draft=poClone(r?.items||[]),add=poEl('form',undefined,'po-add'),input=poEl('input'),list=poEl('div',undefined,'po-task-editor');input.placeholder='Add item…';input.maxLength=500;input.setAttribute('aria-label','Add item');const b=poEl('button','Add','auth-button');b.type='submit';add.append(input,b);f.append(add,list);function draw(){list.replaceChildren();draft.forEach((item,i)=>{const row=poEl('div',undefined,info?'po-task po-task-info':'po-task'),num=poEl('span',(i+1)+'.'),text=poEl('input');text.value=item.text;text.maxLength=500;text.setAttribute('aria-label','Item '+(i+1));text.oninput=()=>item.text=text.value;const u=poButton('↑',()=>{if(i>0){poMove(draft,item.id,-1);draw()}}),d=poButton('↓',()=>{if(i<draft.length-1){poMove(draft,item.id,1);draw()}});u.disabled=!i;d.disabled=i===draft.length-1;if(!info)row.append(num);row.append(text,u,d,poButton('Delete',()=>{poRemove(draft,item.id);draw()}));list.append(row)})}add.onsubmit=e=>{e.preventDefault();const v=input.value.trim();if(v){draft.push({id:poUID(),text:v,...(info?{}:{done:false})});input.value='';draw();input.focus()}};draw();const id=r?.id||poUID();return()=>{const name=poRequire(title.value),pending=input.value.trim();if(pending){draft.push({id:poUID(),text:pending,...(info?{}:{done:false})});input.value='';draw()}return {id,title:name,items:draft.map(x=>info?{id:x.id,text:poRequire(x.text)}:({...x,text:poRequire(x.text)}))}}},(d,v)=>{const a=info?poInfoLists(d,page):poSections(d,group).find(x=>x.id===sectionId).routines;if(r)a[a.findIndex(x=>x.id===r.id)]=v;else a.push(v)})}
  const poDate=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
  function poNextMonday(){const d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));return poDate(d)}
@@ -708,6 +796,7 @@ try {
   poWrite(d=>{const entry=d[from].find(x=>x.id===id);if(!entry||d[to].some(x=>x.id===id))throw Error('Transfer conflict');d[to].push(entry);poRemove(d[from],id)},()=>{poSection='';poRoutine='';poInfoList='';poRoutineGroup='sections'});
  }
  function poRenderSectionGroup(root,group){
+  if(group==='sections'){poRenderCategorisedSections(root);return;}
   const list=poSections(poData,group);
   root.append(poButton('+ Create section',()=>poSectionEdit(undefined,group),true));
   for(const x of list){const c=poCard(x.title);
@@ -744,7 +833,7 @@ try {
   const info=poEl('section',undefined,'po-routine-info');info.setAttribute('aria-labelledby','po-routine-info-title');const title=poEl('h2','Routine Info');title.id='po-routine-info-title';info.append(title);poRenderInfo(info);root.append(info);return}
  if(!r){poRoutine='';heading.textContent=s.title;root.append(poButton('+ Create routine',()=>poRoutineEdit(),true));for(const x of s.routines){const c=poCard(x.title);c.append(poActions(poButton('Open',()=>{poRoutine=x.id;poRender();window.scrollTo(0,0)},true),...poMoveButtons(s.routines,x.id,d=>poSec(d).routines),poButton('Edit',()=>poRoutineEdit(x)),poButton('Delete',()=>{if(confirm('Delete this routine?'))poWrite(d=>poRemove(poSec(d).routines,x.id))})));root.append(c)}if(!s.routines.length)root.append(poEl('p','No routines yet.'));return}
  heading.textContent=r.title;root.append(poEl('p',r.items.filter(x=>x.done).length+' out of '+r.items.length+' completed'));r.items.forEach((x,i)=>{const row=poEl('label',undefined,'po-check'),n=poEl('span',(i+1)+'.','po-num'),t=poEl('span',x.text,x.done?'po-checked':''),c=poEl('input');c.type='checkbox';c.checked=x.done;c.disabled=poBusy;c.setAttribute('aria-label','Complete item '+(i+1));c.onchange=()=>{const done=c.checked;poWrite(d=>{poRun(d).items.find(y=>y.id===x.id).done=done})};row.append(n,t,c);root.append(row)});const all=r.items.length>0&&r.items.every(x=>x.done);if(all)root.append(poEl('p','Routine completed!'));const reset=poButton('Clear all checks',()=>poWrite(d=>poRun(d).items.forEach(x=>x.done=false)),true);reset.disabled=!r.items.some(x=>x.done)||poBusy;root.append(poActions(reset,poButton('Edit routine',()=>poRoutineEdit(r))))}
- function poSignout(){++poEpoch;poReady=false;poBusy=false;poData=poBlank();poPage='';poSection='';poRoutine='';poRoutineGroup='sections';poInfoList='';poCloseEdit();$('po-view').hidden=true;poRender();poStatus('')}
+ function poSignout(){poCategoryClosed.clear();++poEpoch;poReady=false;poBusy=false;poData=poBlank();poPage='';poSection='';poRoutine='';poRoutineGroup='sections';poInfoList='';poCloseEdit();$('po-view').hidden=true;poRender();poStatus('')}
  document.addEventListener('open-personal-routines',()=>poOpen('routines'));document.addEventListener('open-weekly-planning',()=>poOpen('planning'));
  window.addEventListener('focus',()=>{if(permitted()&&!poEditing&&!poBusy&&new URLSearchParams(location.search).get('area')!=='archive'&&(!homeView.hidden||!$('po-view').hidden))poLoad()});
 
