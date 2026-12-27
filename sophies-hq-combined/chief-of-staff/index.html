@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#9673C9"><meta name="app-version" content="2026-12-26-reading-staff-v10"><title>Chief of Staff</title><style>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#9673C9"><meta name="app-version" content="2026-12-27-recipes-v1"><title>Chief of Staff</title><style>
 :root{color-scheme:light;--purple:#9673C9;--dark:#7952B3;--bg:#EDE5F8;--soft:#F8F5FC;--border:#DCCDEB}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#25212B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main{max-width:1400px;margin:auto;padding:16px}header{background:var(--purple);color:white;text-align:center;border-radius:16px;padding:24px 12px}h1{margin:0;font-size:28px}h2{color:var(--dark);font-size:20px;margin:22px 0 14px}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.department{background:white;border:1px solid var(--border);border-radius:16px;min-height:130px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:inherit;font-weight:500;color:inherit;cursor:pointer;text-align:center;word-break:normal;overflow-wrap:normal;hyphens:none}.department:hover{background:var(--soft)}button:focus-visible,input:focus-visible{outline:3px solid var(--dark);outline-offset:2px}.icon{width:32px;height:32px;flex-shrink:0}.icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}hr{border:0;border-top:1px solid var(--border);margin:24px 0}.assistant{background:white;border:1px solid var(--border);border-radius:16px;padding:18px}.heading{display:flex;align-items:center;gap:10px}.heading h2{margin:0}.message{background:var(--soft);padding:16px;border-radius:12px;margin:18px 0 30px;line-height:1.5}form{display:flex;align-items:center;gap:10px}input{min-width:0;flex:1;border:1px solid var(--border);border-radius:25px;padding:13px;font-size:16px;background:white}.attach,.send{border:0;cursor:pointer;font-size:24px;flex-shrink:0}.attach{background:transparent;color:var(--dark);padding:8px}.send{border-radius:50%;background:var(--purple);color:#201333;width:44px;height:44px}@media(max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:750px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:550px){main{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.department{min-height:110px;font-size:14px}h1{font-size:25px}.assistant{padding:14px}}
 [hidden]{display:none!important}.login{max-width:440px;margin:24px auto;background:white;border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center}.auth-button{background:var(--dark);color:white;border:0;border-radius:12px;padding:14px 20px;font:inherit;cursor:pointer}.account{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;flex-wrap:wrap}.account span{overflow-wrap:anywhere}.status{line-height:1.5;overflow-wrap:anywhere}
 
@@ -120,6 +120,37 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 #reading-editor .reading-danger{color:white;background:#a12b2b;border-color:#a12b2b}
 #reading-editor[data-closing] .reading-danger{opacity:.6}
 
+/* Recipes — separate, owner-only Extra Staff page */
+.recipes-panel{max-width:900px}
+.recipes-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.recipes-header h2{margin:0;flex:1;min-width:0;overflow-wrap:anywhere;font-size:24px}
+.recipes-header .nav-back{margin:0}
+.recipes-status{margin:0 0 12px;color:var(--dark);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.recipes-status:empty{display:none}
+.recipes-sections,.recipes-list{display:grid;gap:10px}
+.recipes-row{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:62px;border:1px solid var(--border);border-radius:14px;background:white;padding:15px 18px;color:inherit;font:inherit;font-weight:600;cursor:pointer;overflow-wrap:anywhere}
+.recipes-row:hover{background:var(--soft)}
+.recipes-row .recipes-arrow{margin-left:auto;font-size:22px;color:var(--dark);flex-shrink:0}
+.recipes-row .recipes-marker{width:9px;height:32px;border-radius:8px;background:var(--dark);flex-shrink:0}
+.recipes-list{margin-top:14px}
+.recipes-list .recipes-row{background:var(--soft);min-height:52px}
+.recipes-list .recipes-row:hover{background:var(--bg)}
+.recipes-toolbar{display:flex;justify-content:flex-start;gap:14px;flex-wrap:wrap}
+.recipes-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:15px;border-bottom:1px solid var(--border);margin-bottom:18px}
+.recipes-detail-head h3{font-size:24px;margin:0;line-height:1.35;overflow-wrap:anywhere;color:var(--dark);flex:1;min-width:180px}
+.recipes-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.recipes-columns:has(.recipes-block[hidden]){grid-template-columns:minmax(0,1fr)}
+.recipes-block{min-width:0;overflow-wrap:anywhere;margin-bottom:18px}
+.recipes-block h4{font-size:18px;color:var(--dark);margin:0 0 10px}
+.recipes-block ul,.recipes-block ol{padding-left:25px;margin:0;line-height:1.65;white-space:pre-wrap}
+.recipes-block ul li{margin:4px 0}
+.recipes-block ol li{padding-left:5px;margin:0 0 12px}
+.recipes-block p{white-space:pre-wrap;margin:0}
+.recipes-detail .recipes-block:last-child{margin-bottom:0}
+.recipes-delete{color:#a12b45;border-color:#e7bbc7}
+.recipes-panel button:disabled{opacity:.55;cursor:default}
+#recipes-form textarea{resize:vertical;min-height:90px}
+@media(max-width:560px){.recipes-header h2{font-size:21px}.recipes-columns{grid-template-columns:minmax(0,1fr);gap:12px}.recipes-detail-head h3{font-size:22px;min-width:0;flex-basis:100%}.recipes-row{padding:14px}.recipes-detail{padding:14px}}
 </style></head><body><main><header><a class="hq-home-link" href="https://soph201096-alt.github.io/sophies-hq/" aria-label="Back to Sophie's HQ" title="Back to Sophie's HQ"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z"/></svg></a><h1><button type="button" id="chief-home" aria-label="Chief of Staff — return to home screen">Chief of Staff</button></h1></header><section id="login" class="login"><h2>Welcome</h2><p>Sign in with your Google account to continue.</p><button id="sign-in" class="auth-button" disabled>Sign in with Google</button><p id="auth-status" class="status" role="status">Connecting to Firebase…</p></section><div id="private-app" hidden><div class="account"><span id="account-name"></span><button id="sign-out" class="auth-button">Sign out</button></div><div id="home-view"><section class="assistant po-board" aria-labelledby="po-board-title"><div class="po-board-head"><h2 id="po-board-title">Personal Noticeboard</h2><button id="po-add-notice" class="auth-button" type="button" disabled>+ Add</button><button id="po-refresh" class="nav-back" type="button" aria-label="Refresh notices">Refresh</button></div><div id="po-notices" class="po-notices"></div><p id="po-board-status" class="po-status" role="status"></p></section><section><h2>Staff</h2><div class="grid" id="staff"></div></section><hr><section><h2><button type="button" id="extra-heading" class="extra-heading">Extra Staff</button></h2><div class="grid" id="extra"></div></section><hr><section class="assistant"><div class="heading"><span class="icon" id="assistant-icon" style="color:#9673C9"></span><h2>Chief of Staff Assistant</h2></div><p>Use ChatGPT as your AI assistant without connecting a paid API. Your website records stay here unless you choose to copy and share them.</p><form id="message-form" class="nav-form"><label>What would you like help with?<textarea id="ai-home-text" rows="4" placeholder="Ask your Chief of Staff…"></textarea></label><button class="auth-button" type="submit">Copy question for ChatGPT</button></form><p id="ai-home-status" role="status"></p><p><a id="ai-home-link" class="nav-back" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a></p><details><summary>Set up my dedicated AI assistant</summary><p>Paste your private ChatGPT conversation or Dot address here. Save it once for this browser.</p><form id="ai-link-form" class="nav-form"><label>Private ChatGPT conversation or Dot address<input id="ai-link-input" type="url" autocomplete="off" placeholder="https://chatgpt.com/c/…"></label><button class="auth-button" type="submit">Save assistant link</button><button class="nav-back" id="ai-link-reset" type="button">Remove saved link</button></form><p id="ai-link-status" role="status"></p><p><a id="ai-backup-link" class="nav-back" target="_blank" rel="noopener noreferrer" hidden>Open original chat (backup) ↗</a></p><p>This link is stored on this browser only, not in the public website or database. New tabs open in your current browser unless your device redirects them to the app.</p></details><p>Paste your question into your Chief of Staff assistant. Attach photos or documents there if needed. Nothing is sent automatically.</p></section><section class="assistant" style="margin-top:16px"><h2>Sort with ChatGPT later</h2><p>Save thoughts, questions and things you want to sort out later. Nothing is sent to ChatGPT automatically.</p><form id="ai-later-form" class="nav-form"><label>Your note<textarea id="ai-later-text" rows="4" required maxlength="20000" placeholder="Anything you want to remember…"></textarea></label><button id="ai-later-save" class="auth-button" type="submit" disabled>Save for later</button><button id="ai-later-cancel" class="nav-back" type="button" hidden>Cancel edit</button></form><p id="ai-later-status" role="status"></p><h3>Saved for later</h3><div class="record-actions"><a id="ai-later-link" class="nav-back" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a></div><div id="ai-later-list" class="record-list"></div></section></div>
 <section id="new-view" class="nav-panel" hidden><button id="new-back" class="nav-back" type="button">← Back to Chief of Staff</button><div class="assistant"><h2 id="new-heading"></h2><p id="new-help"></p><form id="new-form" class="nav-form record-form"><div id="new-fields" class="nav-form"></div><button id="new-save" class="auth-button" type="submit">Save entry</button><button id="new-cancel" type="button" class="nav-back" hidden>Cancel edit</button></form><p id="new-status" role="status"></p><div id="new-calc"></div></div><div id="place-search-panel" class="assistant" style="margin-top:16px" hidden><div class="nav-form"><label>Search saved places<input id="place-search" type="search" placeholder="Search by title..." autocomplete="off"></label></div><p id="place-search-status" role="status"></p></div><div id="new-list"></div><div id="new-share" class="assistant" style="margin-top:16px"><h2>Create note to share</h2><div class="record-actions"><button id="new-all" class="nav-back">Select all</button><button id="new-none" class="nav-back">Deselect all</button><button id="new-make" class="auth-button">Create note</button></div><div class="nav-form"><label>Generated note<textarea id="new-note" rows="6"></textarea></label></div><button id="new-copy" class="nav-back">Copy note</button><button id="new-send" class="nav-back">Share note</button></div></section>
 <section id="others-view" class="nav-panel" hidden><button id="others-back" class="nav-back" type="button">← Back to Chief of Staff</button><div class="assistant"><h2>For Others</h2><div class="grid" id="others-teams"></div></div></section><section id="flex-view" class="nav-panel" hidden>
@@ -143,7 +174,43 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 </section><section id="daniel-view" class="nav-panel" hidden><button id="daniel-back" class="nav-back">← Back to Sophie's HQ</button><div class="assistant" style="margin-top:16px"><h2>Notes for later</h2><form id="dan-later-form" class="nav-form record-form"><label>Your note<textarea id="dan-later-text" required maxlength="20000"></textarea></label><button id="dan-later-save" class="auth-button" disabled>Save for later</button><button id="dan-later-cancel" class="nav-back" type="button" hidden>Cancel edit</button></form><p id="dan-later-status" role="status"></p><div id="dan-later-list" class="record-list"></div></div>
 <div class="assistant" style="margin-top:16px"><h2>Photos and screenshots for later</h2><p>Photos are stored on this browser only, not synced. Download originals before clearing browser data. Anyone with access to stored browser data may be able to access them. Upload to Box or ChatGPT yourself.</p><form id="dp-form" class="nav-form"><label>Choose photos<input id="dp-files" type="file" accept="image/*" multiple required></label><button id="dp-save" class="auth-button" disabled>Save photos</button></form><p id="dp-status" role="status"></p><div id="dp-list" class="record-list"></div></div>
 <div class="assistant"><h2>Archive</h2><p><button type="button" class="nav-back" id="archive-drive">Open Google Drive folder ↗</button></p><label>Upload files to Sort<input type="file" id="archive-files" multiple></label><button type="button" class="auth-button" id="archive-upload">Upload to Sort</button><p id="archive-status" role="status"></p><div style="border-top:1px solid var(--border);margin-top:18px;padding-top:18px"><h3>Create temporary folder</h3><p>Group related files inside Sort for later organisation.</p><button type="button" class="auth-button" id="archive-folder-open">Create folder and upload files</button></div></div>
-<div class="assistant" style="margin-top:16px"><h2>Save a note to Sort</h2><p>Type or paste a note to create a separate Google Doc in your Sort folder. No copy is saved on this website.</p><form id="sort-note-form" class="nav-form record-form"><label>Title<input id="sort-note-title" required maxlength="200"></label><label>Note<textarea id="sort-note-body" required maxlength="20000" rows="7"></textarea></label><button id="sort-note-save" class="auth-button">Save to Sort</button></form><p id="sort-note-status" role="status"></p><a id="sort-note-link" class="nav-back" target="_blank" rel="noopener noreferrer" hidden>Open saved Google Doc ↗</a></div></section><section id="reading-view" class="nav-panel" hidden aria-labelledby="reading-heading-title">
+<div class="assistant" style="margin-top:16px"><h2>Save a note to Sort</h2><p>Type or paste a note to create a separate Google Doc in your Sort folder. No copy is saved on this website.</p><form id="sort-note-form" class="nav-form record-form"><label>Title<input id="sort-note-title" required maxlength="200"></label><label>Note<textarea id="sort-note-body" required maxlength="20000" rows="7"></textarea></label><button id="sort-note-save" class="auth-button">Save to Sort</button></form><p id="sort-note-status" role="status"></p><a id="sort-note-link" class="nav-back" target="_blank" rel="noopener noreferrer" hidden>Open saved Google Doc ↗</a></div></section><section id="recipes-view" class="nav-panel recipes-panel" hidden aria-labelledby="recipes-heading">
+  <button id="recipes-back" type="button" class="nav-back">← Back to Chief of Staff</button>
+  <div class="recipes-header"><span id="recipes-icon" class="icon" style="color:#7952B3"></span><h2 id="recipes-heading">Recipes</h2><button type="button" id="recipes-refresh" class="nav-back">Refresh</button></div>
+  <p id="recipes-status" class="recipes-status" role="status"></p>
+  <div id="recipes-sections" class="recipes-sections"></div>
+  <div id="recipes-list-page" hidden class="assistant">
+    <div class="recipes-toolbar"><button type="button" class="auth-button" id="recipes-add" disabled>+ Add recipe</button></div>
+    <input type="search" id="recipes-search" placeholder="Search this section…" aria-label="Search recipes" class="record-search">
+    <div id="recipes-list" class="recipes-list"></div>
+  </div>
+  <article id="recipes-detail" class="assistant recipes-detail" hidden>
+    <div class="recipes-detail-head"><h3 id="recipes-detail-title"></h3><div class="record-actions"><button type="button" id="recipes-edit" class="nav-back">Edit</button><button type="button" id="recipes-delete" class="nav-back recipes-delete">Delete</button></div></div>
+    <div class="recipes-columns" id="recipes-columns">
+      <section id="recipes-equipment-section" class="recipes-block"><h4>Equipment</h4><ul id="recipes-equipment-list"></ul></section>
+      <section id="recipes-ingredients-section" class="recipes-block"><h4>Ingredients</h4><ul id="recipes-ingredients-list"></ul></section>
+    </div>
+    <section id="recipes-directions-section" class="recipes-block"><h4 id="recipes-directions-heading">Directions</h4><ol id="recipes-directions-list"></ol></section>
+    <section id="recipes-notes-section" class="recipes-block" hidden><h4>Notes</h4><p id="recipes-notes-text"></p></section>
+  </article>
+  <div id="recipes-editor" class="assistant" hidden>
+    <form id="recipes-form" class="nav-form record-form">
+      <label>Recipe title<input id="recipes-title" type="text" maxlength="250" required autocomplete="off"></label>
+      <label>Section<select id="recipes-category" required></select></label>
+      <label>Serves (optional)<input id="recipes-servings" type="text" maxlength="80" placeholder="e.g. 4"></label>
+      <div class="recipes-columns">
+        <label>Equipment<textarea id="recipes-equipment" maxlength="12000" rows="6" placeholder="One item per line"></textarea></label>
+        <label>Ingredients<textarea id="recipes-ingredients" maxlength="24000" rows="6" placeholder="One ingredient per line, including quantities"></textarea></label>
+      </div>
+      <label><span id="recipes-directions-label">Directions</span><textarea id="recipes-directions" maxlength="80000" rows="9" placeholder="One step per line. Numbering is added automatically."></textarea></label>
+      <label>Notes (optional)<textarea id="recipes-notes" maxlength="24000" rows="4"></textarea></label>
+      <p id="recipes-form-status" role="status" class="recipes-status"></p>
+      <div class="record-actions"><button type="submit" id="recipes-save" class="auth-button">Save recipe</button><button type="button" id="recipes-cancel" class="nav-back">Cancel</button></div>
+    </form>
+  </div>
+</section>
+
+<section id="reading-view" class="nav-panel" hidden aria-labelledby="reading-heading-title">
  <button id="reading-back" class="nav-back" type="button">← Back to Chief of Staff</button>
  <div class="reading-heading"><span id="reading-header-icon" class="icon"></span><h2 id="reading-heading-title">Reading Staff</h2><button id="reading-refresh" class="nav-back" type="button" hidden>Refresh</button></div>
  <p id="reading-status" class="reading-status" role="status"></p>
@@ -300,9 +367,9 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 <div class="assistant"><h2>Google Calendar appointments</h2><p id="calendar-period"></p><div id="calendar-results" class="record-list"></div><h3>Potential clashes and duplicates</h3><p id="calendar-conflicts">Connect Google Calendar first.</p><p>Only Google Calendar is checked here. Free time cannot be confirmed without checking Apple Calendar too.</p><button id="calendar-copy" class="nav-back" disabled>Copy schedule for ChatGPT</button><p id="calendar-copy-status" role="status"></p><textarea id="calendar-copy-fallback" rows="5" hidden readonly style="width:100%"></textarea></div>
 <div class="assistant"><h2>Apple Calendar</h2><p>On your iPhone, open the Calendar app to view your Apple calendars. On a tablet or computer you can also open iCloud Calendar. Apple appointments are not loaded into this website.</p><p><a class="nav-back" href="https://www.icloud.com/calendar/" target="_blank" rel="noopener noreferrer">Open iCloud Calendar ↗</a></p><p>Use your existing Chief of Staff chat to review both calendars if connected, check free time, travel and preparation, or request changes for your approval.</p></div>
 </div></section>
-</div><footer id="site-version" style="text-align:center;color:#625373;font-size:12px;margin:24px 0 8px">Site version: 26 December 2026 · Reading Staff</footer></main><script>
-const icons={reading:'<path d="M12 7c-3-3-6-4-10-3v15c4-1 7 0 10 3 3-3 6-4 10-3V4c-4-1-7 0-10 3Z M12 7v15"/>',readingGoals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',readingPurchases:'<path d="M4 7h16l1 14H3L4 7Z M8 8V5a4 4 0 0 1 8 0v3"/>',tvTracker:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 22h8M12 19v3M8 2l4 3 4-3"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M8 14h2M14 14h2M8 17h2"/>',navigation:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',email:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 5 10 8L22 5"/>',reminders:'<path d="m3 6 2 2 4-4M12 6h9M3 13l2 2 4-4M12 13h9M12 20h9"/>',call:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.6 3a2 2 0 0 1-.6 2l-1.3 1.3a16 16 0 0 0 6.2 6.2l1.3-1.3a2 2 0 0 1 1.7-.6l3 .6a2 2 0 0 1 1.7 2Z"/>',messages:'<path d="M21 3H3v15h4v4l5-4h9Z M7 8h10M7 12h7"/>',banking:'<rect x="2" y="5" width="20" height="15" rx="2"/><path d="M22 10h-7v5h7M17 12.5h.1"/>',paperwork:'<path d="M6 2h8l5 5v15H6Z M14 2v6h5M9 12h7M9 16h7"/>',notes:'<path d="M3 3h18v12l-6 6H3Z M15 21v-6h6M7 8h10M7 12h7"/>',baba:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',assistant:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/>'};
-const staff=[['Navigation Staff','navigation','#3485ED'],['Email Staff','email','#3485ED'],['Calendar Staff','calendar','#3485ED'],['Reminders Staff','reminders','#E39B35'],['Call Staff','call','#299B65'],['Messages Staff','messages','#299B65'],['Banking Staff','banking','#9673C9'],['Paperwork Staff','paperwork','#777777'],['Notes Staff','notes','#D5A126'],['Reading Staff','reading','#9673C9']];const extra=[['Things to Take','take','#299B65'],['My Personal Reference File','profile','#7952B3'],['My Places','places','#3485ED'],['Useful Calculators','calculators','#299B65'],['Countdowns & Time Since','countdowns','#DC5274'],['Spare Staff','spareStaff','#7952B3'],['Personal Routines','personalRoutines','#9673C9'],['Weekly Planning','weeklyPlanning','#9673C9'],['TV Tracker','tvTracker','#9673C9'],['For Others','forOthers','#3485ED']];function svg(name){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[({profile:'baba',places:'navigation',calculators:'banking',countdowns:'calendar',danielHub:'notes',take:'notes',forOthers:'messages',shirleyTeam:'messages',dadTeam:'messages',spareStaff:'notes',personalRoutines:'reminders',weeklyPlanning:'calendar'})[name]||name]+'</svg>'}const staffShortcutButtons=new Map();function render(items,id){for(const [name,key,colour] of items){const b=document.createElement('button');b.type='button';b.className='department';const icon=document.createElement('span');icon.className='icon';icon.style.color=colour;icon.innerHTML=svg(key);const label=document.createElement('span');label.textContent=name;b.append(icon,label);b.addEventListener('click',()=>key==='navigation'?showNavigation():['profile','places','calculators','countdowns'].includes(key)?document.dispatchEvent(new CustomEvent('open-new',{detail:key})):key==='personalRoutines'?document.dispatchEvent(new Event('open-personal-routines')):key==='weeklyPlanning'?document.dispatchEvent(new Event('open-weekly-planning')):key==='tvTracker'?document.dispatchEvent(new Event('open-tv-tracker')):key==='reading'?document.dispatchEvent(new Event('open-reading-staff')):key==='forOthers'?document.dispatchEvent(new Event('open-others')):['shirleyTeam','dadTeam','spareStaff'].includes(key)?document.dispatchEvent(new CustomEvent('open-flex',{detail:key})):key==='take'?document.dispatchEvent(new Event('open-take')):key==='danielHub'?document.dispatchEvent(new Event('open-daniel-hub')):key==='baba'?document.dispatchEvent(new Event('open-baba')):key==='messages'?document.dispatchEvent(new Event('open-messages')):key==='email'?document.dispatchEvent(new Event('open-email')):key==='banking'?document.dispatchEvent(new Event('open-banking')):key==='calendar'?document.dispatchEvent(new Event('open-calendar')):key==='reminders'?document.dispatchEvent(new Event('open-reminders')):['call','notes','paperwork'].includes(key)?document.dispatchEvent(new CustomEvent('open-records',{detail:key})):alert(name+' will be connected during setup.'));document.getElementById(id).append(b);if(id==='staff'||id==='extra')staffShortcutButtons.set(key,b)}}render(staff,'staff');render(extra,'extra');render([["Shirley's Team",'shirleyTeam','#3485ED'],["Dad's Team",'dadTeam','#3485ED']],'others-teams');document.getElementById('assistant-icon').innerHTML=svg('assistant');
+</div><footer id="site-version" style="text-align:center;color:#625373;font-size:12px;margin:24px 0 8px">Site version: 27 December 2026 · Recipes</footer></main><script>
+const icons={recipes:'<path d="M4 2v7a3 3 0 0 0 6 0V2M7 2v20M20 2c-4 3-6 6-6 11h6M20 2v20"/>',reading:'<path d="M12 7c-3-3-6-4-10-3v15c4-1 7 0 10 3 3-3 6-4 10-3V4c-4-1-7 0-10 3Z M12 7v15"/>',readingGoals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',readingPurchases:'<path d="M4 7h16l1 14H3L4 7Z M8 8V5a4 4 0 0 1 8 0v3"/>',tvTracker:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 22h8M12 19v3M8 2l4 3 4-3"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M8 14h2M14 14h2M8 17h2"/>',navigation:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',email:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 5 10 8L22 5"/>',reminders:'<path d="m3 6 2 2 4-4M12 6h9M3 13l2 2 4-4M12 13h9M12 20h9"/>',call:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.6 3a2 2 0 0 1-.6 2l-1.3 1.3a16 16 0 0 0 6.2 6.2l1.3-1.3a2 2 0 0 1 1.7-.6l3 .6a2 2 0 0 1 1.7 2Z"/>',messages:'<path d="M21 3H3v15h4v4l5-4h9Z M7 8h10M7 12h7"/>',banking:'<rect x="2" y="5" width="20" height="15" rx="2"/><path d="M22 10h-7v5h7M17 12.5h.1"/>',paperwork:'<path d="M6 2h8l5 5v15H6Z M14 2v6h5M9 12h7M9 16h7"/>',notes:'<path d="M3 3h18v12l-6 6H3Z M15 21v-6h6M7 8h10M7 12h7"/>',baba:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',assistant:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/>'};
+const staff=[['Navigation Staff','navigation','#3485ED'],['Email Staff','email','#3485ED'],['Calendar Staff','calendar','#3485ED'],['Reminders Staff','reminders','#E39B35'],['Call Staff','call','#299B65'],['Messages Staff','messages','#299B65'],['Banking Staff','banking','#9673C9'],['Paperwork Staff','paperwork','#777777'],['Notes Staff','notes','#D5A126'],['Reading Staff','reading','#9673C9']];const extra=[['Things to Take','take','#299B65'],['My Personal Reference File','profile','#7952B3'],['My Places','places','#3485ED'],['Useful Calculators','calculators','#299B65'],['Countdowns & Time Since','countdowns','#DC5274'],['Spare Staff','spareStaff','#7952B3'],['Personal Routines','personalRoutines','#9673C9'],['Weekly Planning','weeklyPlanning','#9673C9'],['TV Tracker','tvTracker','#9673C9'],['Recipes','recipes','#7952B3'],['For Others','forOthers','#3485ED']];function svg(name){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[({profile:'baba',places:'navigation',calculators:'banking',countdowns:'calendar',danielHub:'notes',take:'notes',forOthers:'messages',shirleyTeam:'messages',dadTeam:'messages',spareStaff:'notes',personalRoutines:'reminders',weeklyPlanning:'calendar'})[name]||name]+'</svg>'}const staffShortcutButtons=new Map();function render(items,id){for(const [name,key,colour] of items){const b=document.createElement('button');b.type='button';b.className='department';const icon=document.createElement('span');icon.className='icon';icon.style.color=colour;icon.innerHTML=svg(key);const label=document.createElement('span');label.textContent=name;b.append(icon,label);b.addEventListener('click',()=>key==='navigation'?showNavigation():['profile','places','calculators','countdowns'].includes(key)?document.dispatchEvent(new CustomEvent('open-new',{detail:key})):key==='personalRoutines'?document.dispatchEvent(new Event('open-personal-routines')):key==='weeklyPlanning'?document.dispatchEvent(new Event('open-weekly-planning')):key==='tvTracker'?document.dispatchEvent(new Event('open-tv-tracker')):key==='reading'?document.dispatchEvent(new Event('open-reading-staff')):key==='recipes'?document.dispatchEvent(new Event('open-recipes')):key==='forOthers'?document.dispatchEvent(new Event('open-others')):['shirleyTeam','dadTeam','spareStaff'].includes(key)?document.dispatchEvent(new CustomEvent('open-flex',{detail:key})):key==='take'?document.dispatchEvent(new Event('open-take')):key==='danielHub'?document.dispatchEvent(new Event('open-daniel-hub')):key==='baba'?document.dispatchEvent(new Event('open-baba')):key==='messages'?document.dispatchEvent(new Event('open-messages')):key==='email'?document.dispatchEvent(new Event('open-email')):key==='banking'?document.dispatchEvent(new Event('open-banking')):key==='calendar'?document.dispatchEvent(new Event('open-calendar')):key==='reminders'?document.dispatchEvent(new Event('open-reminders')):['call','notes','paperwork'].includes(key)?document.dispatchEvent(new CustomEvent('open-records',{detail:key})):alert(name+' will be connected during setup.'));document.getElementById(id).append(b);if(id==='staff'||id==='extra')staffShortcutButtons.set(key,b)}}render(staff,'staff');render(extra,'extra');render([["Shirley's Team",'shirleyTeam','#3485ED'],["Dad's Team",'dadTeam','#3485ED']],'others-teams');document.getElementById('assistant-icon').innerHTML=svg('assistant');
 
 const homeView=document.getElementById('home-view'), navView=document.getElementById('navigation-view');
 document.getElementById('nav-icon').innerHTML=svg('navigation');
@@ -316,7 +383,7 @@ document.getElementById('route-form').addEventListener('submit',e=>{e.preventDef
 </script><script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, reauthenticateWithPopup, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore, collection, doc, setDoc, getDocFromServer, deleteDoc, getDocsFromServer, serverTimestamp, updateDoc, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getFirestore, collection, doc, setDoc, getDocFromServer, deleteDoc, getDocsFromServer, serverTimestamp, updateDoc, runTransaction, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const ownerUID = "3ZpkvDNBERSuQXw1GCmcyKQIlHD3";
 const config = {apiKey:"AIzaSyBbPAC9T4qFBtrcs3kwEZwm65IHpCrAAGI",authDomain:"chief-of-staff-d017e.firebaseapp.com",projectId:"chief-of-staff-d017e",storageBucket:"chief-of-staff-d017e.firebasestorage.app",messagingSenderId:"704460395782",appId:"1:704460395782:web:b1e4a19db810436005fa87"};
 const login=document.getElementById('login'), dashboard=document.getElementById('private-app'), status=document.getElementById('auth-status'), button=document.getElementById('sign-in');
@@ -733,7 +800,7 @@ try {
  function flexRender(){const root=$('flex-items');root.replaceChildren();const c=flexIsChat();for(const group of [flexTeam()]){const h=document.createElement('h2');h.textContent=group;root.append(h);const rows=flexRows.filter(r=>!c||r.category===group).sort((a,b)=>a.title.localeCompare(b.title));if(!rows.length){const p=document.createElement('p');p.textContent='No entries yet.';root.append(p)}for(const r of rows){const card=document.createElement(c?'article':'details');card.className='record-card';card.style.marginBottom='12px';const title=document.createElement(c?'h3':'summary');title.textContent=r.title;title.style.overflowWrap='anywhere';card.append(title);if(c){if(r.body){const p=document.createElement('p');p.textContent=r.body;p.style.whiteSpace='pre-wrap';p.style.overflowWrap='anywhere';card.append(p)}const u=validChatLink(r.url||'');if(u){const a=document.createElement('a');a.className='nav-back';a.textContent='Open chat ↗';a.href=u;a.target='_blank';a.rel='noopener noreferrer';card.append(a)}}else{const p=document.createElement('p');p.textContent=r.body||'';p.style.whiteSpace='pre-wrap';p.style.overflowWrap='anywhere';card.append(p)}const actions=document.createElement('div');actions.className='record-actions';actions.append(remButton('Edit',()=>{if(flexBusy||!flexActive(flexGen))return;if(flexDraft()&&!confirm('Replace unsaved draft?'))return;flexEdit=r.id;$('flex-title').value=r.title;$('flex-body').value=r.body||'';$('flex-url').value=r.url||'';if(c)$('flex-group').value=r.category;$('flex-save').textContent='Save changes';$('flex-cancel').hidden=false;$('flex-title').focus();window.scrollTo(0,0)}),remButton('Delete',()=>{if(!flexBusy&&flexActive(flexGen)&&confirm('Delete this '+(c?'chat link':'list')+'?'))flexWrite(()=>deleteDoc(doc(flexRef,r.id)))}));card.append(actions);root.append(card)}}}
 
  $('chief-home').onclick=()=>{
- if(!permitted()||!homeView.hidden)return;if(!$('reading-view').hidden){readingHome();return;}if(!$('tv-view').hidden){tvHome();return;}if(!$('po-view').hidden){poHome();return;}if(new URLSearchParams(location.search).get("area")==="archive"&&!$("daniel-view").hidden)return;
+ if(!permitted()||!homeView.hidden)return;if(!$('recipes-view').hidden){recipeHome();return;}if(!$('reading-view').hidden){readingHome();return;}if(!$('tv-view').hidden){tvHome();return;}if(!$('po-view').hidden){poHome();return;}if(new URLSearchParams(location.search).get("area")==="archive"&&!$("daniel-view").hidden)return;
  if(staffNoteBusy||busy||remBusy||bankBusy||mailBusy||babaBusy||calBusy||danLaterBusy||dpBusy||takeBusy||newBusy||flexBusy){alert('Please wait for the current action to finish.');return;}
  const panels=[
  ['navigation-view',resetNavigation,['route-from','route-to']],
@@ -1188,6 +1255,218 @@ try {
  window.addEventListener('focus',()=>{if(readingOn()&&readingPage!=='menu'&&!readingEditorMode&&!readingBusy&&!readingLoading)readingLoad()});
 
 
+ // Recipes uses the same private personalNotes collection, with an independent
+ // per-recipe document type and transactional revision checks.
+ const recipeKind='recipes-v1';
+ const recipeSections=[
+  ['snacks','Snacks','#3485ED'],['sauces','Sauces','#7952B3'],
+  ['desserts','Desserts','#C2A47D'],['bakery','Bakery','#8EBE42'],
+  ['beverages','Beverages','#299B65'],['meals','Meals','#56B7B1'],
+  ['how-to','How To Do i.e Simmer','#E67B37']
+ ];
+ const recipeNames=new Map(recipeSections.map(([key,name])=>[key,name]));
+ const recipeFields={title:250,servings:80,equipment:12000,ingredients:24000,directions:80000,notes:24000};
+ const recipeFieldIds=Object.keys(recipeFields);
+ let recipeEpoch=0,recipePage='',recipeCategory='',recipeSelected='',recipeDraft=null,recipeReady=false,recipeLoading=false,recipeBusy=false,recipeRows=[];
+ const recipeOn=()=>permitted()&&!$('recipes-view').hidden;
+ const recipeActive=g=>recipeOn()&&g===recipeEpoch;
+ const recipeEditable=()=>recipeOn()&&recipeReady&&!recipeBusy&&!recipeLoading;
+ const recipeEl=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+ const recipeRef=id=>doc(col('note'),id);
+ const recipeDisplay=r=>r.title+(r.servings?' (serves '+r.servings+')':'');
+ const recipeStatus=text=>$('recipes-status').textContent=text;
+ const recipeFormStatus=text=>$('recipes-form-status').textContent=text;
+ const recipeGoTop=()=>window.scrollTo(0,0);
+ function recipeValidate(r){
+  if(!r||!recipeNames.has(r.category)||!Number.isSafeInteger(r.rev)||r.rev<1)throw Error('Saved recipe could not be read.');
+  for(const [field,limit] of Object.entries(recipeFields))if(typeof r[field]!=='string'||r[field].length>limit)throw Error('Saved recipe could not be read.');
+  if(!r.title.trim())throw Error('Enter a recipe title.');
+  return r;
+ }
+ function recipeDecode(snap){
+  if(!snap.exists())return null;
+  const raw=snap.data();if(raw.extraKind!==recipeKind||typeof raw.body!=='string'||!snap.id.startsWith('recipe-'))throw Error('Recipe storage conflict.');
+  return {...recipeValidate(JSON.parse(raw.body)),id:snap.id};
+ }
+ function recipeDocument(r){
+  const {id,...value}=r;recipeValidate(value);
+  return {extraKind:recipeKind,title:value.title,body:JSON.stringify(value),updatedAt:serverTimestamp()};
+ }
+ function recipeListItems(text,numbered=false){return text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(x=>numbered?x.replace(/^\d+[.)]\s+/,''):x.replace(/^[•●▪‣–-]\s+/,'')).filter(Boolean)}
+ function recipeFillList(id,text,numbered=false){
+  const el=$(id);el.replaceChildren(...recipeListItems(text,numbered).map(t=>recipeEl('li',t)));return el.children.length>0;
+ }
+ function recipeRow(title,fn,colour){
+  const b=recipeEl('button',undefined,'recipes-row');b.type='button';
+  if(colour){const dot=recipeEl('span',undefined,'recipes-marker');dot.style.backgroundColor=colour;dot.setAttribute('aria-hidden','true');b.append(dot)}
+  const arrow=recipeEl('span','›','recipes-arrow');arrow.setAttribute('aria-hidden','true');
+  b.append(recipeEl('span',title),arrow);b.onclick=fn;return b;
+ }
+ function recipeFind(id){return recipeRows.find(r=>r.id===id)}
+ function recipeControls(){
+  const edit=recipeEditable();
+  $('recipes-refresh').hidden=recipePage==='editor';
+  $('recipes-refresh').disabled=recipeLoading||recipeBusy;
+  $('recipes-add').disabled=!edit;
+  $('recipes-edit').disabled=!edit;$('recipes-delete').disabled=!edit;
+  $('recipes-save').disabled=!edit;$('recipes-cancel').disabled=recipeBusy;$('recipes-back').disabled=recipeBusy;
+  for(const key of ['category',...recipeFieldIds])$('recipes-'+key).disabled=recipeBusy;
+ }
+ function recipeClearDetail(){
+  $('recipes-detail-title').textContent='';
+  for(const id of ['equipment','ingredients','directions'])$('recipes-'+id+'-list').replaceChildren();
+  $('recipes-notes-text').textContent='';
+ }
+ function recipeRenderList(){
+  const root=$('recipes-list');root.replaceChildren();
+  if(!recipeReady)return;
+  const q=$('recipes-search').value.trim().toLocaleLowerCase('en-GB');
+  const rows=recipeRows.filter(r=>r.category===recipeCategory&&(!q||recipeDisplay(r).toLocaleLowerCase('en-GB').includes(q))).sort((a,b)=>a.title.localeCompare(b.title,'en-GB'));
+  if(!rows.length){root.append(recipeEl('p',q?'No matching recipes.':'No recipes yet. Add a recipe to get started.'));return;}
+  for(const r of rows)root.append(recipeRow(recipeDisplay(r),()=>recipeShow(r.id)));
+ }
+ function recipeRenderDetail(){
+  const r=recipeFind(recipeSelected);
+  if(!recipeReady||!r){recipeClearDetail();return}
+  $('recipes-detail-title').textContent=recipeDisplay(r);
+  const eq=recipeFillList('recipes-equipment-list',r.equipment),ing=recipeFillList('recipes-ingredients-list',r.ingredients),dir=recipeFillList('recipes-directions-list',r.directions,true);
+  $('recipes-equipment-section').hidden=!eq;$('recipes-ingredients-section').hidden=!ing;$('recipes-columns').hidden=!eq&&!ing;
+  $('recipes-directions-heading').textContent=r.category==='how-to'?'Instructions':'Directions';$('recipes-directions-section').hidden=!dir;
+  $('recipes-notes-section').hidden=!r.notes.trim();$('recipes-notes-text').textContent=r.notes;
+ }
+ function recipeRender(){
+  $('recipes-sections').hidden=recipePage!=='sections';
+  $('recipes-list-page').hidden=recipePage!=='list';
+  $('recipes-detail').hidden=recipePage!=='detail';
+  $('recipes-editor').hidden=recipePage!=='editor';
+  $('recipes-heading').textContent=recipePage==='sections'?'Recipes':recipePage==='editor'?(recipeDraft?.id?'Edit recipe':'Add recipe'):recipeNames.get(recipeCategory)||'Recipes';
+  $('recipes-back').textContent=recipePage==='sections'?'← Back to Chief of Staff':recipePage==='list'?'← Recipes':recipePage==='detail'?'← '+recipeNames.get(recipeCategory):'← Cancel';
+  if(recipePage==='list')recipeRenderList();if(recipePage==='detail')recipeRenderDetail();
+  recipeControls();
+ }
+ function recipeGoSection(key){
+  if(recipeBusy||!recipeNames.has(key))return;
+  recipeCategory=key;recipeSelected='';recipePage='list';$('recipes-search').value='';recipeClearDetail();recipeRender();recipeGoTop();
+  if(!recipeReady&&!recipeLoading)recipeLoad();
+ }
+ function recipeShow(id){
+  if(!recipeReady||recipeBusy)return;
+  const r=recipeFind(id);if(!r)return;
+  recipeCategory=r.category;recipeSelected=r.id;recipePage='detail';recipeStatus('');recipeRender();recipeGoTop();
+ }
+ async function recipeLoad(){
+  if(!recipeOn()||recipeLoading||recipeBusy||recipeDraft)return;
+  const g=recipeEpoch;recipeReady=false;recipeLoading=true;recipeStatus('Loading your recipes…');recipeRender();
+  try{
+   const snap=await getDocsFromServer(query(col('note'),where('extraKind','==',recipeKind)));
+   if(!recipeActive(g))return;
+   recipeRows=snap.docs.map(recipeDecode);recipeReady=true;recipeStatus('');
+   if(recipePage==='detail'&&!recipeFind(recipeSelected)){recipeSelected='';recipePage='list';recipeStatus('This recipe no longer exists.')}
+   else if(recipePage==='detail')recipeCategory=recipeFind(recipeSelected).category;
+  }catch(e){if(recipeActive(g)){recipeStatus('Could not load your recipes. Select Refresh to try again.');}}
+  finally{if(recipeActive(g)){recipeLoading=false;recipeRender();}}
+ }
+ function recipeFormValues(){
+  const r={category:$('recipes-category').value};
+  for(const key of recipeFieldIds)r[key]=$('recipes-'+key).value.trim();
+  return r;
+ }
+ function recipeDirty(){return recipeDraft&&JSON.stringify(recipeFormValues())!==JSON.stringify(recipeDraft.initial)}
+ function recipeResetEditor(){
+  $('recipes-form').reset();recipeDraft=null;recipeFormStatus('');$('recipes-directions-label').textContent='Directions';
+ }
+ function recipeEditor(r=null){
+  if(!recipeEditable())return;
+  recipeDraft={id:r?.id||'',rev:r?.rev||0,returnPage:r?'detail':'list',returnCategory:recipeCategory,initial:null};
+  $('recipes-category').value=r?.category||recipeCategory;
+  for(const key of recipeFieldIds)$('recipes-'+key).value=r?.[key]||'';
+  recipeDraft.initial=recipeFormValues();recipeFormStatus('');recipeStatus('');recipePage='editor';
+  $('recipes-directions-label').textContent=$('recipes-category').value==='how-to'?'Instructions':'Directions';
+  $('recipes-save').textContent=r?'Save changes':'Save recipe';recipeRender();recipeGoTop();$('recipes-title').focus();
+ }
+ function recipeCancel(){
+  if(recipeBusy)return;
+  if(recipeDirty()&&!confirm('Discard your unsaved recipe changes?'))return;
+  const back=recipeDraft?.returnPage||'list';recipeCategory=recipeDraft?.returnCategory||recipeCategory;
+  recipeResetEditor();recipePage=back;recipeRender();recipeGoTop();
+  if(!recipeReady&&!recipeLoading)recipeLoad();
+ }
+ function recipeBack(){
+  if(recipeBusy)return;
+  if(recipePage==='editor'){recipeCancel();return;}
+  if(recipePage==='detail'){recipeGoSection(recipeCategory);return;}
+  if(recipePage==='list'){recipeSelected='';recipePage='sections';recipeClearDetail();recipeStatus('');recipeRender();recipeGoTop();return;}
+  recipeHome();
+ }
+ function recipeClear(){
+  recipeEpoch++;recipeRows=[];recipeReady=false;recipeBusy=false;recipeLoading=false;recipePage='';recipeCategory='';recipeSelected='';
+  recipeResetEditor();recipeClearDetail();$('recipes-search').value='';$('recipes-list').replaceChildren();$('recipes-view').hidden=true;recipeStatus('');
+ }
+ function recipeHome(){
+  if(recipeBusy){alert('Please wait for saving to finish.');return;}
+  if(recipeDirty()&&!confirm('Return to Chief of Staff without saving your recipe?'))return;
+  recipeClear();homeView.hidden=false;recipeGoTop();
+ }
+ function recipeOpen(){
+  if(!permitted()||recipeBusy)return;
+  recipeClear();homeView.hidden=true;$('recipes-view').hidden=false;recipePage='sections';recipeRender();recipeGoTop();recipeLoad();
+ }
+ async function recipeSave(e){
+  e.preventDefault();if(!recipeEditable()||recipePage!=='editor'||!recipeDraft)return;
+  const g=recipeEpoch,draft=recipeDraft,id=draft.id||'recipe-'+newId(),data={...recipeFormValues(),rev:draft.rev+1,id};
+  try{recipeValidate(data)}catch(err){recipeFormStatus(err.message);return;}
+  recipeBusy=true;recipeFormStatus('Saving…');recipeControls();
+  try{
+   const next=await runTransaction(db,async tx=>{
+    if(!recipeActive(g))throw Error('Recipe page closed.');
+    const ref=recipeRef(id),snapshot=await tx.get(ref);
+    if(!recipeActive(g))throw Error('Recipe page closed.');
+    const stored=recipeDecode(snapshot);
+    if(draft.id?(!stored||stored.rev!==draft.rev):!!stored)throw Error('Recipe changed');
+    tx.set(ref,{...recipeDocument(data),...(stored?{}:{createdAt:serverTimestamp()})},{merge:true});
+    return data;
+   });
+   if(!recipeActive(g))return;
+   recipeRows=recipeRows.filter(r=>r.id!==next.id);recipeRows.push(next);
+   recipeBusy=false;recipeResetEditor();recipeCategory=next.category;recipeSelected=next.id;recipePage='detail';recipeStatus('Recipe saved.');recipeRender();recipeGoTop();
+  }catch(err){
+   if(recipeActive(g)){
+    recipeBusy=false;if(err.message==='Recipe changed'){recipeReady=false;recipeFormStatus('This recipe was changed on another device. Copy any unsaved edits, cancel, and refresh before editing again.');}
+    else recipeFormStatus('Could not save the recipe. Your changes are still here. Please try again.');
+    recipeControls();
+   }
+  }
+ }
+ async function recipeDelete(){
+  if(!recipeEditable()||recipePage!=='detail')return;
+  const r=recipeFind(recipeSelected);if(!r||!confirm('Permanently delete “'+r.title+'” from Recipes? This cannot be undone.'))return;
+  const g=recipeEpoch;recipeBusy=true;recipeStatus('Deleting…');recipeControls();
+  try{
+   await runTransaction(db,async tx=>{
+    if(!recipeActive(g))throw Error('Recipe page closed.');
+    const ref=recipeRef(r.id),snap=await tx.get(ref);
+    if(!recipeActive(g))throw Error('Recipe page closed.');
+    const stored=recipeDecode(snap);if(!stored||stored.rev!==r.rev)throw Error('Recipe changed');
+    tx.delete(ref);
+   });
+   if(!recipeActive(g))return;
+   recipeRows=recipeRows.filter(x=>x.id!==r.id);recipeBusy=false;recipeGoSection(r.category);recipeStatus('Recipe deleted.');
+  }catch(err){
+   if(recipeActive(g)){recipeBusy=false;if(err.message==='Recipe changed'){recipeReady=false;recipeStatus('This recipe changed on another device. Refresh and try again.')}else recipeStatus('Could not delete the recipe. Please try again.');recipeControls();}
+  }
+ }
+ $('recipes-icon').innerHTML=svg('recipes');
+ for(const [key,name,colour] of recipeSections){
+  $('recipes-sections').append(recipeRow(name,()=>recipeGoSection(key),colour));
+  const o=recipeEl('option',name);o.value=key;$('recipes-category').append(o);
+ }
+ document.addEventListener('open-recipes',recipeOpen);
+ $('recipes-back').onclick=recipeBack;$('recipes-refresh').onclick=recipeLoad;$('recipes-search').oninput=recipeRenderList;
+ $('recipes-add').onclick=()=>recipeEditor();$('recipes-edit').onclick=()=>recipeEditor(recipeFind(recipeSelected));$('recipes-delete').onclick=recipeDelete;
+ $('recipes-cancel').onclick=recipeCancel;$('recipes-form').onsubmit=recipeSave;
+ $('recipes-category').onchange=()=>{$('recipes-directions-label').textContent=$('recipes-category').value==='how-to'?'Instructions':'Directions';};
+ window.addEventListener('focus',()=>{if(recipeOn()&&recipePage!=='sections'&&!recipeDraft&&!recipeBusy&&!recipeLoading)recipeLoad()});
+
  if(poTempRoute){document.title='Temp Storage';$('chief-home').textContent='Temp Storage';$('chief-home').setAttribute('aria-label','Temp Storage — return to home screen');}
  const staffShortcutKey=new URLSearchParams(location.search).get('staff');
  let staffShortcutOpened=false;
@@ -1199,8 +1478,8 @@ try {
  button.disabled=false;
  status.textContent=user&&!allowed?'This Google account is not authorised. Please choose your own account.':'';
  if(allowed){if(poTempRoute){poOpen('temp-home');}else{laterClear();laterLoad();if(new URLSearchParams(location.search).get('area')!=='archive')poLoad();if(new URLSearchParams(location.search).get("area")==="archive"){danOpen();document.title="Archive";$("chief-home").textContent="Archive";$("chief-home").setAttribute("aria-label","Archive");}else{openStaffShortcut();}}}
- if(!allowed) {staffShortcutOpened=false;readingClear();tvSignout();poSignout();resetNavigation();closeRecords();closeReminders();closeBank();closeMail();closeMessages();closeBaba();closeCalendar();closeExtra();closeTake();closeNew();closeFlex();closeOthers();clearAIHandover();}
- },error=>{readingClear();tvSignout();poSignout();dashboard.hidden=true;login.hidden=false;resetNavigation();closeRecords();closeReminders();closeBank();closeMail();closeMessages();closeBaba();closeCalendar();closeExtra();closeTake();closeNew();closeFlex();closeOthers();clearAIHandover();status.textContent=error.message;});
+ if(!allowed) {staffShortcutOpened=false;recipeClear();readingClear();tvSignout();poSignout();resetNavigation();closeRecords();closeReminders();closeBank();closeMail();closeMessages();closeBaba();closeCalendar();closeExtra();closeTake();closeNew();closeFlex();closeOthers();clearAIHandover();}
+ },error=>{recipeClear();readingClear();tvSignout();poSignout();dashboard.hidden=true;login.hidden=false;resetNavigation();closeRecords();closeReminders();closeBank();closeMail();closeMessages();closeBaba();closeCalendar();closeExtra();closeTake();closeNew();closeFlex();closeOthers();clearAIHandover();status.textContent=error.message;});
  button.addEventListener('click',async()=>{button.disabled=true;status.textContent='Opening Google sign-in…';try{await signInWithPopup(auth,provider);}catch(error){status.textContent='Sign-in failed: '+error.code;}finally{button.disabled=false;}});
  document.getElementById('sign-out').addEventListener('click',async()=>{try{await signOut(auth);}catch(error){alert('Sign-out failed. Please try again.');}});
 } catch(error){status.textContent='Firebase setup failed: '+error.message;}
