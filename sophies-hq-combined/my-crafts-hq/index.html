@@ -52,7 +52,34 @@ async function inspiration(){const g=clear();back();const s=section('Craft Inspi
 function inspirationForm(entry){if(!allowed()||inspirationBusy)return;const g=clear();back(inspiration);const s=section(entry?'Edit inspiration':'Add inspiration');const title=field(s,'Title','input',entry?.title||'');title.maxLength=250;const category=field(s,'Craft category','select');inspirationCats.forEach(c=>category.add(new Option(c,c)));category.value=entry?.category||'Other';if(!category.value)category.value='Other';if(inspirationValidPhoto(entry?.photo)){const img=el('img');img.src=entry.photo;img.alt='Current inspiration image';s.append(img)}const file=field(s,'Image (optional)','input');file.type='file';file.accept='image/*';let remove=null;if(inspirationValidPhoto(entry?.photo)){const label=el('label','Remove current image','inspiration-remove');remove=el('input');remove.type='checkbox';label.prepend(remove);s.append(label)}const url=field(s,'Website or video link (optional)','input',entry?.url||'');url.type='url';const notes=field(s,'Notes (optional)','textarea',entry?.notes||'');notes.maxLength=12000;const saveBtn=btn('Save inspiration',async()=>{if(inspirationBusy||g!==epoch||!allowed())return;const name=title.value.trim();if(!name)throw Error('Enter a title.');const href=inspirationURL(url.value);inspirationBusy=true;saveBtn.disabled=true;say('Saving inspiration…');try{const photo=file.files[0]?await inspirationPhoto(file.files[0]):remove?.checked?'':entry?.photo||'';if(g!==epoch||!allowed())return;const item={type:'craft-inspiration-v1',revision:crypto.randomUUID(),title:name,category:category.value,photo,url:href,notes:notes.value.trim(),updated:Date.now()};await inspirationSave(item,entry);if(g===epoch){inspirationBusy=false;await inspiration();say('Saved to Google Drive.')}}finally{inspirationBusy=false;saveBtn.disabled=false}},'primary');s.append(saveBtn)}
 
 $('home').onclick=home;$('signin').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){say(e.message)}};$('logout').onclick=()=>signOut(auth);
-$('connect').onclick=async()=>{try{const p=new GoogleAuthProvider();p.addScope('https://www.googleapis.com/auth/drive.readonly');p.addScope('https://www.googleapis.com/auth/drive.appdata');p.setCustomParameters({prompt:'consent',login_hint:auth.currentUser.email});const r=await reauthenticateWithPopup(auth.currentUser,p);if(!allowed())return;token=GoogleAuthProvider.credentialFromResult(r)?.accessToken||'';if(!token)throw Error('Google did not return a Drive access token. Reconnect and approve the requested Drive permissions.');$('connect').textContent='Reconnect Google Drive';const results=[];try{await folder('root','AI Stuff');results.push('Craft files: connected.')}catch(e){results.push('Craft files: '+e.message)}try{await load();results.push('Private app storage: connected.')}catch(e){results.push('Private app storage: '+e.message)}say(results.join(' | '))}catch(e){say(e.message)}};
-onAuthStateChanged(auth,async u=>{clear();token='';db=null;if(u&&!allowed()){await signOut(auth);say('This account is not authorised.');return}$('login').hidden=!!u;$('app').hidden=!u;$('connect').textContent='Connect Google Drive';if(u)home()});
+$('connect').onclick=async()=>{try{const p=new GoogleAuthProvider();p.addScope('https://www.googleapis.com/auth/drive.readonly');p.addScope('https://www.googleapis.com/auth/drive.appdata');p.setCustomParameters({prompt:'consent',login_hint:auth.currentUser.email});const r=await reauthenticateWithPopup(auth.currentUser,p);if(!allowed())return;token=GoogleAuthProvider.credentialFromResult(r)?.accessToken||'';if(!token)throw Error('Google did not return a Drive access token. Reconnect and approve the requested Drive permissions.');$('connect').textContent='Reconnect Google Drive';const results=[];try{await folder('root','AI Stuff');results.push('Craft files: connected.')}catch(e){results.push('Craft files: '+e.message)}try{await load();results.push('Private app storage: connected.')}catch(e){results.push('Private app storage: '+e.message)}say(results.join(' | '));retryCraftShortcutAfterConnect()}catch(e){say(e.message)}};
+// Direct links to existing top-level craft pages, opened only for the signed-in owner.
+const craftShortcutRoutes=new Map(crafts.map(c=>[c[0].toLowerCase().replace(/ /g,'-'),{open:()=>craft(c),drive:false}]));
+for(const [key,open] of [
+ ['quick-notes',()=>manage('notes')],['shared-patterns',()=>showFolder('Patterns','Shared Patterns',home)],
+ ['craft-shopping-list',()=>manage('shopping')],['my-projects',()=>manage('projects')],
+ ['craft-adviser',()=>chat('Craft Adviser',home)],['craft-stash-tracker',()=>chat('Craft Stash Tracker',home)],
+ ['craft-inspiration',inspiration]
+])craftShortcutRoutes.set(key,{open,drive:true});
+const craftShortcutKey=new URLSearchParams(location.search).get('page');
+let craftShortcutEpoch=-1,craftShortcutNeedsDrive=false;
+function openCraftShortcut(){
+ if(!allowed())return false;
+ const route=craftShortcutRoutes.get(craftShortcutKey);
+ if(!route)return false;
+ craftShortcutNeedsDrive=route.drive&&!token;
+ let result;
+ try{result=route.open()}catch(e){say(e.message)}
+ craftShortcutEpoch=epoch;
+ const startedAt=epoch;
+ Promise.resolve(result).catch(e=>{if(allowed()&&epoch===startedAt)say(e.message)});
+ return true;
+}
+function retryCraftShortcutAfterConnect(){
+ if(allowed()&&token&&craftShortcutNeedsDrive&&craftShortcutEpoch===epoch){
+  craftShortcutNeedsDrive=false;openCraftShortcut();
+ }
+}
+onAuthStateChanged(auth,async u=>{clear();token='';db=null;craftShortcutEpoch=-1;craftShortcutNeedsDrive=false;if(u&&!allowed()){await signOut(auth);say('This account is not authorised.');return}$('login').hidden=!!u;$('app').hidden=!u;$('connect').textContent='Connect Google Drive';if(u&&!openCraftShortcut())home()});
 </script></body></html>
 
