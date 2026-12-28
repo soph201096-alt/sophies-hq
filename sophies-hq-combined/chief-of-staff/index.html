@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#9673C9"><meta name="app-version" content="2026-12-28-reading-link-v12"><title>Chief of Staff</title><style>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#9673C9"><meta name="app-version" content="2026-12-28-books-to-look-at-v1"><title>Chief of Staff</title><style>
 :root{color-scheme:light;--purple:#9673C9;--dark:#7952B3;--bg:#EDE5F8;--soft:#F8F5FC;--border:#DCCDEB}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#25212B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main{max-width:1400px;margin:auto;padding:16px}header{background:var(--purple);color:white;text-align:center;border-radius:16px;padding:24px 12px}h1{margin:0;font-size:28px}h2{color:var(--dark);font-size:20px;margin:22px 0 14px}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.department{background:white;border:1px solid var(--border);border-radius:16px;min-height:130px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:inherit;font-weight:500;color:inherit;cursor:pointer;text-align:center;word-break:normal;overflow-wrap:normal;hyphens:none}.department:hover{background:var(--soft)}button:focus-visible,input:focus-visible{outline:3px solid var(--dark);outline-offset:2px}.icon{width:32px;height:32px;flex-shrink:0}.icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}hr{border:0;border-top:1px solid var(--border);margin:24px 0}.assistant{background:white;border:1px solid var(--border);border-radius:16px;padding:18px}.heading{display:flex;align-items:center;gap:10px}.heading h2{margin:0}.message{background:var(--soft);padding:16px;border-radius:12px;margin:18px 0 30px;line-height:1.5}form{display:flex;align-items:center;gap:10px}input{min-width:0;flex:1;border:1px solid var(--border);border-radius:25px;padding:13px;font-size:16px;background:white}.attach,.send{border:0;cursor:pointer;font-size:24px;flex-shrink:0}.attach{background:transparent;color:var(--dark);padding:8px}.send{border-radius:50%;background:var(--purple);color:#201333;width:44px;height:44px}@media(max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:750px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:550px){main{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.department{min-height:110px;font-size:14px}h1{font-size:25px}.assistant{padding:14px}}
 [hidden]{display:none!important}.login{max-width:440px;margin:24px auto;background:white;border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center}.auth-button{background:var(--dark);color:white;border:0;border-radius:12px;padding:14px 20px;font:inherit;cursor:pointer}.account{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;flex-wrap:wrap}.account span{overflow-wrap:anywhere}.status{line-height:1.5;overflow-wrap:anywhere}
 
@@ -151,6 +151,24 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 .recipes-panel button:disabled{opacity:.55;cursor:default}
 #recipes-form textarea{resize:vertical;min-height:90px}
 @media(max-width:560px){.recipes-header h2{font-size:21px}.recipes-columns{grid-template-columns:minmax(0,1fr);gap:12px}.recipes-detail-head h3{font-size:22px;min-width:0;flex-basis:100%}.recipes-row{padding:14px}.recipes-detail{padding:14px}}
+/* Independent Books to Look At collection */
+#reading-look #look-search{width:100%;border-radius:12px}
+#reading-look .look-card{display:grid;gap:12px}
+#reading-look .look-card h3{margin:0;font-size:18px;overflow-wrap:anywhere}
+#reading-look .look-card p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+#reading-look .look-thumb{display:block;max-width:260px;width:100%;border:1px solid var(--border);border-radius:10px;padding:0;overflow:hidden;background:white;cursor:zoom-in}
+#reading-look .look-thumb img{width:100%;max-height:240px;object-fit:contain;display:block}
+#reading-look .look-card .record-actions button{min-height:44px}
+.look-editor{width:min(540px,calc(100% - 28px))}
+.look-editor .look-image-preview{display:grid;justify-items:start;gap:10px}
+.look-image-preview img{max-width:100%;max-height:210px;object-fit:contain;border:1px solid var(--border);border-radius:8px}
+.look-image-preview button{margin:0}
+.look-view-image{width:min(1000px,calc(100% - 24px));max-height:94vh;padding:14px}
+.look-view-header{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.look-view-header h2{margin:0;overflow-wrap:anywhere}
+.look-view-header .nav-back{margin:0}
+.look-view-image>img{display:block;width:auto;max-width:100%;height:auto;margin:auto}
+#look-edit-status:empty{display:none}
 </style></head><body><main><header><a class="hq-home-link" href="https://soph201096-alt.github.io/sophies-hq/" aria-label="Back to Sophie's HQ" title="Back to Sophie's HQ"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z"/></svg></a><h1><button type="button" id="chief-home" aria-label="Chief of Staff — return to home screen">Chief of Staff</button></h1></header><section id="login" class="login"><h2>Welcome</h2><p>Sign in with your Google account to continue.</p><button id="sign-in" class="auth-button" disabled>Sign in with Google</button><p id="auth-status" class="status" role="status">Connecting to Firebase…</p></section><div id="private-app" hidden><div class="account"><span id="account-name"></span><button id="sign-out" class="auth-button">Sign out</button></div><div id="home-view"><section class="assistant po-board" aria-labelledby="po-board-title"><div class="po-board-head"><h2 id="po-board-title">Personal Noticeboard</h2><button id="po-add-notice" class="auth-button" type="button" disabled>+ Add</button><button id="po-refresh" class="nav-back" type="button" aria-label="Refresh notices">Refresh</button></div><div id="po-notices" class="po-notices"></div><p id="po-board-status" class="po-status" role="status"></p></section><section><h2>Staff</h2><div class="grid" id="staff"></div></section><hr><section><h2><button type="button" id="extra-heading" class="extra-heading">Extra Staff</button></h2><div class="grid" id="extra"></div></section><hr><section class="assistant"><div class="heading"><span class="icon" id="assistant-icon" style="color:#9673C9"></span><h2>Chief of Staff Assistant</h2></div><p>Use ChatGPT as your AI assistant without connecting a paid API. Your website records stay here unless you choose to copy and share them.</p><form id="message-form" class="nav-form"><label>What would you like help with?<textarea id="ai-home-text" rows="4" placeholder="Ask your Chief of Staff…"></textarea></label><button class="auth-button" type="submit">Copy question for ChatGPT</button></form><p id="ai-home-status" role="status"></p><p><a id="ai-home-link" class="nav-back" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a></p><details><summary>Set up my dedicated AI assistant</summary><p>Paste your private ChatGPT conversation or Dot address here. Save it once for this browser.</p><form id="ai-link-form" class="nav-form"><label>Private ChatGPT conversation or Dot address<input id="ai-link-input" type="url" autocomplete="off" placeholder="https://chatgpt.com/c/…"></label><button class="auth-button" type="submit">Save assistant link</button><button class="nav-back" id="ai-link-reset" type="button">Remove saved link</button></form><p id="ai-link-status" role="status"></p><p><a id="ai-backup-link" class="nav-back" target="_blank" rel="noopener noreferrer" hidden>Open original chat (backup) ↗</a></p><p>This link is stored on this browser only, not in the public website or database. New tabs open in your current browser unless your device redirects them to the app.</p></details><p>Paste your question into your Chief of Staff assistant. Attach photos or documents there if needed. Nothing is sent automatically.</p></section><section class="assistant" style="margin-top:16px"><h2>Sort with ChatGPT later</h2><p>Save thoughts, questions and things you want to sort out later. Nothing is sent to ChatGPT automatically.</p><form id="ai-later-form" class="nav-form"><label>Your note<textarea id="ai-later-text" rows="4" required maxlength="20000" placeholder="Anything you want to remember…"></textarea></label><button id="ai-later-save" class="auth-button" type="submit" disabled>Save for later</button><button id="ai-later-cancel" class="nav-back" type="button" hidden>Cancel edit</button></form><p id="ai-later-status" role="status"></p><h3>Saved for later</h3><div class="record-actions"><a id="ai-later-link" class="nav-back" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a></div><div id="ai-later-list" class="record-list"></div></section></div>
 <section id="new-view" class="nav-panel" hidden><button id="new-back" class="nav-back" type="button">← Back to Chief of Staff</button><div class="assistant"><h2 id="new-heading"></h2><p id="new-help"></p><form id="new-form" class="nav-form record-form"><div id="new-fields" class="nav-form"></div><button id="new-save" class="auth-button" type="submit">Save entry</button><button id="new-cancel" type="button" class="nav-back" hidden>Cancel edit</button></form><p id="new-status" role="status"></p><div id="new-calc"></div></div><div id="place-search-panel" class="assistant" style="margin-top:16px" hidden><div class="nav-form"><label>Search saved places<input id="place-search" type="search" placeholder="Search by title..." autocomplete="off"></label></div><p id="place-search-status" role="status"></p></div><div id="new-list"></div><div id="new-share" class="assistant" style="margin-top:16px"><h2>Create note to share</h2><div class="record-actions"><button id="new-all" class="nav-back">Select all</button><button id="new-none" class="nav-back">Deselect all</button><button id="new-make" class="auth-button">Create note</button></div><div class="nav-form"><label>Generated note<textarea id="new-note" rows="6"></textarea></label></div><button id="new-copy" class="nav-back">Copy note</button><button id="new-send" class="nav-back">Share note</button></div></section>
 <section id="others-view" class="nav-panel" hidden><button id="others-back" class="nav-back" type="button">← Back to Chief of Staff</button><div class="assistant"><h2>For Others</h2><div class="grid" id="others-teams"></div></div></section><section id="flex-view" class="nav-panel" hidden>
@@ -218,6 +236,7 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
   <button type="button" class="department" data-reading-page="library"><span class="icon" id="reading-library-icon" style="color:#9673C9"></span><span>My Kindle Library</span></button>
   <button type="button" class="department" data-reading-page="goals"><span class="icon" id="reading-goals-icon" style="color:#D5A126"></span><span>My Reading Goals</span></button>
   <button type="button" class="department" data-reading-page="purchases"><span class="icon" id="reading-purchases-icon" style="color:#299B65"></span><span>My Book Purchases</span></button>
+  <button type="button" class="department" data-reading-page="look"><span class="icon" id="reading-look-icon" style="color:#7952B3"></span><span>Books to Look At</span></button>
  </div>
  <div id="reading-library" hidden>
   <div class="reading-heading"><div class="reading-book-add"><button id="reading-add-library" class="auth-button" type="button" disabled>+ Add book</button><span id="reading-last-library" class="reading-last-book" role="status" hidden></span></div></div>
@@ -247,6 +266,13 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
    <div id="reading-purchase-list" class="record-list"></div>
   </div>
  </div>
+ <div id="reading-look" hidden>
+  <div class="reading-heading"><button id="look-add" type="button" class="auth-button" disabled>+ Add item</button></div>
+  <div class="assistant">
+   <input type="search" id="look-search" aria-label="Search books to look at" placeholder="Search saved items…">
+   <div id="look-list" class="record-list"></div>
+  </div>
+ </div>
 </section>
 <dialog id="reading-editor" class="lock-dialog" aria-labelledby="reading-edit-title">
  <h2 id="reading-edit-title"></h2>
@@ -256,6 +282,25 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
   <p id="reading-edit-status" class="reading-status" role="status"></p>
   <div class="record-actions"><button id="reading-save" class="auth-button" type="submit">Save</button><button id="reading-cancel" class="nav-back" type="button">Cancel</button></div>
  </form>
+</dialog>
+
+<dialog id="look-editor" class="lock-dialog look-editor" aria-labelledby="look-edit-heading">
+ <h2 id="look-edit-heading">Add item</h2>
+ <form id="look-form" class="nav-form record-form">
+  <label>Title (optional)<input type="text" id="look-title" maxlength="250" placeholder="Book title or reminder"></label>
+  <label>Note (optional)<textarea id="look-note" maxlength="24000" rows="5" placeholder="Something you want to look up…"></textarea></label>
+  <label>Screenshot or photo (optional)<input id="look-file" type="file" accept="image/*"></label>
+  <div id="look-image-preview" class="look-image-preview" hidden>
+   <img id="look-preview-img" alt="Screenshot ready to save">
+   <button class="nav-back" type="button" id="look-remove-image">Remove image</button>
+  </div>
+  <p id="look-edit-status" class="reading-status" role="status"></p>
+  <div class="record-actions"><button type="submit" id="look-save" class="auth-button">Save</button><button type="button" id="look-cancel" class="nav-back">Cancel</button></div>
+ </form>
+</dialog>
+<dialog id="look-view-image" class="lock-dialog look-view-image" aria-labelledby="look-view-heading">
+ <div class="look-view-header"><h2 id="look-view-heading">Screenshot</h2><button id="look-image-close" type="button" class="nav-back">Close</button></div>
+ <img id="look-full-image" alt="Saved screenshot or photo">
 </dialog>
 
 <section id="tv-view" class="nav-panel tv-panel" hidden>
@@ -367,8 +412,8 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 <div class="assistant"><h2>Google Calendar appointments</h2><p id="calendar-period"></p><div id="calendar-results" class="record-list"></div><h3>Potential clashes and duplicates</h3><p id="calendar-conflicts">Connect Google Calendar first.</p><p>Only Google Calendar is checked here. Free time cannot be confirmed without checking Apple Calendar too.</p><button id="calendar-copy" class="nav-back" disabled>Copy schedule for ChatGPT</button><p id="calendar-copy-status" role="status"></p><textarea id="calendar-copy-fallback" rows="5" hidden readonly style="width:100%"></textarea></div>
 <div class="assistant"><h2>Apple Calendar</h2><p>On your iPhone, open the Calendar app to view your Apple calendars. On a tablet or computer you can also open iCloud Calendar. Apple appointments are not loaded into this website.</p><p><a class="nav-back" href="https://www.icloud.com/calendar/" target="_blank" rel="noopener noreferrer">Open iCloud Calendar ↗</a></p><p>Use your existing Chief of Staff chat to review both calendars if connected, check free time, travel and preparation, or request changes for your approval.</p></div>
 </div></section>
-</div><footer id="site-version" style="text-align:center;color:#625373;font-size:12px;margin:24px 0 8px">Site version: 28 December 2026 · Reading links</footer></main><script>
-const icons={recipes:'<path d="M4 2v7a3 3 0 0 0 6 0V2M7 2v20M20 2c-4 3-6 6-6 11h6M20 2v20"/>',reading:'<path d="M12 7c-3-3-6-4-10-3v15c4-1 7 0 10 3 3-3 6-4 10-3V4c-4-1-7 0-10 3Z M12 7v15"/>',readingGoals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',readingPurchases:'<path d="M4 7h16l1 14H3L4 7Z M8 8V5a4 4 0 0 1 8 0v3"/>',tvTracker:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 22h8M12 19v3M8 2l4 3 4-3"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M8 14h2M14 14h2M8 17h2"/>',navigation:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',email:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 5 10 8L22 5"/>',reminders:'<path d="m3 6 2 2 4-4M12 6h9M3 13l2 2 4-4M12 13h9M12 20h9"/>',call:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.6 3a2 2 0 0 1-.6 2l-1.3 1.3a16 16 0 0 0 6.2 6.2l1.3-1.3a2 2 0 0 1 1.7-.6l3 .6a2 2 0 0 1 1.7 2Z"/>',messages:'<path d="M21 3H3v15h4v4l5-4h9Z M7 8h10M7 12h7"/>',banking:'<rect x="2" y="5" width="20" height="15" rx="2"/><path d="M22 10h-7v5h7M17 12.5h.1"/>',paperwork:'<path d="M6 2h8l5 5v15H6Z M14 2v6h5M9 12h7M9 16h7"/>',notes:'<path d="M3 3h18v12l-6 6H3Z M15 21v-6h6M7 8h10M7 12h7"/>',baba:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',assistant:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/>'};
+</div><footer id="site-version" style="text-align:center;color:#625373;font-size:12px;margin:24px 0 8px">Site version: 28 December 2026 · Books to Look At</footer></main><script>
+const icons={readingLook:'<path d="M3 5c3-1 6 0 9 2 3-2 6-3 9-2v13c-3-1-6 0-9 2-3-2-6-3-9-2Z M12 7v13"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="m21 20 2 2"/>',recipes:'<path d="M4 2v7a3 3 0 0 0 6 0V2M7 2v20M20 2c-4 3-6 6-6 11h6M20 2v20"/>',reading:'<path d="M12 7c-3-3-6-4-10-3v15c4-1 7 0 10 3 3-3 6-4 10-3V4c-4-1-7 0-10 3Z M12 7v15"/>',readingGoals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',readingPurchases:'<path d="M4 7h16l1 14H3L4 7Z M8 8V5a4 4 0 0 1 8 0v3"/>',tvTracker:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 22h8M12 19v3M8 2l4 3 4-3"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M8 14h2M14 14h2M8 17h2"/>',navigation:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',email:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 5 10 8L22 5"/>',reminders:'<path d="m3 6 2 2 4-4M12 6h9M3 13l2 2 4-4M12 13h9M12 20h9"/>',call:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.6 3a2 2 0 0 1-.6 2l-1.3 1.3a16 16 0 0 0 6.2 6.2l1.3-1.3a2 2 0 0 1 1.7-.6l3 .6a2 2 0 0 1 1.7 2Z"/>',messages:'<path d="M21 3H3v15h4v4l5-4h9Z M7 8h10M7 12h7"/>',banking:'<rect x="2" y="5" width="20" height="15" rx="2"/><path d="M22 10h-7v5h7M17 12.5h.1"/>',paperwork:'<path d="M6 2h8l5 5v15H6Z M14 2v6h5M9 12h7M9 16h7"/>',notes:'<path d="M3 3h18v12l-6 6H3Z M15 21v-6h6M7 8h10M7 12h7"/>',baba:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',assistant:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/>'};
 const staff=[['Navigation Staff','navigation','#3485ED'],['Email Staff','email','#3485ED'],['Calendar Staff','calendar','#3485ED'],['Reminders Staff','reminders','#E39B35'],['Call Staff','call','#299B65'],['Messages Staff','messages','#299B65'],['Banking Staff','banking','#9673C9'],['Paperwork Staff','paperwork','#777777'],['Notes Staff','notes','#D5A126'],['Reading Staff','reading','#9673C9']];const extra=[['Things to Take','take','#299B65'],['My Personal Reference File','profile','#7952B3'],['My Places','places','#3485ED'],['Useful Calculators','calculators','#299B65'],['Countdowns & Time Since','countdowns','#DC5274'],['Spare Staff','spareStaff','#7952B3'],['Personal Routines','personalRoutines','#9673C9'],['Weekly Planning','weeklyPlanning','#9673C9'],['TV Tracker','tvTracker','#9673C9'],['Recipes','recipes','#7952B3'],['For Others','forOthers','#3485ED']];function svg(name){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[({profile:'baba',places:'navigation',calculators:'banking',countdowns:'calendar',danielHub:'notes',take:'notes',forOthers:'messages',shirleyTeam:'messages',dadTeam:'messages',spareStaff:'notes',personalRoutines:'reminders',weeklyPlanning:'calendar'})[name]||name]+'</svg>'}const staffShortcutButtons=new Map();function render(items,id){for(const [name,key,colour] of items){const b=document.createElement('button');b.type='button';b.className='department';const icon=document.createElement('span');icon.className='icon';icon.style.color=colour;icon.innerHTML=svg(key);const label=document.createElement('span');label.textContent=name;b.append(icon,label);b.addEventListener('click',()=>key==='navigation'?showNavigation():['profile','places','calculators','countdowns'].includes(key)?document.dispatchEvent(new CustomEvent('open-new',{detail:key})):key==='personalRoutines'?document.dispatchEvent(new Event('open-personal-routines')):key==='weeklyPlanning'?document.dispatchEvent(new Event('open-weekly-planning')):key==='tvTracker'?document.dispatchEvent(new Event('open-tv-tracker')):key==='reading'?document.dispatchEvent(new Event('open-reading-staff')):key==='recipes'?document.dispatchEvent(new Event('open-recipes')):key==='forOthers'?document.dispatchEvent(new Event('open-others')):['shirleyTeam','dadTeam','spareStaff'].includes(key)?document.dispatchEvent(new CustomEvent('open-flex',{detail:key})):key==='take'?document.dispatchEvent(new Event('open-take')):key==='danielHub'?document.dispatchEvent(new Event('open-daniel-hub')):key==='baba'?document.dispatchEvent(new Event('open-baba')):key==='messages'?document.dispatchEvent(new Event('open-messages')):key==='email'?document.dispatchEvent(new Event('open-email')):key==='banking'?document.dispatchEvent(new Event('open-banking')):key==='calendar'?document.dispatchEvent(new Event('open-calendar')):key==='reminders'?document.dispatchEvent(new Event('open-reminders')):['call','notes','paperwork'].includes(key)?document.dispatchEvent(new CustomEvent('open-records',{detail:key})):alert(name+' will be connected during setup.'));document.getElementById(id).append(b);if(id==='staff'||id==='extra')staffShortcutButtons.set(key,b)}}render(staff,'staff');render(extra,'extra');render([["Shirley's Team",'shirleyTeam','#3485ED'],["Dad's Team",'dadTeam','#3485ED']],'others-teams');document.getElementById('assistant-icon').innerHTML=svg('assistant');
 
 const homeView=document.getElementById('home-view'), navView=document.getElementById('navigation-view');
@@ -1167,7 +1212,7 @@ try {
  function readingDeleteYear(d,year){readingGoalFor(d,year);d.years=d.years.filter(y=>y.year!==year)}
  function readingCompleteBook(d,year,id){const y=readingGoalFor(d,year),b=readingBookFor(d,id);if(b.reading!=='Read')throw Error('Mark this book as Read before recording it as completed.');if(y.completedIds.includes(id))throw Error('This book is already counted for this year.');y.completedIds.push(id)}
  function readingRenderLatestBook(){const last=readingReady&&readingOn()?readingData.books.reduce((latest,b)=>!latest||b.number>latest.number?b:latest,null):null;const value=last?last.number+'. '+last.title:'';for(const id of ['reading-last-library','reading-last-purchases']){const label=$(id);if(label.textContent!==value)label.textContent=value;label.hidden=!last}}
- function readingControls(){readingRenderLatestBook();const ready=readingEditable();$('reading-add-library').disabled=!ready;$('reading-add-purchase').disabled=!ready;$('reading-add-year').disabled=!ready;$('reading-refresh').hidden=!readingPage||readingPage==='menu';$('reading-refresh').disabled=readingBusy||readingLoading||!!readingEditorMode;$('reading-save').disabled=!ready;$('reading-cancel').disabled=readingBusy;$('reading-next-link').disabled=!ready;}
+ function readingControls(){readingRenderLatestBook();const ready=readingEditable();$('reading-add-library').disabled=!ready;$('reading-add-purchase').disabled=!ready;$('reading-add-year').disabled=!ready;$('reading-refresh').hidden=!readingPage||readingPage==='menu';$('reading-refresh').disabled=readingBusy||readingLoading||!!readingEditorMode;$('reading-save').disabled=!ready;$('reading-cancel').disabled=readingBusy;$('reading-next-link').disabled=!ready;$('reading-back').disabled=false;if(readingPage==='look')lookControls();}
  function readingMatch(b,q){return !q||readingKey(b.title+' '+b.author).includes(q)}
  function readingBookRow(b,mode){
   const card=readingEl('article',undefined,'record-card reading-card'),title=readingEl('div',undefined,'reading-title');title.append(readingEl('h3',b.number+'. '+b.title),readingEl('p',b.author||'Author not recorded'));
@@ -1199,7 +1244,7 @@ try {
   $('reading-goal-record').hidden=false;const candidates=readingData.books.filter(b=>b.reading==='Read'&&!y.completedIds.includes(b.id)).sort((a,b)=>a.number-b.number);
   readingOption(available,'',candidates.length?'Choose a finished book':'No uncounted finished books');for(const b of candidates)readingOption(available,b.id,b.title+(b.author?' — '+b.author:''));available.disabled=!readingEditable()||!candidates.length;$('reading-complete').disabled=true;
  }
- function readingRender(){readingControls();if(readingPage==='library')readingRenderBooks('library');if(readingPage==='purchases')readingRenderBooks('purchases');if(readingPage==='goals')readingRenderGoals();}
+ function readingRender(){readingControls();if(readingPage==='library')readingRenderBooks('library');if(readingPage==='purchases')readingRenderBooks('purchases');if(readingPage==='goals')readingRenderGoals();if(readingPage==='look')lookrender();}
  async function readingLoad(){if(!readingOn()||readingBusy||readingEditorMode)return;const g=++readingEpoch;readingReady=false;readingLoading=true;readingStatus('Loading saved reading records…');readingRender();try{const next=readingDecode(await getDocFromServer(readingRef));if(g!==readingEpoch||!readingOn())return;readingData=next;readingReady=true;readingStatus('')}catch(e){if(g===readingEpoch&&readingOn()){readingStatus('Could not load your reading records. Select Refresh and try again.');}}finally{if(g===readingEpoch){readingLoading=false;readingRender();}}}
  async function readingWrite(change,after=()=>readingStatus('Saved.')){
   if(!readingEditable())return false;const g=readingEpoch,rev=readingData.rev;readingBusy=true;readingStatus('Saving…');readingEditStatus('');readingRender();
@@ -1238,13 +1283,13 @@ try {
  });}
  function readingCorrectionEditor(y){readingStartEditor('Correct completed record','correct-completed',()=>{const label=readingEl('label','Remove a book from the '+y.year+' completed count'),s=readingEl('select');s.required=true;readingOption(s,'','Choose a book').disabled=true;for(const id of y.completedIds){const b=readingBookFor(readingData,id);readingOption(s,b.id,b.title+(b.author?' — '+b.author:''))}label.append(s);$('reading-edit-fields').append(label);$('reading-edit-context').textContent='This only corrects the annual goal. The book stays in your library.';$('reading-save').textContent='Confirm correction';return ()=>{if(!s.value)throw Error('Choose the book to correct.');const id=s.value;return readingWrite(d=>{const goal=readingGoalFor(d,y.year);goal.completedIds=goal.completedIds.filter(x=>x!==id)},()=>{readingCloseEditor();readingStatus('Completed count corrected.')})};});}
  function readingResetFilter(page){const root=$(page==='library'?'reading-library-filter':'reading-purchase-filter');for(const b of root.querySelectorAll('button[data-value]'))b.setAttribute('aria-pressed',String(b.dataset.value===readingFilter[page]));}
- function readingGo(page){if(readingBusy||readingEditorMode)return;readingPage=page;const names={menu:'Reading Staff',library:'My Kindle Library',goals:'My Reading Goals',purchases:'My Book Purchases'};$('reading-heading-title').textContent=names[page];$('reading-back').textContent=page==='menu'?'← Back to Chief of Staff':'← Reading Staff';$('reading-menu').hidden=page!=='menu';for(const p of ['library','goals','purchases'])$('reading-'+p).hidden=page!==p;$('reading-header-icon').innerHTML=svg(page==='goals'?'readingGoals':page==='purchases'?'readingPurchases':'reading');if(!readingLoading)readingStatus('');readingRender();if(page!=='menu'&&!readingReady&&!readingLoading)readingLoad();window.scrollTo(0,0);}
- function readingClear(){++readingEpoch;readingData=readingBlank();readingReady=false;readingBusy=false;readingLoading=false;readingPage='';readingYear=null;readingCloseEditor();$('reading-view').hidden=true;readingStatus('');$('reading-library-search').value='';$('reading-purchase-search').value='';$('reading-library-list').replaceChildren();$('reading-purchase-list').replaceChildren();$('reading-goal-summary').replaceChildren();$('reading-year-select').replaceChildren();$('reading-completed-book').replaceChildren();$('reading-link-count').textContent='';readingFilter.library=readingFilter.purchases='All';readingResetFilter('library');readingResetFilter('purchases');readingControls()}
+ function readingGo(page){if(readingBusy||readingEditorMode)return;if(readingPage==='look'&&page!=='look'){if(!lookLeaveAllowed())return;lookClear();}readingPage=page;const names={menu:'Reading Staff',library:'My Kindle Library',goals:'My Reading Goals',purchases:'My Book Purchases',look:'Books to Look At'};$('reading-heading-title').textContent=names[page];$('reading-back').textContent=page==='menu'?'← Back to Chief of Staff':'← Reading Staff';$('reading-menu').hidden=page!=='menu';for(const p of ['library','goals','purchases','look'])$('reading-'+p).hidden=page!==p;$('reading-header-icon').innerHTML=svg(page==='goals'?'readingGoals':page==='purchases'?'readingPurchases':page==='look'?'readingLook':'reading');if(!readingLoading)readingStatus('');readingRender();if(page==='look'){if(!lookReady&&!lookLoading)lookLoad();}else if(page!=='menu'&&!readingReady&&!readingLoading)readingLoad();window.scrollTo(0,0);}
+ function readingClear(){lookClear();++readingEpoch;readingData=readingBlank();readingReady=false;readingBusy=false;readingLoading=false;readingPage='';readingYear=null;readingCloseEditor();$('reading-view').hidden=true;readingStatus('');$('reading-library-search').value='';$('reading-purchase-search').value='';$('reading-library-list').replaceChildren();$('reading-purchase-list').replaceChildren();$('reading-goal-summary').replaceChildren();$('reading-year-select').replaceChildren();$('reading-completed-book').replaceChildren();$('reading-link-count').textContent='';readingFilter.library=readingFilter.purchases='All';readingResetFilter('library');readingResetFilter('purchases');readingControls()}
  function readingOpen(){if(!permitted()||readingBusy)return;readingClear();homeView.hidden=true;$('reading-view').hidden=false;readingGo('menu');}
- function readingHome(){if(readingBusy){alert('Please wait for saving to finish.');return;}if(readingEditorMode&&!confirm('Leave Reading Staff without saving your current edit?'))return;readingClear();homeView.hidden=false;window.scrollTo(0,0)}
- $('reading-library-icon').innerHTML=svg('reading');$('reading-goals-icon').innerHTML=svg('readingGoals');$('reading-purchases-icon').innerHTML=svg('readingPurchases');
+ function readingHome(){if(readingPage==='look'&&!lookLeaveAllowed())return;if(readingBusy){alert('Please wait for saving to finish.');return;}if(readingEditorMode&&!confirm('Leave Reading Staff without saving your current edit?'))return;readingClear();homeView.hidden=false;window.scrollTo(0,0)}
+ $('reading-library-icon').innerHTML=svg('reading');$('reading-goals-icon').innerHTML=svg('readingGoals');$('reading-purchases-icon').innerHTML=svg('readingPurchases');$('reading-look-icon').innerHTML=svg('readingLook');
  document.addEventListener('open-reading-staff',readingOpen);for(const b of $('reading-menu').querySelectorAll('[data-reading-page]'))b.onclick=()=>readingGo(b.dataset.readingPage);
- $('reading-back').onclick=()=>{if(readingBusy)return;if(readingPage==='menu')readingHome();else readingGo('menu')};$('reading-refresh').onclick=readingLoad;
+ $('reading-back').onclick=()=>{if(readingBusy)return;if(readingPage==='menu')readingHome();else readingGo('menu')};$('reading-refresh').onclick=()=>readingPage==='look'?lookLoad():readingLoad();
  $('reading-add-library').onclick=$('reading-add-purchase').onclick=()=>readingBookEditor();$('reading-add-year').onclick=()=>readingYearEditor();
  for(const [id,page] of [['reading-library-filter','library'],['reading-purchase-filter','purchases']])for(const b of $(id).querySelectorAll('button[data-value]'))b.onclick=()=>{readingFilter[page]=b.dataset.value;readingResetFilter(page);readingRenderBooks(page)};
  $('reading-library-search').oninput=()=>readingRenderBooks('library');$('reading-purchase-search').oninput=()=>readingRenderBooks('purchases');
@@ -1252,8 +1297,182 @@ try {
  $('reading-complete').onclick=()=>{const id=$('reading-completed-book').value,y=readingYear;if(!id||!readingEditable())return;readingWrite(d=>readingCompleteBook(d,y,id),()=>readingStatus(readingBookFor(readingData,id).title+' recorded as completed in '+y+'.'));};
  $('reading-next-link').onclick=()=>{const next=readingData.books.filter(b=>!b.link).sort((a,b)=>a.number-b.number)[0];if(next)readingLinkEditor(next.id)};
  $('reading-form').onsubmit=e=>{e.preventDefault();if(!readingEditable()||!readingEditorSave)return;try{readingEditorSave()}catch(err){readingEditStatus(err.message)}};$('reading-cancel').onclick=()=>{if(!readingBusy)readingCloseEditor()};$('reading-editor').addEventListener('cancel',e=>{e.preventDefault();if(!readingBusy)readingCloseEditor()});
- window.addEventListener('focus',()=>{if(readingOn()&&readingPage!=='menu'&&!readingEditorMode&&!readingBusy&&!readingLoading)readingLoad()});
+ window.addEventListener('focus',()=>{if(readingOn()&&readingPage!=='menu'&&readingPage!=='look'&&!readingEditorMode&&!readingBusy&&!readingLoading)readingLoad()});
 
+
+ // Books to Look At uses its own private records, never the Kindle library document.
+ const lookKind='reading-look-at-v1',lookImageLimit=720000;
+ let lookEpoch=0,lookRows=[],lookReady=false,lookLoading=false,lookBusy=false,lookDraft=null,lookProcessing=false,lookFileEpoch=0;
+ const lookOn=()=>readingOn()&&readingPage==='look';
+ const lookActive=g=>lookOn()&&g===lookEpoch;
+ const lookEditable=()=>lookOn()&&lookReady&&!lookBusy&&!lookLoading;
+ const lookRef=id=>doc(col('note'),id);
+ const lookEditorStatus=t=>$('look-edit-status').textContent=t;
+ const lookValidImage=v=>typeof v==='string'&&(v===''||(v.length<=lookImageLimit&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(v)));
+ function lookValidate(r){
+  if(!r||!Number.isSafeInteger(r.rev)||r.rev<1||typeof r.title!=='string'||r.title.length>250||typeof r.note!=='string'||r.note.length>24000||!lookValidImage(r.image)||(!r.title.trim()&&!r.note.trim()&&!r.image))throw Error('Saved item could not be read.');
+  return r;
+ }
+ function lookDecode(snap){
+  if(!snap.exists())return null;
+  const x=snap.data();if(x.extraKind!==lookKind||typeof x.body!=='string'||!snap.id.startsWith('reading-look-'))throw Error('Books to Look At storage conflict.');
+  const data=lookValidate({...JSON.parse(x.body),image:x.image||''});
+  return {...data,id:snap.id,modified:x.updatedAt?.toMillis?.()||0};
+ }
+ function lookDocument(item){
+  lookValidate(item);const body=JSON.stringify({title:item.title,note:item.note,rev:item.rev});
+  if(item.image.length+new TextEncoder().encode(body).length>850000)throw Error('This item is too large to save.');
+  return {extraKind:lookKind,title:item.title,body,image:item.image,updatedAt:serverTimestamp()};
+ }
+ function lookLabel(item){return item.title|| (item.note?'Book note':'Saved screenshot');}
+ function lookBtn(text,fn){const b=readingEl('button',text,'nav-back');b.type='button';b.onclick=fn;b.disabled=!lookEditable();return b;}
+ function lookControls(){
+  const ready=lookEditable();
+  $('look-add').disabled=!ready;$('look-save').disabled=!ready||lookProcessing;$('look-cancel').disabled=lookBusy;
+  $('look-title').disabled=lookBusy;$('look-note').disabled=lookBusy;$('look-file').disabled=lookBusy;
+  $('look-remove-image').disabled=lookBusy;
+  if(lookOn()){$('reading-refresh').disabled=lookBusy||lookLoading||!!lookDraft||$('look-view-image').open;$('reading-back').disabled=lookBusy;}
+ }
+ function lookrender(){
+  lookControls();
+  const root=$('look-list');root.replaceChildren();if(!lookReady||!lookOn())return;
+  const q=readingKey($('look-search').value),found=lookRows.filter(r=>!q||readingKey(r.title+' '+r.note).includes(q)).sort((a,b)=>b.modified-a.modified||a.id.localeCompare(b.id));
+  if(!found.length){root.append(readingEl('p',q?'No matching items.':'No books to look at yet. Add a note or screenshot.','reading-empty'));return;}
+  for(const r of found){
+   const card=readingEl('article',undefined,'record-card look-card');card.append(readingEl('h3',lookLabel(r)));
+   if(r.note)card.append(readingEl('p',r.note));
+   if(r.image){
+    const b=readingEl('button',undefined,'look-thumb');b.type='button';b.setAttribute('aria-label','View screenshot for '+lookLabel(r));b.disabled=lookBusy;b.onclick=()=>lookFullImage(r);
+    const img=readingEl('img');img.src=r.image;img.alt='Saved screenshot or photo';img.loading='lazy';b.append(img);card.append(b);
+   }
+   const actions=readingEl('div',undefined,'record-actions');actions.append(lookBtn('Edit',()=>lookOpenEditor(r)));const del=lookBtn('Delete',()=>lookDelete(r));del.className='nav-back reading-delete';actions.append(del);card.append(actions);root.append(card);
+  }
+ }
+ function lookFullImage(r){
+  if(!lookEditable()||!lookValidImage(r.image)||!r.image)return;
+  $('look-view-heading').textContent=lookLabel(r);
+  $('look-full-image').src=r.image;
+  if(!$('look-view-image').open)$('look-view-image').showModal();lookControls();
+ }
+ function lookCloseImage(){if($('look-view-image').open)$('look-view-image').close();$('look-full-image').removeAttribute('src');$('look-view-heading').textContent='Screenshot';lookControls();}
+ async function lookLoad(){
+  if(!lookOn()||lookLoading||lookBusy||lookDraft||$('look-view-image').open)return;
+  const g=lookEpoch;lookReady=false;lookLoading=true;readingStatus('Loading saved items…');lookrender();
+  try{
+   const snapshot=await getDocsFromServer(query(col('note'),where('extraKind','==',lookKind)));
+   if(!lookActive(g))return;lookRows=snapshot.docs.map(lookDecode);lookReady=true;readingStatus('');
+  }catch(e){if(lookActive(g)){readingStatus('Could not load your saved items. Select Refresh to try again.');}}
+  finally{if(lookActive(g)){lookLoading=false;lookrender();}}
+ }
+ function lookPreview(){
+  const img=$('look-preview-img'),value=lookDraft?.image||'';
+  $('look-image-preview').hidden=!value;
+  if(value)img.src=value;else img.removeAttribute('src');
+  lookControls();
+ }
+ function lookResetEditor(){
+  ++lookFileEpoch;lookProcessing=false;lookDraft=null;
+  if($('look-editor').open)$('look-editor').close();$('look-form').reset();$('look-file').value='';$('look-preview-img').removeAttribute('src');$('look-image-preview').hidden=true;lookEditorStatus('');
+ }
+ function lookOpenEditor(r=null){
+  if(!lookEditable())return;
+  lookResetEditor();lookDraft={id:r?.id||'',rev:r?.rev||0,image:r?.image||'',original:{title:r?.title||'',note:r?.note||'',image:r?.image||''}};
+  $('look-edit-heading').textContent=r?'Edit item':'Add item';$('look-title').value=r?.title||'';$('look-note').value=r?.note||'';$('look-save').textContent=r?'Save changes':'Save';
+  lookPreview();$('look-editor').showModal();lookControls();
+ }
+ function lookDirty(){return !!lookDraft&&($('look-title').value!==lookDraft.original.title||$('look-note').value!==lookDraft.original.note||lookDraft.image!==lookDraft.original.image||lookProcessing)}
+ function lookCancel(){
+  if(lookBusy)return;
+  if(lookDirty()&&!confirm('Discard unsaved changes to this item?'))return;
+  lookResetEditor();lookControls();if(!lookReady&&!lookLoading)lookLoad();
+ }
+ // Re-encode images locally to a bounded raster representation. No public uploads.
+ async function lookEncodeImage(file){
+  if(!file||file.size>30*1024*1024)throw Error('Choose an image under 30 MB.');
+  if(file.type&&(!file.type.startsWith('image/')||file.type==='image/svg+xml'))throw Error('Choose a screenshot or photo.');
+  const url=URL.createObjectURL(file);
+  try{
+   const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('This image could not be opened. Try a PNG or JPEG screenshot.'));img.src=url;});
+   if(!img.naturalWidth||!img.naturalHeight)throw Error('This image could not be opened.');
+   const canvas=document.createElement('canvas'),scale=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight),Math.sqrt(4000000/(img.naturalWidth*img.naturalHeight)));
+   let size=scale;
+   for(let round=0;round<6;round++){
+    canvas.width=Math.max(1,Math.round(img.naturalWidth*size));canvas.height=Math.max(1,Math.round(img.naturalHeight*size));
+    const ctx=canvas.getContext('2d');if(!ctx)throw Error('Your browser could not prepare this image.');
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    for(const quality of [.94,.86,.78,.68]){
+     let result=canvas.toDataURL('image/webp',quality);if(!result.startsWith('data:image/webp;'))result=canvas.toDataURL('image/jpeg',quality);
+     if(result&&lookValidImage(result))return result;
+    }
+    size*=.8;
+   }
+   throw Error('This image is too large to save. Try a smaller screenshot.');
+  } finally{URL.revokeObjectURL(url)}
+ }
+ async function lookSelectImage(){
+  const file=$('look-file').files?.[0];if(!file||!lookDraft||lookBusy)return;
+  const g=lookEpoch,f=++lookFileEpoch;lookProcessing=true;lookEditorStatus('Preparing image…');lookControls();
+  try{
+   const result=await lookEncodeImage(file);
+   if(!lookActive(g)||f!==lookFileEpoch||!lookDraft)return;
+   lookDraft.image=result;lookEditorStatus('Image ready to save.');lookPreview();
+  }catch(e){if(lookActive(g)&&f===lookFileEpoch&&lookDraft)lookEditorStatus(e.message||'Could not prepare the image.');}
+  finally{if(lookActive(g)&&f===lookFileEpoch&&lookDraft){lookProcessing=false;$('look-file').value='';lookControls();}}
+ }
+ function lookRemoveImage(){if(!lookDraft||lookBusy)return;++lookFileEpoch;lookProcessing=false;lookDraft.image='';$('look-file').value='';lookEditorStatus('');lookPreview();}
+ async function lookSave(e){
+  e.preventDefault();if(!lookEditable()||!lookDraft||lookProcessing)return;
+  const draft=lookDraft,g=lookEpoch,id=draft.id||'reading-look-'+newId();
+  const item={id,title:readingText($('look-title').value),note:readingText($('look-note').value),image:draft.image,rev:draft.rev+1,modified:Date.now()};
+  if(!item.title&&!item.note&&!item.image){lookEditorStatus('Enter a title or note, or choose an image.');return;}
+  try{lookValidate(item);lookDocument(item);}catch(e){lookEditorStatus(e.message);return;}
+  lookBusy=true;lookEditorStatus('Saving…');lookControls();
+  try{
+   await runTransaction(db,async tx=>{
+    if(!lookActive(g))throw Error('Page closed.');
+    const ref=lookRef(id),snap=await tx.get(ref);if(!lookActive(g))throw Error('Page closed.');
+    const current=lookDecode(snap);
+    if(draft.id?(!current||current.rev!==draft.rev):!!current)throw Error('Conflict');
+    tx.set(ref,{...lookDocument(item),...(current?{}:{createdAt:serverTimestamp()})},{merge:true});
+   });
+   if(!lookActive(g))return;
+   lookRows=lookRows.filter(r=>r.id!==id);lookRows.push(item);lookBusy=false;lookResetEditor();readingStatus('Item saved.');lookrender();
+  }catch(e){
+   if(lookActive(g)){
+    lookBusy=false;
+    if(e.message==='Conflict'){lookReady=false;lookEditorStatus('This item changed on another device. Cancel and refresh before editing again.');}
+    else lookEditorStatus('Could not save. Your note and image are still here. Please try again.');
+    lookControls();
+   }
+  }
+ }
+ async function lookDelete(r){
+  if(!lookEditable()||!confirm('Permanently delete “'+lookLabel(r)+'” and its saved screenshot, if any?'))return;
+  const g=lookEpoch;lookBusy=true;readingStatus('Deleting…');lookrender();
+  try{
+   await runTransaction(db,async tx=>{
+    if(!lookActive(g))throw Error('Page closed.');
+    const ref=lookRef(r.id),snap=await tx.get(ref);if(!lookActive(g))throw Error('Page closed.');
+    const current=lookDecode(snap);if(!current||current.rev!==r.rev)throw Error('Conflict');tx.delete(ref);
+   });
+   if(!lookActive(g))return;lookRows=lookRows.filter(row=>row.id!==r.id);lookBusy=false;readingStatus('Item deleted.');lookrender();
+  }catch(e){
+   if(lookActive(g)){lookBusy=false;if(e.message==='Conflict'){lookReady=false;readingStatus('This item changed on another device. Refresh and try again.');}else readingStatus('Could not delete. Please try again.');lookrender();}
+  }
+ }
+ function lookClear(){
+  ++lookEpoch;lookRows=[];lookReady=false;lookLoading=false;lookBusy=false;
+  lookResetEditor();lookCloseImage();$('look-search').value='';$('look-list').replaceChildren();
+ }
+ function lookLeaveAllowed(){
+  if(lookBusy){alert('Please wait for saving to finish.');return false;}
+  return !lookDirty()||confirm('Leave Books to Look At without saving your changes?');
+ }
+ $('look-add').onclick=()=>lookOpenEditor();$('look-search').oninput=lookrender;
+ $('look-form').onsubmit=lookSave;$('look-file').onchange=lookSelectImage;$('look-remove-image').onclick=lookRemoveImage;$('look-cancel').onclick=lookCancel;
+ $('look-editor').addEventListener('cancel',e=>{e.preventDefault();lookCancel()});
+ $('look-image-close').onclick=lookCloseImage;$('look-view-image').addEventListener('cancel',e=>{e.preventDefault();lookCloseImage()});
+ window.addEventListener('focus',()=>{if(lookOn()&&!lookDraft&&!lookBusy&&!lookLoading&&!$('look-view-image').open)lookLoad()});
 
  // Recipes uses the same private personalNotes collection, with an independent
  // per-recipe document type and transactional revision checks.
