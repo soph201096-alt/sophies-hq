@@ -91,12 +91,18 @@
 <header><h1>End of Life Planner</h1><a id="back-hq" href="index.html?staff=secret-space">← Back to Secret Space</a></header>
 <section id="gate" class="gate-panel"><h2 id="gate-title">Opening planner…</h2><p id="gate-detail" role="status" aria-live="polite">Checking access.</p>
 <button id="owner-login" class="auth-button" hidden>Sign in with Google</button>
-<form id="setup-form" hidden autocomplete="off"><p>Choose a strong recovery password. This password encrypts your saved planner. It cannot be recovered by the website, so keep it somewhere safe.</p>
-<label for="setup-password">Choose password (at least 20 characters)</label><div class="gate-row"><input id="setup-password" type="password" required minlength="20" maxlength="128" autocomplete="new-password" spellcheck="false"><button type="button" id="generate-password" class="nav-back">Generate strong password</button><button type="button" id="show-password" class="nav-back">Show</button></div>
-<label for="setup-confirm">Confirm password</label><input id="setup-confirm" type="password" required minlength="20" maxlength="128" autocomplete="new-password" spellcheck="false">
-<label class="gate-check"><input id="recorded" type="checkbox" required> I have recorded this password somewhere safe and understand that it cannot be recovered by the website.</label>
-<button class="auth-button" type="submit" id="setup-submit">Set planner password</button></form>
-<form id="unlock-form" hidden autocomplete="off"><label for="unlock-password">Password</label><input id="unlock-password" type="password" required autocomplete="current-password" spellcheck="false"><button type="submit" id="unlock-submit" class="auth-button">Unlock planner</button></form>
+<form id="setup-form" hidden autocomplete="off">
+<label for="setup-pin">Choose a 4-digit PIN</label><input id="setup-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" required minlength="4" maxlength="4" autocomplete="new-password">
+<label for="setup-confirm">Confirm PIN</label><input id="setup-confirm" type="password" inputmode="numeric" pattern="[0-9]{4}" required minlength="4" maxlength="4" autocomplete="new-password">
+<button class="auth-button" type="submit" id="setup-submit">Set planner PIN</button></form>
+<form id="unlock-form" hidden autocomplete="off"><label for="unlock-pin">4-digit PIN</label><input id="unlock-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" required autocomplete="off"><button type="submit" id="unlock-submit" class="auth-button">Unlock planner</button></form>
+<form id="migrate-form" hidden autocomplete="off"><p>Your existing planner uses a separate encryption password. Switching to a PIN keeps your records but relies on Google sign-in for security.</p>
+<label for="old-password">Current planner password</label><input id="old-password" type="password" required autocomplete="current-password" spellcheck="false">
+<label for="migration-pin">New 4-digit PIN</label><input id="migration-pin" type="password" pattern="[0-9]{4}" inputmode="numeric" minlength="4" maxlength="4" required autocomplete="new-password">
+<label for="migration-confirm">Confirm PIN</label><input id="migration-confirm" type="password" pattern="[0-9]{4}" inputmode="numeric" minlength="4" maxlength="4" required autocomplete="new-password">
+<label class="gate-check"><input id="accept-switch" type="checkbox" required> I understand that Google sign-in will be the main protection and the PIN will be a privacy lock.</label>
+<button class="auth-button" type="submit">Switch to PIN</button><button type="button" id="use-password" class="nav-back">Open with current password instead</button></form>
+<form id="legacy-form" hidden autocomplete="off"><label for="legacy-password">Current planner password</label><input id="legacy-password" type="password" required autocomplete="current-password"><button class="auth-button" type="submit">Unlock planner</button><button type="button" class="nav-back" id="switch-pin">Switch to PIN</button></form>
 <p id="gate-error" class="gate-error" role="alert"></p></section>
 <section id="plan-view" class="nav-panel" hidden>
   <div class="plan-top">
@@ -135,28 +141,34 @@ const bytes=n=>crypto.getRandomValues(new Uint8Array(n));
 function b64(buffer){const a=new Uint8Array(buffer);let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s)}
 function un64(s){if(typeof s!=='string'||s.length>1400000)throw Error('Invalid encrypted record');return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
 function randomRecovery(){const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from(bytes(24),a=>alphabet[a&31]).join('').match(/.{4}/g).join('-')}
-async function deriveKey(secret,salt){if(typeof secret!=='string'||secret.length<20)throw Error('Invalid recovery password');let base=await crypto.subtle.importKey('raw',enc.encode(secret),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:un64(salt),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function deriveKey(secret,salt,exportable=false){if(typeof secret!=='string'||secret.length<20)throw Error('Invalid recovery password');let base=await crypto.subtle.importKey('raw',enc.encode(secret),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:un64(salt),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},exportable,['encrypt','decrypt'])}
 async function seal(key,value,aad){const iv=bytes(12),plain=enc.encode(JSON.stringify(value));if(plain.length>680000)throw Error('This page is too long to save. Please shorten the entries.');const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(aad)},key,plain);return {iv:b64(iv),ciphertext:b64(ciphertext)}}
 async function unseal(key,value,aad){if(!value||typeof value.iv!=='string'||typeof value.ciphertext!=='string'||un64(value.iv).length!==12)throw Error('Invalid encrypted record');const plaintext=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(value.iv),additionalData:enc.encode(aad)},key,un64(value.ciphertext));return JSON.parse(dec.decode(plaintext))}
 const metaAAD=id=>'end-of-life/v1/'+id+'/meta';
 const pageAAD=(id,n,rev)=>'end-of-life/v1/'+id+'/page/'+n+'/'+rev;
 
+// PIN is a privacy check only. The data key is independent and protected by owner-only Firebase rules.
+async function importDataKey(raw){const a=un64(raw);if(a.length!==32)throw Error('Invalid data key');return crypto.subtle.importKey('raw',a,{name:'AES-GCM'},false,['encrypt','decrypt'])}
+async function verifyPinHash(pin,salt){if(!/^\d{4}$/.test(pin)||un64(salt).length!==16)throw Error('Invalid PIN');const base=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits']);return b64(await crypto.subtle.deriveBits({name:'PBKDF2',salt:un64(salt),iterations:160000,hash:'SHA-256'},base,256))}
+
 const guest=false;
 const ownerApp=initializeApp(config),ownerAuth=getAuth(ownerApp),ownerDb=getFirestore(ownerApp);
 const own=()=>ownerAuth.currentUser?.uid===ownerUID;
 const controlRef=doc(ownerDb,'endOfLifeControl','private-password-v1');
+const keyRef=doc(ownerDb,'endOfLifeControl','private-data-key-v1');
 const metaRef=db=>doc(db,'endOfLifePrivateVault','meta');
 const pageRef=(db,n)=>doc(db,'endOfLifePrivateVault','page-'+n);
-let settings=null,meta=null,key=null,epoch=0,busy=false,idleTimer=0,hardTimer=0,revision=0;
+let settings=null,meta=null,key=null,epoch=0,busy=false,idleTimer=0,hardTimer=0,revision=0,attempts=0,retryAt=0;
 const planAllowed=()=>!!key&&!$('plan-view').hidden&&own();
 const planCanEdit=()=>planAllowed()&&!busy&&settings?.ready===true;
 const hide=(id,hidden=true)=>{$(id).hidden=hidden};
-function gate(title,message,form){hide('gate',false);$('gate-title').textContent=title;$('gate-detail').textContent=message;$('gate-error').textContent='';for(const id of ['setup-form','unlock-form','owner-login'])hide(id,id!==form);hide('plan-view')}
+function gate(title,message,form){hide('gate',false);$('gate-title').textContent=title;$('gate-detail').textContent=message;$('gate-error').textContent='';for(const id of ['setup-form','unlock-form','migrate-form','legacy-form','owner-login'])hide(id,id!==form);hide('plan-view')}
 function problem(msg){$('gate-error').textContent=msg}
-function clearSecrets(){for(const id of ['unlock-password','setup-password','setup-confirm'])$(id).value='';$('setup-password').type='password';$('setup-confirm').type='password';$('show-password').textContent='Show';$('recorded').checked=false}
+function clearSecrets(){for(const id of ['unlock-pin','setup-pin','setup-confirm','old-password','migration-pin','migration-confirm','legacy-password'])$(id).value='';$('accept-switch').checked=false}
 function clearPage(){planPreview.clear();planDraft=null;planEditing=false;revision=0;planBody.replaceChildren();$('plan-status').textContent='';$('plan-view').hidden=true}
 function clearSession(){epoch++;clearTimeout(idleTimer);clearTimeout(hardTimer);idleTimer=0;hardTimer=0;key=null;meta=null;busy=false;clearPage();clearSecrets()}
-function fullLock(){clearSession();if(own()&&settings?.ready){gate('Planner locked','Enter your password to unlock your planner.','unlock-form')}else ownerState(ownerAuth.currentUser)}
+function lockedScreen(){if(!settings?.ready||!own()){ownerState(ownerAuth.currentUser);return}if(settings.mode==='pin')gate('Planner locked','Enter your 4-digit PIN to unlock your planner.','unlock-form');else gate('Switch to a 4-digit PIN','Enter your existing password once to preserve your encrypted records and set a new PIN.','migrate-form')}
+function fullLock(){clearSession();lockedScreen()}
 function ownerLock(){if(!planAllowed()||busy||!planDiscardOK())return;fullLock()}
 function activity(){if(!planAllowed())return;clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if(busy){activity();return}fullLock()},5*60*1000)}
 for(const event of ['pointerdown','keydown','touchstart'])window.addEventListener(event,activity,{passive:true});
@@ -165,37 +177,49 @@ window.addEventListener('pagehide',clearSession);
 window.addEventListener('pageshow',e=>{if(e.persisted)ownerState(ownerAuth.currentUser)});
 function formBusy(form,on){for(const el of $(form).querySelectorAll('button,input'))el.disabled=on}
 function validMeta(m){return m&&m.version===1&&typeof m.vaultId==='string'&&typeof m.salt==='string'&&un64(m.salt).length===16&&m.check}
+function validControl(s){return s&&s.ready===true&&typeof s.vaultId==='string'&&(!s.mode||(s.mode==='pin'&&typeof s.pinSalt==='string'&&typeof s.pinHash==='string'))}
 async function ownerState(user){clearSession();settings=null;const token=epoch;
- if(!user||user.uid!==ownerUID){gate('Private planner','Sign in with your own Google account to continue.','owner-login');return}
+ if(!user||user.uid!==ownerUID){attempts=0;retryAt=0;gate('Private planner','Sign in with your own Google account to continue.','owner-login');return}
  gate('Opening planner…','Checking protected storage.');
  try{const [cs,ms]=await Promise.all([getDocFromServer(controlRef),getDocFromServer(metaRef(ownerDb))]);if(token!==epoch||!own())return;
- if(!cs.exists()&&!ms.exists()){gate('Set planner password','Set your password once. Afterwards, enter it whenever you open the planner.','setup-form');return}
+ if(!cs.exists()&&!ms.exists()){gate('Set planner PIN','Choose a four-digit privacy PIN. Your Google sign-in is the main protection.','setup-form');return}
  if(!cs.exists()||!ms.exists()){gate('Planner unavailable','The existing encrypted storage is incomplete.');problem('Nothing has been overwritten. Please ask for help.');return}
- settings=cs.data();const m=ms.data();if(settings.ready!==true||!validMeta(m)||m.vaultId!==settings.vaultId){gate('Planner unavailable','The encrypted settings could not be verified.');problem('Nothing has been overwritten. Please ask for help.');return}
- gate('Planner locked','Enter your password to unlock your planner.','unlock-form');
+ settings=cs.data();const m=ms.data();if(!validControl(settings)||!validMeta(m)||m.vaultId!==settings.vaultId){settings=null;gate('Planner unavailable','The encrypted settings could not be verified.');problem('Nothing has been overwritten. Please ask for help.');return}lockedScreen();
  }catch(e){if(token===epoch){gate('Planner unavailable','The private database could not be reached.');problem('Please check your connection and sign-in, then try again. No data has been changed.')}}}
 $('owner-login').onclick=()=>signInWithPopup(ownerAuth,new GoogleAuthProvider()).catch(()=>problem('Google sign-in was not completed.'));
-$('generate-password').onclick=()=>{const p=randomRecovery();$('setup-password').value=p;$('setup-confirm').value=p;$('setup-password').type='text';$('show-password').textContent='Hide';$('recorded').checked=false};
-$('setup-password').oninput=()=>{$('recorded').checked=false};
-$('show-password').onclick=()=>{const v=$('setup-password');v.type=v.type==='password'?'text':'password';$('show-password').textContent=v.type==='password'?'Show':'Hide'};
+async function confirmMeta(activeKey,m){if(!validMeta(m))throw Error('Invalid vault');const check=await unseal(activeKey,m.check,metaAAD(m.vaultId));if(check.marker!=='planner-v1')throw Error('Invalid vault check')}
+function pinMatches(pin,confirm){return /^\d{4}$/.test(pin)&&pin===confirm}
+async function makeControl(vaultId,pin){const pinSalt=b64(bytes(16));return {mode:'pin',vaultId,ready:true,pinSalt,pinHash:await verifyPinHash(pin,pinSalt)}}
 $('setup-form').onsubmit=async e=>{e.preventDefault();if(!own()||busy||settings)return;
- const pass=$('setup-password').value;
- if(pass.length<20||pass.length>128||pass!==$('setup-confirm').value||!$('recorded').checked||/^\d+$/.test(pass)||new Set(pass).size<8){problem('Choose a strong password of at least 20 characters (or generate one), confirm it and securely record it.');return}
- const token=epoch;busy=true;formBusy('setup-form',true);problem('');$('gate-detail').textContent='Creating your encrypted planner…';
- try{const salt=b64(bytes(16)),vaultId=b64(bytes(18)),newKey=await deriveKey(pass,salt),check=await seal(newKey,{marker:'planner-v1'},metaAAD(vaultId));
- const nextMeta={version:1,vaultId,salt,check},nextSettings={vaultId,ready:true};
- await runTransaction(ownerDb,async tx=>{const c=await tx.get(controlRef),m=await tx.get(metaRef(ownerDb));if(c.exists()||m.exists()||!own()||token!==epoch)throw Error('Existing planner or session changed');tx.set(controlRef,nextSettings);tx.set(metaRef(ownerDb),nextMeta)});
- if(token!==epoch||!own())return;
- // Confirm round-trip from the authenticated database before enabling editing.
- const saved=await getDocFromServer(metaRef(ownerDb)),test=saved.exists()&&await unseal(newKey,saved.data().check,metaAAD(vaultId));
- if(!test||test.marker!=='planner-v1'||token!==epoch||!own())throw Error('Verification failed');
- settings=nextSettings;meta=nextMeta;key=newKey;clearSecrets();busy=false;openUnlocked(1);$('plan-status').textContent='Password protection set. Your planner is blank and ready to use.';
- }catch(err){if(token===epoch){clearSecrets();await ownerState(ownerAuth.currentUser);problem('Setup did not finish. If the password prompt now appears, use the password you recorded. No existing information has been overwritten.')}}finally{busy=false;formBusy('setup-form',false)}};
-$('unlock-form').onsubmit=async e=>{e.preventDefault();if(busy||!own()||!settings?.ready)return;const pass=$('unlock-password').value;if(pass.length<20){problem('Enter your complete password.');return}
+ const pin=$('setup-pin').value;if(!pinMatches(pin,$('setup-confirm').value)){problem('Enter the same four digits in both boxes.');return}
+ const token=epoch;busy=true;formBusy('setup-form',true);problem('');$('gate-detail').textContent='Setting up your planner…';
+ try{const salt=b64(bytes(16)),vaultId=b64(bytes(18)),raw=b64(bytes(32)),newKey=await importDataKey(raw),check=await seal(newKey,{marker:'planner-v1'},metaAAD(vaultId));
+ const nextMeta={version:1,vaultId,salt,check},nextSettings=await makeControl(vaultId,pin);
+ await runTransaction(ownerDb,async tx=>{const c=await tx.get(controlRef),m=await tx.get(metaRef(ownerDb)),kd=await tx.get(keyRef);if(c.exists()||m.exists()||kd.exists()||!own()||token!==epoch)throw Error('Existing planner or session changed');tx.set(controlRef,nextSettings);tx.set(metaRef(ownerDb),nextMeta);tx.set(keyRef,{vaultId,key:raw})});
+ if(token!==epoch||!own())return;const [saved,savedKey]=await Promise.all([getDocFromServer(metaRef(ownerDb)),getDocFromServer(keyRef)]);if(!saved.exists()||!savedKey.exists()||savedKey.data().vaultId!==vaultId)throw Error('Verification failed');const readKey=await importDataKey(savedKey.data().key);await confirmMeta(readKey,saved.data());if(token!==epoch||!own())return;
+ settings=nextSettings;meta=nextMeta;key=readKey;clearSecrets();busy=false;openUnlocked(1);$('plan-status').textContent='PIN set. Your planner is blank and ready to use.';
+ }catch(err){if(token===epoch){clearSecrets();await ownerState(ownerAuth.currentUser);problem('Setup did not finish. If the PIN prompt now appears, use the PIN you chose. No existing information has been overwritten.')}}finally{busy=false;formBusy('setup-form',false)}};
+$('unlock-form').onsubmit=async e=>{e.preventDefault();if(busy||!own()||settings?.mode!=='pin')return;const pin=$('unlock-pin').value;if(!/^\d{4}$/.test(pin)){problem('Enter all four digits.');return}
+ if(Date.now()<retryAt){problem('Please wait 30 seconds after multiple incorrect attempts and try again.');return}
  const token=epoch;busy=true;formBusy('unlock-form',true);problem('');
- try{const snap=await getDocFromServer(metaRef(ownerDb));if(!snap.exists())throw Error('Planner missing');const actual=snap.data();if(!validMeta(actual)||actual.vaultId!==settings.vaultId)throw Error('Invalid vault');const derived=await deriveKey(pass,actual.salt);const check=await unseal(derived,actual.check,metaAAD(actual.vaultId));if(check.marker!=='planner-v1'||token!==epoch||!own())throw Error('Unlock failed');meta=actual;key=derived;$('unlock-password').value='';busy=false;openUnlocked(1)}
- catch(err){if(token===epoch){key=null;meta=null;$('unlock-password').value='';problem('Unable to unlock. Check the password and your connection.')}}finally{busy=false;formBusy('unlock-form',false)}};
-function openUnlocked(n){if(!key||!own())return;hide('gate');hide('plan-view',false);$('plan-notice').textContent='Protected planner — save changes to each page. Lock the planner when leaving your device.';if(!hardTimer)hardTimer=setTimeout(fullLock,30*60*1000);activity();planGo(n)}
+ try{const fresh=await getDocFromServer(controlRef);if(!fresh.exists()||!validControl(fresh.data())||fresh.data().mode!=='pin'||fresh.data().vaultId!==settings.vaultId)throw Error('Planner changed');const control=fresh.data();const hash=await verifyPinHash(pin,control.pinSalt);
+ if(hash!==control.pinHash){if(++attempts>=5){attempts=0;retryAt=Date.now()+30000;problem('Incorrect PIN. Please wait 30 seconds before trying again.')}else problem('Incorrect PIN. Please try again.');$('unlock-pin').value='';return}
+ const [snap,kd]=await Promise.all([getDocFromServer(metaRef(ownerDb)),getDocFromServer(keyRef)]);if(!snap.exists()||!kd.exists()||kd.data().vaultId!==control.vaultId)throw Error('Planner key missing');const actual=snap.data();if(actual.vaultId!==control.vaultId)throw Error('Invalid vault');const imported=await importDataKey(kd.data().key);await confirmMeta(imported,actual);if(token!==epoch||!own())return;
+ attempts=0;retryAt=0;settings=control;meta=actual;key=imported;clearSecrets();busy=false;openUnlocked(1)
+ }catch(err){if(token===epoch){key=null;meta=null;clearSecrets();problem('Unable to unlock. Check the PIN and your connection.')}}finally{busy=false;formBusy('unlock-form',false)}};
+$('use-password').onclick=()=>{if(!busy&&own()&&settings?.ready&&!settings.mode){clearSecrets();gate('Planner locked','Enter your existing encryption password.','legacy-form')}};
+$('switch-pin').onclick=()=>{if(!busy&&own()&&settings?.ready&&!settings.mode){clearSecrets();lockedScreen()}};
+$('legacy-form').onsubmit=async e=>{e.preventDefault();if(busy||!own()||!settings?.ready||settings.mode)return;const pw=$('legacy-password').value,token=epoch;busy=true;formBusy('legacy-form',true);problem('');
+ try{const snap=await getDocFromServer(metaRef(ownerDb));if(!snap.exists()||snap.data().vaultId!==settings.vaultId)throw Error('Missing vault');const actual=snap.data(),derived=await deriveKey(pw,actual.salt);await confirmMeta(derived,actual);if(token!==epoch||!own())return;meta=actual;key=derived;clearSecrets();busy=false;openUnlocked(1)}
+ catch(err){if(token===epoch){clearSecrets();problem('Unable to unlock. Check your existing password.')}}finally{busy=false;formBusy('legacy-form',false)}};
+$('migrate-form').onsubmit=async e=>{e.preventDefault();if(busy||!own()||!settings?.ready||settings.mode)return;const pw=$('old-password').value,pin=$('migration-pin').value;if(!pinMatches(pin,$('migration-confirm').value)||!$('accept-switch').checked){problem('Enter matching four-digit PINs and confirm the change.');return}
+ const token=epoch;busy=true;formBusy('migrate-form',true);problem('');
+ try{const snap=await getDocFromServer(metaRef(ownerDb));if(!snap.exists()||snap.data().vaultId!==settings.vaultId)throw Error('Missing vault');const actual=snap.data();const derived=await deriveKey(pw,actual.salt,true);await confirmMeta(derived,actual);const raw=b64(await crypto.subtle.exportKey('raw',derived)),nextSettings=await makeControl(actual.vaultId,pin);
+ // Keep the original data key and every encrypted page unchanged. The old password is required before storing this key under owner-only access.
+ await runTransaction(ownerDb,async tx=>{const c=await tx.get(controlRef),m=await tx.get(metaRef(ownerDb)),kd=await tx.get(keyRef);if(!c.exists()||!m.exists()||kd.exists()||!own()||token!==epoch||c.data().mode||c.data().vaultId!==actual.vaultId||m.data().vaultId!==actual.vaultId)throw Error('Planner already changed');tx.set(controlRef,nextSettings);tx.set(keyRef,{vaultId:actual.vaultId,key:raw})});
+ if(token!==epoch||!own())return;const imported=await importDataKey(raw);settings=nextSettings;meta=actual;key=imported;clearSecrets();busy=false;openUnlocked(1);$('plan-status').textContent='PIN set. Existing entries have been preserved.'
+ }catch(err){if(token===epoch){clearSecrets();problem('Could not change the password to a PIN. Check the existing password. No planner pages have been deleted.')}}finally{busy=false;formBusy('migrate-form',false)}};
+function openUnlocked(n){if(!key||!own())return;hide('gate');hide('plan-view',false);$('plan-notice').textContent='Save changes to each page. Lock the planner when leaving your device.';if(!hardTimer)hardTimer=setTimeout(fullLock,30*60*1000);activity();planGo(n)}
 
 // Editable page structure based on Sophie's approved 61-page England planner.
 // The blank form structure is public code; no personal answers are included.
