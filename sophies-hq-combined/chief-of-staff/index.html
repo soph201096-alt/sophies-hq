@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#9673C9"><meta name="app-version" content="2026-12-30-notebook-covers-flat"><title>Chief of Staff</title><style>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#9673C9"><meta name="app-version" content="2026-12-30-cover-artwork-update"><title>Chief of Staff</title><style>
 :root{color-scheme:light;--purple:#9673C9;--dark:#7952B3;--bg:#EDE5F8;--soft:#F8F5FC;--border:#DCCDEB}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#25212B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main{max-width:1400px;margin:auto;padding:16px}header{background:var(--purple);color:white;text-align:center;border-radius:16px;padding:24px 12px}h1{margin:0;font-size:28px}h2{color:var(--dark);font-size:20px;margin:22px 0 14px}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.department{background:white;border:1px solid var(--border);border-radius:16px;min-height:130px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:inherit;font-weight:500;color:inherit;cursor:pointer;text-align:center;word-break:normal;overflow-wrap:normal;hyphens:none}.department:hover{background:var(--soft)}button:focus-visible,input:focus-visible{outline:3px solid var(--dark);outline-offset:2px}.icon{width:32px;height:32px;flex-shrink:0}.icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}hr{border:0;border-top:1px solid var(--border);margin:24px 0}.assistant{background:white;border:1px solid var(--border);border-radius:16px;padding:18px}.heading{display:flex;align-items:center;gap:10px}.heading h2{margin:0}.message{background:var(--soft);padding:16px;border-radius:12px;margin:18px 0 30px;line-height:1.5}form{display:flex;align-items:center;gap:10px}input{min-width:0;flex:1;border:1px solid var(--border);border-radius:25px;padding:13px;font-size:16px;background:white}.attach,.send{border:0;cursor:pointer;font-size:24px;flex-shrink:0}.attach{background:transparent;color:var(--dark);padding:8px}.send{border-radius:50%;background:var(--purple);color:#201333;width:44px;height:44px}@media(max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:750px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:550px){main{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.department{min-height:110px;font-size:14px}h1{font-size:25px}.assistant{padding:14px}}
 [hidden]{display:none!important}.login{max-width:440px;margin:24px auto;background:white;border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center}.auth-button{background:var(--dark);color:white;border:0;border-radius:12px;padding:14px 20px;font:inherit;cursor:pointer}.account{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;flex-wrap:wrap}.account span{overflow-wrap:anywhere}.status{line-height:1.5;overflow-wrap:anywhere}
 
@@ -2103,7 +2103,7 @@ try {
  const coverPackKind='notebooks-cover-pack-v1',coverChunkKind='notebooks-cover-chunk-v1';
  const coverPackRef=doc(col('note'),'notebooks-cover-pack-v1'),coverChunkRef=i=>doc(col('note'),'notebooks-cover-chunk-v1-'+i);
  const coverCount=209,coverIdOK=id=>Number.isInteger(id)&&id>=0&&id<=coverCount;
- let covers=[],coverLoaded=false,coverError=false;
+ let covers=[],coverLoaded=false,coverError=false,coverArtworkRevision=0;
  const groups=['Classic & patterned','Pastel & abstract','Classic & solid','Geometric & patterned','Seasonal & illustrated','Months'];
  function validCovers(items){
   if(!Array.isArray(items)||items.length!==coverCount)throw Error('Cover collection must contain all 209 covers.');
@@ -2113,7 +2113,7 @@ try {
   return items.slice().sort((a,b)=>a.id-b.id);
  }
  async function loadCoverPack(g){
-  coverLoaded=false;coverError=false;covers=[];
+  coverLoaded=false;coverError=false;covers=[];coverArtworkRevision=0;
   try{const snap=await getDocFromServer(coverPackRef);if(!active(g))return;
    if(!snap.exists()){coverLoaded=true;return}
    const raw=snap.data(),m=JSON.parse(raw.body);
@@ -2121,7 +2121,7 @@ try {
    const chunks=await Promise.all(Array.from({length:m.chunks},(_,i)=>getDocFromServer(coverChunkRef(i))));
    if(!active(g))return;
    const items=chunks.flatMap(s=>{if(!s.exists()||s.data().extraKind!==coverChunkKind)throw Error('Cover collection incomplete.');return JSON.parse(s.data().body)});
-   covers=validCovers(items);coverLoaded=true;
+   covers=validCovers(items);coverLoaded=true;coverArtworkRevision=Number(m.artworkRevision)||0;
   }catch(e){if(active(g)){coverError=true;coverLoaded=false;covers=[]}}
  }
  async function importCoverPack(file,after){
@@ -2145,6 +2145,37 @@ try {
    if(!active(g))return;covers=items;coverLoaded=true;controls(false);after();noteStatus('All 209 covers imported privately.');
   }catch(e){if(active(g)){controls(false);noteStatus(String(e?.message||'').includes('collection')?String(e.message):'Cover collection could not be imported. No notebook records were changed. Try again.')}}
  }
+ async function updateCoverArtwork(file,after){
+  if(!active()||busy||!file||!coverLoaded||covers.length!==coverCount||coverArtworkRevision>=1)return;
+  const g=epoch;controls(true);noteStatus('Updating six cover designs…');
+  try{
+   if(file.size>1200000)throw Error('Artwork update file is too large.');
+   const p=JSON.parse(await file.text()),ids=[131,132,133,134,135,136];
+   if(p.format!=='sophie-notebook-cover-patch-v1'||!Array.isArray(p.covers)||p.covers.length!==ids.length||ids.some(id=>p.covers.filter(c=>c?.id===id).length!==1))throw Error('Invalid artwork update file.');
+   const replacements=new Map(p.covers.map(c=>[c.id,c]));
+   if(!active(g))return;
+   const updated=await runTransaction(db,async tx=>{
+    if(!active(g))throw Error('Notebooks closed.');
+    const snap=await tx.get(coverPackRef);
+    if(!snap.exists()||snap.data().extraKind!==coverPackKind)throw Error('Cover collection unavailable.');
+    const m=JSON.parse(snap.data().body);
+    if(m.count!==coverCount||!Number.isInteger(m.chunks)||m.chunks<1||m.chunks>12)throw Error('Cover collection storage conflict.');
+    const chunks=await Promise.all(Array.from({length:m.chunks},(_,i)=>tx.get(coverChunkRef(i))));
+    const parts=chunks.map(s=>{if(!s.exists()||s.data().extraKind!==coverChunkKind)throw Error('Cover collection incomplete.');return JSON.parse(s.data().body)});
+    const prior=validCovers(parts.flat());
+    if((Number(m.artworkRevision)||0)>=1)return prior;
+    for(const c of prior){const r=replacements.get(c.id);if(r&&(r.width!==c.width||r.height!==c.height||r.group!==c.group||r.pos!==c.pos))throw Error('Artwork dimensions or metadata do not match.');}
+    const nextParts=parts.map(part=>part.map(c=>replacements.has(c.id)?{...c,image:replacements.get(c.id).image}:c));
+    const next=validCovers(nextParts.flat());
+    if(nextParts.some(part=>new TextEncoder().encode(JSON.stringify(part)).length>800000))throw Error('Artwork update is too large.');
+    if(!active(g))throw Error('Notebooks closed.');
+    nextParts.forEach((part,i)=>{if(parts[i].some(c=>replacements.has(c.id)))tx.set(coverChunkRef(i),{body:JSON.stringify(part),updatedAt:serverTimestamp()},{merge:true})});
+    tx.set(coverPackRef,{body:JSON.stringify({...m,artworkRevision:1}),updatedAt:serverTimestamp()},{merge:true});
+    return next;
+   });
+   if(!active(g))return;covers=updated;coverArtworkRevision=1;controls(false);after();noteStatus('Six cover designs updated.');
+  }catch(e){if(active(g)){controls(false);noteStatus('Cover artwork could not be updated. No notebook records were changed. Try again.')}}
+ }
  function artCover(name,id,record=null){
   const c=make('div','art-cover'),item=covers.find(a=>a.id===id);
   if(item){c.style.aspectRatio=item.width+' / '+item.height;const img=make('img');img.src=item.image;img.alt='Cover '+id;img.loading='lazy';img.decoding='async';c.append(img)}
@@ -2167,10 +2198,15 @@ try {
   if(options.defaultCover){const b=button('',()=>onSelect(0));b.className='template-tile cover-choice';b.append(cover('Notebook'),make('span','','Original cover'));grid.append(b)}
   if(covers.length){for(const c of covers){const tile=button('',()=>onSelect(c.id));tile.className='template-tile cover-choice';tile.append(artCover('',c.id),make('span','','Cover '+c.id));grid.append(tile)}}
   if(covers.length)view.append(make('div','muted',covers.length+' covers'));
+  if(options.showArtworkUpdate&&covers.length===coverCount&&coverArtworkRevision<1){
+   const update=make('input');update.type='file';update.accept='.json,application/json';update.hidden=true;
+   update.onchange=()=>{const f=update.files?.[0];if(f)updateCoverArtwork(f,()=>collectionPicker(title,back,onSelect,options));update.value=''};
+   view.append(update,button('Apply cover artwork update',()=>update.click(),true));
+  }
   if(covers.length||options.defaultCover)view.append(grid);
 
  }
- function collectionView(){collectionPicker('Cover collection',home,id=>{view.replaceChildren();heading('Cover '+id,[button('‹ All covers',collectionView)]);const frame=make('div','page-frame');frame.append(artCover('',id));view.append(frame)})}
+ function collectionView(){collectionPicker('Cover collection',home,id=>{view.replaceChildren();heading('Cover '+id,[button('‹ All covers',collectionView)]);const frame=make('div','page-frame');frame.append(artCover('',id));view.append(frame)},{showArtworkUpdate:true})}
  function createNotebook(s){collectionPicker('Choose a notebook cover',()=>openSection(s.id),id=>nameNotebook(s,id),{defaultCover:true})}
  function nameNotebook(s,coverId){
   if(!active()||busy)return;view.replaceChildren();
@@ -2220,7 +2256,7 @@ try {
  function fail(err){const m=String(err?.message||'');return m.includes('changed on another device')?'This was changed on another device. Your unsaved text is still here. Copy it if needed, then reopen Notebooks to refresh.':m.includes('storage limit')?m:'Could not save or load Notebooks. Your saved records have not been replaced. Please try again.'}
  function dirty(){return templateDraft?JSON.stringify(templateDraft)!==JSON.stringify(bookData?.templates.find(t=>t.id===templateDraft.id)):!!draft&&JSON.stringify(draft)!==JSON.stringify(bookData?.pages[page])}
  function leaveDraft(){return !dirty()||confirm('Leave this '+(templateDraft?'template':'page')+' without saving your changes?')}
- function clear(){epoch++;busy=false;ready=false;library=null;section=null;book=null;bookData=null;page=-1;draft=null;templateDraft=null;templatePage=-1;covers=[];coverLoaded=false;coverError=false;
+ function clear(){epoch++;busy=false;ready=false;library=null;section=null;book=null;bookData=null;page=-1;draft=null;templateDraft=null;templatePage=-1;covers=[];coverLoaded=false;coverError=false;coverArtworkRevision=0;
   const dlg=get('dialog');if(dlg.open){dlg.onclose=null;dlg.close('cancel')}get('dialog-input').value='';view.replaceChildren();panel.hidden=true;noteStatus('');controls(false)}
  function exit(){if(busy){alert('Please wait for the current notebook action to finish.');return}if(!leaveDraft())return;clear();homeView.hidden=false;window.scrollTo(0,0)}
  async function open(){if(!permitted()||busy)return;clear();homeView.hidden=true;panel.hidden=false;window.scrollTo(0,0);await loadLibrary()}
