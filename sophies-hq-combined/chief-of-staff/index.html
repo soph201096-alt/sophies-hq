@@ -371,11 +371,11 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 #sophie-notebook-preview .letter-stationery .stationery-inner{position:relative;min-width:0;border:1px solid #d7c4b5;border-radius:3px;background:#fffdfa;padding:20px 18px;box-shadow:0 1px 8px #39282a22;box-sizing:border-box}
 #sophie-notebook-preview .stationery-plain{background:#fffdfa;padding:10px;box-shadow:0 3px 12px #654e7017}
 #sophie-notebook-preview .stationery-plain .stationery-inner{border:0;box-shadow:none}
-#sophie-notebook-preview .stationery-inner .rich-field,#sophie-notebook-preview .stationery-reading,#sophie-notebook-preview .stationery-preview{white-space:pre-wrap;overflow-wrap:anywhere;padding:0 4px;min-height:490px;font:16px/28px system-ui,sans-serif;color:#47372e;box-sizing:border-box;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#e6dcd2 27px,#e6dcd2 28px)}
+#sophie-notebook-preview .stationery-inner .rich-field,#sophie-notebook-preview .stationery-reading,#sophie-notebook-preview .stationery-preview{white-space:pre-wrap;overflow-wrap:anywhere;padding:0 4px;min-height:clamp(400px,105vw,690px);font:16px/28px system-ui,sans-serif;color:#47372e;box-sizing:border-box;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#e6dcd2 27px,#e6dcd2 28px)}
 #sophie-notebook-preview .stationery-inner .rich-field{border:0;outline:0}
 #sophie-notebook-preview .stationery-inner .rich-field:focus{outline:0}
 #sophie-notebook-preview .stationery-inner .rich-field:empty:before{content:attr(data-placeholder);color:var(--muted);pointer-events:none}
-#sophie-notebook-preview .letter-stationery .stationery-preview{min-height:0;aspect-ratio:3/4;padding:0;background-color:#fffdfa;background-origin:content-box}
+#sophie-notebook-preview .letter-stationery .stationery-preview{padding:0 4px;background-color:#fffdfa}
 #sophie-notebook-preview .stationery-thumbnail{width:100%;aspect-ratio:3/4;padding:9%;margin:0;box-shadow:none;display:flex}
 #sophie-notebook-preview .stationery-thumbnail .stationery-inner{padding:0;width:100%;height:auto;min-height:0;background:repeating-linear-gradient(to bottom,#fffdfa 0,#fffdfa 7px,#e5d8cc 7px,#e5d8cc 8px);box-shadow:none}
 #sophie-notebook-preview .stationery-thumbnail.stationery-plain{padding:9%}
@@ -2629,7 +2629,7 @@ function templateFull(i){templatePage=i;view.replaceChildren();heading(types[i][
   view.replaceChildren();heading(futurePaperName(id),[button('‹ All paper templates',()=>futurePaperGallery(inDraft)),button(inDraft?'Use this paper':'Write a letter on this paper',()=>{
    if(inDraft){futureLetterDraft.paperId=id;renderFutureDraft()}else writeFutureLetter(id);
   },true)]);
-  const sheet=futurePaperSheet(id);sheet.inner.className+=' stationery-preview';view.append(sheet.shell);noteStatus('');
+  const sheet=futurePaperSheet(id),lined=make('div','stationery-reading stationery-preview');sheet.inner.append(lined);view.append(sheet.shell);noteStatus('');
  }
 
  function renderFutureList(){
