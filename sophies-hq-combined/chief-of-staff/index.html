@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#9673C9"><meta name="app-version" content="2026-12-30-future-letters"><title>Chief of Staff</title><style>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#9673C9"><meta name="app-version" content="2026-12-30-letter-paper"><title>Chief of Staff</title><style>
 :root{color-scheme:light;--purple:#9673C9;--dark:#7952B3;--bg:#EDE5F8;--soft:#F8F5FC;--border:#DCCDEB}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#25212B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main{max-width:1400px;margin:auto;padding:16px}header{background:var(--purple);color:white;text-align:center;border-radius:16px;padding:24px 12px}h1{margin:0;font-size:28px}h2{color:var(--dark);font-size:20px;margin:22px 0 14px}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.department{background:white;border:1px solid var(--border);border-radius:16px;min-height:130px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:inherit;font-weight:500;color:inherit;cursor:pointer;text-align:center;word-break:normal;overflow-wrap:normal;hyphens:none}.department:hover{background:var(--soft)}button:focus-visible,input:focus-visible{outline:3px solid var(--dark);outline-offset:2px}.icon{width:32px;height:32px;flex-shrink:0}.icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}hr{border:0;border-top:1px solid var(--border);margin:24px 0}.assistant{background:white;border:1px solid var(--border);border-radius:16px;padding:18px}.heading{display:flex;align-items:center;gap:10px}.heading h2{margin:0}.message{background:var(--soft);padding:16px;border-radius:12px;margin:18px 0 30px;line-height:1.5}form{display:flex;align-items:center;gap:10px}input{min-width:0;flex:1;border:1px solid var(--border);border-radius:25px;padding:13px;font-size:16px;background:white}.attach,.send{border:0;cursor:pointer;font-size:24px;flex-shrink:0}.attach{background:transparent;color:var(--dark);padding:8px}.send{border-radius:50%;background:var(--purple);color:#201333;width:44px;height:44px}@media(max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:750px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:550px){main{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.department{min-height:110px;font-size:14px}h1{font-size:25px}.assistant{padding:14px}}
 [hidden]{display:none!important}.login{max-width:440px;margin:24px auto;background:white;border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center}.auth-button{background:var(--dark);color:white;border:0;border-radius:12px;padding:14px 20px;font:inherit;cursor:pointer}.account{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;flex-wrap:wrap}.account span{overflow-wrap:anywhere}.status{line-height:1.5;overflow-wrap:anywhere}
 
@@ -366,6 +366,23 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 #sophie-notebook-preview .future-writing .rich-field{border:1px solid #dcc7b6}
 #sophie-notebook-preview .future-writing .rich-field:empty:before{content:attr(data-placeholder);color:var(--muted);pointer-events:none}
 @media(max-width:520px){#sophie-notebook-preview .future-letter-card{align-items:flex-start}#sophie-notebook-preview .future-writing{padding:10px}}
+#sophie-notebook-preview .letter-stationery{position:relative;overflow:hidden;isolation:isolate;box-sizing:border-box;width:min(100%,670px);margin:18px auto;background:#efe6da;border:1px solid #d8c5b5;border-radius:5px;box-shadow:0 5px 14px #654e7020;padding:clamp(12px,4vw,33px)}
+#sophie-notebook-preview .stationery-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-1}
+#sophie-notebook-preview .letter-stationery .stationery-inner{position:relative;min-width:0;border:1px solid #d7c4b5;border-radius:3px;background:#fffdfa;padding:20px 18px;box-shadow:0 1px 8px #39282a22;box-sizing:border-box}
+#sophie-notebook-preview .stationery-plain{background:#fffdfa;padding:10px;box-shadow:0 3px 12px #654e7017}
+#sophie-notebook-preview .stationery-plain .stationery-inner{border:0;box-shadow:none}
+#sophie-notebook-preview .stationery-inner .rich-field,#sophie-notebook-preview .stationery-reading,#sophie-notebook-preview .stationery-preview{white-space:pre-wrap;overflow-wrap:anywhere;padding:0 4px;min-height:490px;font:16px/28px system-ui,sans-serif;color:#47372e;box-sizing:border-box;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#e6dcd2 27px,#e6dcd2 28px)}
+#sophie-notebook-preview .stationery-inner .rich-field{border:0;outline:0}
+#sophie-notebook-preview .stationery-inner .rich-field:focus{outline:0}
+#sophie-notebook-preview .stationery-inner .rich-field:empty:before{content:attr(data-placeholder);color:var(--muted);pointer-events:none}
+#sophie-notebook-preview .letter-stationery .stationery-preview{min-height:0;aspect-ratio:3/4;padding:0;background-color:#fffdfa;background-origin:content-box}
+#sophie-notebook-preview .stationery-thumbnail{width:100%;aspect-ratio:3/4;padding:9%;margin:0;box-shadow:none;display:flex}
+#sophie-notebook-preview .stationery-thumbnail .stationery-inner{padding:0;width:100%;height:auto;min-height:0;background:repeating-linear-gradient(to bottom,#fffdfa 0,#fffdfa 7px,#e5d8cc 7px,#e5d8cc 8px);box-shadow:none}
+#sophie-notebook-preview .stationery-thumbnail.stationery-plain{padding:9%}
+#sophie-notebook-preview .stationery-gallery .template-tile span{overflow-wrap:anywhere}
+#sophie-notebook-preview .letter-paper-choice{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px auto;max-width:670px}
+#sophie-notebook-preview .future-editor-wrap{max-width:670px;margin:0 auto}
+@media(max-width:520px){#sophie-notebook-preview .letter-stationery{padding:12px}#sophie-notebook-preview .letter-stationery .stationery-inner{padding:16px 10px}#sophie-notebook-preview .stationery-thumbnail{padding:9%}#sophie-notebook-preview .stationery-thumbnail .stationery-inner{padding:0}#sophie-notebook-preview .stationery-inner .rich-field,#sophie-notebook-preview .stationery-reading{min-height:400px}}
 #sophie-notebook-preview .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 #sophie-notebook-preview .navbuttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #sophie-notebook-preview .page-label{color:#796586;font-size:13px}
@@ -2586,8 +2603,37 @@ function templateFull(i){templatePage=i;view.replaceChildren();heading(types[i][
    if(active(g)){controls(false);view.replaceChildren();heading('Letters to My Future Self',[button('‹ Notebooks',home),button('Retry',()=>showFutureLetters(),true)]);noteStatus('Could not load your letters. Please try again.')}
   }
  }
+ // Use the owner's existing cover collection as stationery borders. Only the
+ // chosen cover ID is saved with a letter; the private artwork stays in its original collection.
+ const futurePaperName=id=>id===0?'Plain letter paper':'Letter paper '+id;
+ function futurePaperSheet(id,thumb=false){
+  const item=covers.find(c=>c.id===id);
+  const shell=make('div','letter-stationery'+(thumb?' stationery-thumbnail':'')+(item?' stationery-pattern':' stationery-plain'));
+  shell.setAttribute('data-letter-paper',String(id));
+  if(item){const img=make('img','stationery-art');img.src=item.image;img.alt='';img.loading='lazy';img.decoding='async';shell.append(img)}
+  const inner=make('div','stationery-inner');shell.append(inner);return {shell,inner};
+ }
+ function futurePaperGallery(inDraft=false){
+  if(!active()||busy||!ready||(inDraft&&!futureLetterDraft))return;
+  liveFormat=null;view.replaceChildren();heading('Letter paper templates',[button(inDraft?'‹ Back to letter':'‹ All letters',inDraft?renderFutureDraft:()=>showFutureLetters())]);
+  if(!covers.length)view.append(make('div','muted',coverError?'Your cover artwork could not be loaded. Reopen Notebooks to try again.':'Your cover collection is not available yet. Plain letter paper is still available.'));
+  const grid=make('div','cover-gallery stationery-gallery');
+  for(const id of [0,...covers.map(c=>c.id)]){
+   const tile=button('',()=>futurePaperPreview(id,inDraft));tile.className='template-tile';
+   const sheet=futurePaperSheet(id,true);tile.append(sheet.shell,make('span','',futurePaperName(id)));grid.append(tile);
+  }
+  view.append(grid);noteStatus('');
+ }
+ function futurePaperPreview(id,inDraft=false){
+  if(!active()||busy||!ready||!coverIdOK(id)||(inDraft&&!futureLetterDraft))return;
+  view.replaceChildren();heading(futurePaperName(id),[button('‹ All paper templates',()=>futurePaperGallery(inDraft)),button(inDraft?'Use this paper':'Write a letter on this paper',()=>{
+   if(inDraft){futureLetterDraft.paperId=id;renderFutureDraft()}else writeFutureLetter(id);
+  },true)]);
+  const sheet=futurePaperSheet(id);sheet.inner.className+=' stationery-preview';view.append(sheet.shell);noteStatus('');
+ }
+
  function renderFutureList(){
-  if(!active()||busy)return;view.replaceChildren();heading('Letters to My Future Self',[button('‹ Notebooks',home),button('Refresh',()=>showFutureLetters()),button('+ Write a letter',writeFutureLetter,true)]);
+  if(!active()||busy)return;view.replaceChildren();heading('Letters to My Future Self',[button('‹ Notebooks',home),button('Refresh',()=>showFutureLetters()),button('Letter paper templates',()=>futurePaperGallery()),button('+ Write a letter',()=>writeFutureLetter(),true)]);
   if(!futureEntries.length){view.append(make('div','empty','No letters yet. Write your first letter to your future self.'));return}
   for(const e of futureEntries.slice().reverse()){
    const card=make('div','future-letter-card'),actions=make('div','navbuttons');
@@ -2600,22 +2646,29 @@ function templateFull(i){templatePage=i;view.replaceChildren();heading(types[i][
    card.append(actions);view.append(card);
   }
  }
- function writeFutureLetter(){
-  if(!active()||busy||!ready||!leaveDraft())return;
-  futureLetterDraft={open:'',record:{title:'',text:['']}};
+ function writeFutureLetter(paperId=0){
+  if(!active()||busy||!ready||!leaveDraft()||!coverIdOK(paperId))return;
+  futureLetterDraft={open:'',paperId,record:{title:'',text:['']}};
+  renderFutureDraft();
+ }
+ function renderFutureDraft(){
+  if(!active()||busy||!futureLetterDraft)return;
   view.replaceChildren();heading('Write a letter',[button('Cancel',()=>showFutureLetters()),button('Send letter',saveFutureLetter,true)]);
   const details=make('div','template-details future-details'),label=make('label','','Date to open'),input=make('input');
-  input.id='snb-future-open-date';input.type='date';input.min=ukDay();input.max='9999-12-31';input.required=true;
+  input.id='snb-future-open-date';input.type='date';input.min=ukDay();input.max='9999-12-31';input.required=true;input.value=futureLetterDraft.open;
   input.setAttribute('aria-label','Date to open');label.htmlFor=input.id;input.oninput=()=>futureLetterDraft.open=input.value;
   details.append(label,input);view.append(details);
-  const area=make('div','future-writing'),t=formatBar(),editor=richField(futureLetterDraft.record,'0','Your letter',t);
-  editor.setAttribute('data-placeholder','Dear Future Me,');area.append(t.bar,editor);view.append(area);
+  const selection=make('div','letter-paper-choice');
+  selection.append(make('span','',futurePaperName(futureLetterDraft.paperId)),button('Choose letter paper',()=>futurePaperGallery(true)));view.append(selection);
+  const area=make('div','future-editor-wrap'),t=formatBar(),editor=richField(futureLetterDraft.record,'0','Your letter',t),sheet=futurePaperSheet(futureLetterDraft.paperId);
+  editor.setAttribute('data-placeholder','Dear Future Me,');sheet.inner.append(editor);area.append(t.bar,sheet.shell);view.append(area);
   view.append(make('div','muted','Once you send your letter, it cannot be edited or opened until the chosen date.'));
  }
  async function saveFutureLetter(){
   if(!active()||busy||!futureLetterDraft)return;
   const value=clone(futureLetterDraft),sent=ukDay(),open=value.open;
   if(!validFutureDay(open)||open<sent){noteStatus('Choose an opening date of today or later.');return}
+  if(!coverIdOK(value.paperId)){noteStatus('Choose a valid letter paper.');return}
   if(!value.record.text[0]?.trim()){noteStatus('Write your letter first.');return}
   const id=newId(),entry={id,sent,open},g=epoch;
   controls(true);noteStatus('Sending letter…');
@@ -2626,7 +2679,7 @@ function templateFull(i){templatePage=i;view.replaceChildren();heading(types[i][
     const prior=await tx.get(futureBodyRef(id));
     if(prior.exists()||data.letters.some(e=>e.id===id))throw Error('Letter storage conflict.');
     if(!active(g)||open<ukDay())throw Error('Opening date has passed.');
-    const payload={...entry,record:value.record};
+    const payload={...entry,paperId:value.paperId,record:value.record};
     data.letters.push(entry);data.rev++;
     tx.set(futureBodyRef(id),encode(payload,futureBodyKind,'Future letter',true));
     tx.set(futureIndexRef,futureIndexData(data,!snap.exists()),{merge:true});
@@ -2644,10 +2697,10 @@ function templateFull(i){templatePage=i;view.replaceChildren();heading(types[i][
    if(!snap.exists())throw Error('Letter not found.');
    const raw=snap.data();if(raw.extraKind!==futureBodyKind||typeof raw.body!=='string')throw Error('Letter storage conflict.');
    const p=JSON.parse(raw.body),r=p?.record;
-   if(!p||p.id!==entry.id||p.sent!==entry.sent||p.open!==entry.open||!canOpenFuture(p)||!r||!Array.isArray(r.text)||r.text.length!==1||typeof r.text[0]!=='string'||r.text[0].length>200000)throw Error('Letter unavailable.');
+   if(!p||p.id!==entry.id||p.sent!==entry.sent||p.open!==entry.open||!canOpenFuture(p)||(p.paperId!==undefined&&!coverIdOK(p.paperId))||!r||!Array.isArray(r.text)||r.text.length!==1||typeof r.text[0]!=='string'||r.text[0].length>200000)throw Error('Letter unavailable.');
    controls(false);view.replaceChildren();heading('Letters to My Future Self',[button('‹ All letters',()=>showFutureLetters())]);
    view.append(futureDates(entry));
-   const letter=make('div','future-writing future-reading');renderRuns(letter,r,'0',r.text[0]);view.append(letter);noteStatus('');
+   const paperId=p.paperId??0,sheet=futurePaperSheet(paperId),letter=make('div','stationery-reading');renderRuns(letter,r,'0',r.text[0]);sheet.inner.append(letter);view.append(sheet.shell);if(paperId&&!covers.some(c=>c.id===paperId))noteStatus('Your chosen paper is unavailable at the moment. Your letter is still here.');else noteStatus('');
   }catch(err){if(active(g)){controls(false);noteStatus('Could not open this letter. Refresh the list and try again.')}}
  }
  async function deleteFutureLetter(id){
