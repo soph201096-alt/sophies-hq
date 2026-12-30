@@ -366,23 +366,18 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 #sophie-notebook-preview .future-writing .rich-field{border:1px solid #dcc7b6}
 #sophie-notebook-preview .future-writing .rich-field:empty:before{content:attr(data-placeholder);color:var(--muted);pointer-events:none}
 @media(max-width:520px){#sophie-notebook-preview .future-letter-card{align-items:flex-start}#sophie-notebook-preview .future-writing{padding:10px}}
-#sophie-notebook-preview .letter-stationery{position:relative;overflow:hidden;isolation:isolate;box-sizing:border-box;width:min(100%,670px);margin:18px auto;background:#efe6da;border:1px solid #d8c5b5;border-radius:5px;box-shadow:0 5px 14px #654e7020;padding:clamp(12px,4vw,33px)}
-#sophie-notebook-preview .stationery-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-1}
-#sophie-notebook-preview .letter-stationery .stationery-inner{position:relative;min-width:0;border:1px solid #d7c4b5;border-radius:3px;background:#fffdfa;padding:20px 18px;box-shadow:0 1px 8px #39282a22;box-sizing:border-box}
-#sophie-notebook-preview .stationery-plain{background:#fffdfa;padding:10px;box-shadow:0 3px 12px #654e7017}
-#sophie-notebook-preview .stationery-plain .stationery-inner{border:0;box-shadow:none}
-#sophie-notebook-preview .stationery-inner .rich-field,#sophie-notebook-preview .stationery-reading,#sophie-notebook-preview .stationery-preview{white-space:pre-wrap;overflow-wrap:anywhere;padding:0 4px;min-height:clamp(400px,105vw,690px);font:16px/28px system-ui,sans-serif;color:#47372e;box-sizing:border-box;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#e6dcd2 27px,#e6dcd2 28px)}
+#sophie-notebook-preview .letter-stationery{position:relative;overflow:hidden;isolation:isolate;box-sizing:border-box;width:min(100%,670px);margin:18px auto;background:#fffdfa;border:1px solid #d8c5b5;border-radius:5px;box-shadow:0 5px 14px #654e7020;padding:clamp(20px,5vw,38px)}
+#sophie-notebook-preview .stationery-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-1;opacity:.38;pointer-events:none}
+#sophie-notebook-preview .letter-stationery .stationery-inner{position:relative;min-width:0;border:0;border-radius:0;background:transparent;padding:0;box-shadow:none;box-sizing:border-box}
+#sophie-notebook-preview .stationery-plain{box-shadow:0 3px 12px #654e7017}
+#sophie-notebook-preview .stationery-inner .rich-field,#sophie-notebook-preview .stationery-reading,#sophie-notebook-preview .stationery-preview{white-space:pre-wrap;overflow-wrap:anywhere;padding:0 4px;min-height:clamp(400px,105vw,690px);font:16px/28px system-ui,sans-serif;color:#30251f;box-sizing:border-box;background-color:transparent;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,rgba(91,68,61,.30) 27px,rgba(91,68,61,.30) 28px)}
 #sophie-notebook-preview .stationery-inner .rich-field{border:0;outline:0}
 #sophie-notebook-preview .stationery-inner .rich-field:focus{outline:0}
 #sophie-notebook-preview .stationery-inner .rich-field:empty:before{content:attr(data-placeholder);color:var(--muted);pointer-events:none}
-#sophie-notebook-preview .letter-stationery .stationery-preview{padding:0 4px;background-color:#fffdfa}
 #sophie-notebook-preview .stationery-thumbnail{width:100%;aspect-ratio:3/4;padding:9%;margin:0;box-shadow:none;display:flex}
-#sophie-notebook-preview .stationery-thumbnail .stationery-inner{padding:0;width:100%;height:auto;min-height:0;background:repeating-linear-gradient(to bottom,#fffdfa 0,#fffdfa 7px,#e5d8cc 7px,#e5d8cc 8px);box-shadow:none}
-#sophie-notebook-preview .stationery-thumbnail.stationery-plain{padding:9%}
+#sophie-notebook-preview .stationery-thumbnail .stationery-inner{padding:0;width:100%;height:auto;min-height:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 7px,rgba(91,68,61,.30) 7px,rgba(91,68,61,.30) 8px);box-shadow:none}
 #sophie-notebook-preview .stationery-gallery .template-tile span{overflow-wrap:anywhere}
-#sophie-notebook-preview .letter-paper-choice{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px auto;max-width:670px}
-#sophie-notebook-preview .future-editor-wrap{max-width:670px;margin:0 auto}
-@media(max-width:520px){#sophie-notebook-preview .letter-stationery{padding:12px}#sophie-notebook-preview .letter-stationery .stationery-inner{padding:16px 10px}#sophie-notebook-preview .stationery-thumbnail{padding:9%}#sophie-notebook-preview .stationery-thumbnail .stationery-inner{padding:0}#sophie-notebook-preview .stationery-inner .rich-field,#sophie-notebook-preview .stationery-reading{min-height:400px}}
+@media(max-width:520px){#sophie-notebook-preview .letter-stationery{padding:20px 14px}#sophie-notebook-preview .stationery-thumbnail{padding:9%}#sophie-notebook-preview .stationery-inner .rich-field,#sophie-notebook-preview .stationery-reading{min-height:400px}}
 #sophie-notebook-preview .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 #sophie-notebook-preview .navbuttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #sophie-notebook-preview .page-label{color:#796586;font-size:13px}
@@ -2603,7 +2598,7 @@ function templateFull(i){templatePage=i;view.replaceChildren();heading(types[i][
    if(active(g)){controls(false);view.replaceChildren();heading('Letters to My Future Self',[button('‹ Notebooks',home),button('Retry',()=>showFutureLetters(),true)]);noteStatus('Could not load your letters. Please try again.')}
   }
  }
- // Use the owner's existing cover collection as stationery borders. Only the
+ // Use the owner's existing cover collection as full-sheet stationery backgrounds. Only the
  // chosen cover ID is saved with a letter; the private artwork stays in its original collection.
  const futurePaperName=id=>id===0?'Plain letter paper':'Letter paper '+id;
  function futurePaperSheet(id,thumb=false){
