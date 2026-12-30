@@ -279,6 +279,7 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 #sophie-notebook-preview .tile{display:block;width:100%;border:none;background:transparent;padding:0;min-width:0;text-align:left}
 #sophie-notebook-preview .tile:hover{background:transparent}
 #sophie-notebook-preview .tile-title{display:block;margin-top:9px;font-weight:600;color:#483650;overflow-wrap:anywhere}
+#sophie-notebook-preview .selectable-template-title,#sophie-notebook-preview .selectable-template-title .tile-title{user-select:text;-webkit-user-select:text}
 #sophie-notebook-preview .small-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
 #sophie-notebook-preview .small-actions button{font-size:12px;padding:5px 8px;min-height:31px}
 #sophie-notebook-preview .folder{height:92px;margin:11px 4px 0;border-radius:9px;background:#e8ddf4;border:1px solid #d2bde9;position:relative;display:flex;align-items:center;justify-content:center;padding-top:9px}
@@ -2164,7 +2165,7 @@ try {
  const clone=x=>JSON.parse(JSON.stringify(x));
  let epoch=0,busy=false,ready=false,library=null,section=null,book=null,bookData=null,page=-1,draft=null,templateDraft=null,templatePage=-1;
  let pendingNotebookShortcut=null;
- const shortcutName=value=>String(value||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
+ const shortcutName=value=>String(value||'').normalize('NFKC').replace(/(?:\s*📁)+\s*$/u,'').trim().replace(/\s+/g,' ').toLowerCase();
  function prepareShortcut(title){pendingNotebookShortcut=permitted()&&nameOK(title)?title:null;}
  async function openNotebookShortcut(){
   const title=pendingNotebookShortcut;pendingNotebookShortcut=null;if(!title||!active()||!ready)return;
@@ -2532,13 +2533,13 @@ function choosePageBackground(type,back,onSelect,current=0){
  view.append(grid);noteStatus('');
 }
 function gallery(onSelect){const g=make('div','gallery');paperTypes.forEach(i=>{const [label]=types[i];const b=button('',()=>onSelect(i));b.className='template-tile';b.append(paper(i,true),make('span','',label));g.append(b)});view.append(g)}
-function showTemplate(){stopStationeryObserver();view.replaceChildren();heading('Notebook template',[button('‹ Notebooks',home)]);const intro=make('div','muted','Choose a paper layout.');view.append(intro);const top=make('div','preview-cover');top.append(cover('Notebook'));view.append(top,button('View cover collection',collectionView));view.append(make('h3','','Page templates'));gallery(i=>templateAppearance(i))}
+function showTemplate(){stopStationeryObserver();view.replaceChildren();heading('Notebook Template 📁',[button('‹ Notebooks',home)]);view.querySelector('h2').classList.add('selectable-template-title');const intro=make('div','muted','Choose a paper layout.');view.append(intro);const top=make('div','preview-cover');top.append(cover('Notebook'));view.append(top,button('View cover collection',collectionView));view.append(make('h3','','Page templates'));gallery(i=>templateAppearance(i))}
 function templateAppearance(i){pageAppearance(i,showTemplate,id=>templateFull(i,id))}
 function templateFull(i,backgroundId=0){templatePage=i;stopStationeryObserver();view.replaceChildren();heading(types[i][0],[button('‹ All templates',showTemplate),button('‹ Page options',()=>templateAppearance(i)),button('Normal',()=>templateFull(i,0)),button('Choose a background',()=>choosePageBackground(i,()=>templateFull(i,backgroundId),id=>templateFull(i,id),backgroundId),true)]);const nav=make('div','toolbar');const n=paperTypes.indexOf(i);nav.append(make('span','page-label','Template '+(n+1)+' of '+paperTypes.length));const b=make('div','navbuttons');if(n>0)b.append(button('‹ Previous',()=>templateFull(paperTypes[n-1])));if(n<paperTypes.length-1)b.append(button('Next ›',()=>templateFull(paperTypes[n+1])));nav.append(b);view.append(nav);const frame=make('div','page-frame');frame.append(paper(i,false,null,backgroundId));view.append(frame)}
  function home(){
   if(!active()||!ready||busy||!leaveDraft())return;futureLetterDraft=null;futureEntries=[];liveFormat=null;section=null;book=null;bookData=null;draft=null;templateDraft=null;page=-1;
   stopStationeryObserver();view.replaceChildren();heading('Notebooks',[button('Cover collection',collectionView),button('+ New section',()=>ask('Create a section','','',name=>{const id=newId();libraryWrite(d=>d.sections.push({id,name,books:[]}),home)},'Create'),true)]);
-  const t=make('div','grid');t.append(itemTile('Notebook template',cover('Notebook template'),showTemplate,'Covers & '+paperTypes.length+' paper layouts'),itemTile('All page templates',folderArt(),()=>showAllTemplates(),'Saved templates from all notebooks'),itemTile('Letters to My Future Self',futureArt(),()=>showFutureLetters(),'Letters for a future date'));view.append(t,make('h3','','My sections'));
+  const t=make('div','grid'),notebookTemplateTile=itemTile('Notebook Template 📁',cover('Notebook template'),showTemplate,'Covers & '+paperTypes.length+' paper layouts');const templateTileButton=notebookTemplateTile.querySelector('.tile'),templateTitle=templateTileButton.querySelector('.tile-title');templateTileButton.classList.add('selectable-template-title');templateTitle.addEventListener('click',event=>{const selection=window.getSelection();if(selection&&!selection.isCollapsed&&(templateTitle.contains(selection.anchorNode)||templateTitle.contains(selection.focusNode)))event.stopPropagation()});t.append(notebookTemplateTile,itemTile('All page templates',folderArt(),()=>showAllTemplates(),'Saved templates from all notebooks'),itemTile('Letters to My Future Self',futureArt(),()=>showFutureLetters(),'Letters for a future date'));view.append(t,make('h3','','My sections'));
   const g=make('div','grid');library.sections.forEach(s=>g.append(itemTile(s.name,folderArt(),()=>openSection(s.id),s.books.length+' '+(s.books.length===1?'notebook':'notebooks'),[
     button('Edit',()=>ask('Rename section',s.name,'',name=>libraryWrite(d=>{d.sections.find(x=>x.id===s.id).name=name},home))),
     button('Delete',()=>remove('Delete “'+s.name+'”?',()=>libraryWrite(async(d,tx)=>{const found=d.sections.find(x=>x.id===s.id);if(found.books.length>400)throw Error('Notebook storage limit reached. Delete individual notebooks first.');const items=await Promise.all(found.books.map(b=>tx.get(bookRef(b.id))));items.forEach((snap,i)=>decodeBook(snap,found.books[i].id));found.books.forEach(b=>tx.delete(bookRef(b.id)));d.sections=d.sections.filter(x=>x.id!==s.id)},home)))
