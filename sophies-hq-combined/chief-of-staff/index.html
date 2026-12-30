@@ -2488,14 +2488,17 @@ function setPageBackground(record,id){if(id)record.backgroundId=id;else delete r
 function pageAppearance(type,back,onSelect,preferred=0){
  if(!active()||busy||type===coverType||!paperTypes.includes(type))return;
  stopStationeryObserver();view.replaceChildren();
- const actions=[button('‹ Back',back),button('Normal',()=>onSelect(0),true),button('Choose a background',()=>choosePageBackground(type,()=>pageAppearance(type,back,onSelect,preferred),onSelect,preferred))];
- if(preferred)actions.push(button('Use saved background',()=>onSelect(preferred)));
- heading(types[type][0],actions);
- const frame=make('div','page-frame');frame.append(paper(type));view.append(frame);
+ heading(types[type][0],[button('‹ Back',back)]);
+ const row=make('div','gallery page-appearance-choices');
+ const normal=button('',()=>onSelect(0));normal.className='template-tile';normal.append(paper(type,true),make('span','','Normal'));
+ const background=button('',()=>choosePageBackground(type,()=>pageAppearance(type,back,onSelect,preferred),onSelect,preferred));background.className='template-tile';
+ const example=preferred||covers.find(c=>c.id===7)?.id||covers[0]?.id||0;
+ background.append(paper(type,true,null,example),make('span','','Choose a background'));
+ row.append(normal,background);view.append(row);noteStatus('');
 }
 function choosePageBackground(type,back,onSelect,current=0){
  if(!active()||busy||!paperTypes.includes(type))return;
- stopStationeryObserver();view.replaceChildren();heading('Choose a background',[button('‹ Back',back),button('Normal (no background)',()=>onSelect(0))]);
+ stopStationeryObserver();view.replaceChildren();const actions=[button('‹ Back',back),button('Normal (no background)',()=>onSelect(0))];if(current&&covers.some(c=>c.id===current))actions.push(button('Use saved background',()=>onSelect(current)));heading('Choose a background',actions);
  view.append(make('div','muted',types[type][0]));
  if(!covers.length){view.append(make('div','empty',coverError?'Backgrounds could not be loaded. Reopen Notebooks to retry.':'No background collection available. You can still use a normal page.'));return}
  const grid=make('div','cover-gallery notebook-background-gallery');grid.setAttribute('aria-label','Backgrounds for '+types[type][0]);
@@ -2508,8 +2511,9 @@ function choosePageBackground(type,back,onSelect,current=0){
  view.append(grid);noteStatus('');
 }
 function gallery(onSelect){const g=make('div','gallery');paperTypes.forEach(i=>{const [label]=types[i];const b=button('',()=>onSelect(i));b.className='template-tile';b.append(paper(i,true),make('span','',label));g.append(b)});view.append(g)}
-function showTemplate(){stopStationeryObserver();view.replaceChildren();heading('Notebook template',[button('‹ Notebooks',home)]);const intro=make('div','muted','Choose a paper layout to see it full size.');view.append(intro);const top=make('div','preview-cover');top.append(cover('Notebook'));view.append(top,button('View cover collection',collectionView));view.append(make('h3','','Page templates'));gallery(i=>templateFull(i))}
-function templateFull(i,backgroundId=0){templatePage=i;stopStationeryObserver();view.replaceChildren();heading(types[i][0],[button('‹ All templates',showTemplate),button('Normal',()=>templateFull(i,0)),button('Choose a background',()=>choosePageBackground(i,()=>templateFull(i,backgroundId),id=>templateFull(i,id),backgroundId),true)]);const nav=make('div','toolbar');const n=paperTypes.indexOf(i);nav.append(make('span','page-label','Template '+(n+1)+' of '+paperTypes.length));const b=make('div','navbuttons');if(n>0)b.append(button('‹ Previous',()=>templateFull(paperTypes[n-1])));if(n<paperTypes.length-1)b.append(button('Next ›',()=>templateFull(paperTypes[n+1])));nav.append(b);view.append(nav);const frame=make('div','page-frame');frame.append(paper(i,false,null,backgroundId));view.append(frame)}
+function showTemplate(){stopStationeryObserver();view.replaceChildren();heading('Notebook template',[button('‹ Notebooks',home)]);const intro=make('div','muted','Choose a paper layout.');view.append(intro);const top=make('div','preview-cover');top.append(cover('Notebook'));view.append(top,button('View cover collection',collectionView));view.append(make('h3','','Page templates'));gallery(i=>templateAppearance(i))}
+function templateAppearance(i){pageAppearance(i,showTemplate,id=>templateFull(i,id))}
+function templateFull(i,backgroundId=0){templatePage=i;stopStationeryObserver();view.replaceChildren();heading(types[i][0],[button('‹ All templates',showTemplate),button('‹ Page options',()=>templateAppearance(i)),button('Normal',()=>templateFull(i,0)),button('Choose a background',()=>choosePageBackground(i,()=>templateFull(i,backgroundId),id=>templateFull(i,id),backgroundId),true)]);const nav=make('div','toolbar');const n=paperTypes.indexOf(i);nav.append(make('span','page-label','Template '+(n+1)+' of '+paperTypes.length));const b=make('div','navbuttons');if(n>0)b.append(button('‹ Previous',()=>templateFull(paperTypes[n-1])));if(n<paperTypes.length-1)b.append(button('Next ›',()=>templateFull(paperTypes[n+1])));nav.append(b);view.append(nav);const frame=make('div','page-frame');frame.append(paper(i,false,null,backgroundId));view.append(frame)}
  function home(){
   if(!active()||!ready||busy||!leaveDraft())return;futureLetterDraft=null;futureEntries=[];liveFormat=null;section=null;book=null;bookData=null;draft=null;templateDraft=null;page=-1;
   stopStationeryObserver();view.replaceChildren();heading('Notebooks',[button('Cover collection',collectionView),button('+ New section',()=>ask('Create a section','','',name=>{const id=newId();libraryWrite(d=>d.sections.push({id,name,books:[]}),home)},'Create'),true)]);
