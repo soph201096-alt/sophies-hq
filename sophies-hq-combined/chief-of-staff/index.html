@@ -377,6 +377,22 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 #sophie-notebook-preview .stationery-thumbnail{width:100%;aspect-ratio:3/4;padding:9%;margin:0;box-shadow:none;display:flex}
 #sophie-notebook-preview .stationery-thumbnail .stationery-inner{padding:0;width:100%;height:auto;min-height:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 7px,rgba(91,68,61,.30) 7px,rgba(91,68,61,.30) 8px);box-shadow:none}
 #sophie-notebook-preview .stationery-gallery .template-tile span{overflow-wrap:anywhere}
+
+/* Page backgrounds reuse private, cleaned stationery artwork under the original layout. */
+#sophie-notebook-preview .paper.paper-background{position:relative;isolation:isolate}
+#sophie-notebook-preview .paper-background .paper-header{position:relative;z-index:1;background:rgba(255,253,249,.18);border-color:rgba(100,75,61,.40)}
+#sophie-notebook-preview .paper-background .paper-content{position:relative;z-index:1;background:transparent;border-color:rgba(100,75,61,.40);gap:0}
+#sophie-notebook-preview .paper-background .zone{background-color:transparent;outline:1px solid rgba(100,75,61,.35);outline-offset:-1px}
+#sophie-notebook-preview .paper-background .zone.lined,#sophie-notebook-preview .paper-background .zone.checklist,#sophie-notebook-preview .paper-background .zone.dash{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 22px,rgba(100,75,61,.36) 22px,rgba(100,75,61,.36) 23px)}
+#sophie-notebook-preview .paper-background .zone.wide-lined{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 34px,rgba(100,75,61,.36) 34px,rgba(100,75,61,.36) 35px)}
+#sophie-notebook-preview .paper-background .zone.grid,#sophie-notebook-preview .paper-background .zone.wide-grid{background-image:linear-gradient(rgba(100,75,61,.29) 1px,transparent 1px),linear-gradient(90deg,rgba(100,75,61,.29) 1px,transparent 1px)}
+#sophie-notebook-preview .paper-background .zone.dotted,#sophie-notebook-preview .paper-background .zone.wide-dotted{background-image:radial-gradient(rgba(100,75,61,.40) 1px,transparent 1px)}
+#sophie-notebook-preview .paper-background.thumbnail .zone.lined,#sophie-notebook-preview .paper-background.thumbnail .zone.checklist,#sophie-notebook-preview .paper-background.thumbnail .zone.dash{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 6px,rgba(100,75,61,.36) 6px,rgba(100,75,61,.36) 7px)}
+#sophie-notebook-preview .paper-background.thumbnail .zone.wide-lined{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 10px,rgba(100,75,61,.36) 10px,rgba(100,75,61,.36) 11px)}
+#sophie-notebook-preview .paper-background .zone.pattern{background-image:repeating-linear-gradient(45deg,transparent 0,transparent 7px,rgba(105,82,69,.27) 7px,rgba(105,82,69,.27) 8px)}
+#sophie-notebook-preview .selected-background{border-color:#7048a3;box-shadow:0 0 0 2px #7048a340}
+#sophie-notebook-preview .notebook-background-gallery .template-tile span{overflow-wrap:anywhere}
+
 @media(max-width:520px){#sophie-notebook-preview .letter-stationery{padding:20px 14px}#sophie-notebook-preview .stationery-thumbnail{padding:9%}#sophie-notebook-preview .stationery-inner .rich-field,#sophie-notebook-preview .stationery-reading{min-height:400px}}
 #sophie-notebook-preview .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 #sophie-notebook-preview .navbuttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
@@ -2237,7 +2253,7 @@ try {
  }
  function coverImage(name,id,record=null){return id?artCover(name,id,record):record?artCover(name,0,record):cover(name)}
  function collectionPicker(title,back,onSelect,options={}){
-  if(!active()||busy)return;view.replaceChildren();heading(title,[button('‹ Back',back)]);
+  if(!active()||busy)return;stopStationeryObserver();view.replaceChildren();heading(title,[button('‹ Back',back)]);
   if(!covers.length){
    const status=make('div','empty',coverError?'Your cover collection could not be loaded. Reopen Notebooks to retry.':'Your 209-cover collection has not been imported yet.');
    view.append(status);
@@ -2256,10 +2272,10 @@ try {
   if(covers.length||options.defaultCover)view.append(grid);
 
  }
- function collectionView(){collectionPicker('Cover collection',home,id=>{view.replaceChildren();heading('Cover '+id,[button('‹ All covers',collectionView)]);const frame=make('div','page-frame');frame.append(artCover('',id));view.append(frame)},{showArtworkUpdate:true})}
+ function collectionView(){collectionPicker('Cover collection',home,id=>{stopStationeryObserver();view.replaceChildren();heading('Cover '+id,[button('‹ All covers',collectionView)]);const frame=make('div','page-frame');frame.append(artCover('',id));view.append(frame)},{showArtworkUpdate:true})}
  function createNotebook(s){collectionPicker('Choose a notebook cover',()=>openSection(s.id),id=>nameNotebook(s,id),{defaultCover:true})}
  function nameNotebook(s,coverId){
-  if(!active()||busy)return;view.replaceChildren();
+  if(!active()||busy)return;stopStationeryObserver();view.replaceChildren();
   heading('Name your notebook',[button('‹ Choose another cover',()=>createNotebook(s)),button('Cancel',()=>openSection(s.id))]);
   const details=make('div','template-details'),label=make('label','','Notebook name'),input=make('input');input.id='snb-new-notebook-name';input.type='text';input.maxLength=180;input.placeholder='Enter notebook name';label.htmlFor=input.id;details.append(label,input);
   const frame=make('div','preview-cover');function refresh(){frame.replaceChildren(coverImage(input.value.trim()||'Your notebook',coverId))}input.oninput=refresh;refresh();
@@ -2270,7 +2286,7 @@ try {
  function chooseDivider(){
   if(!active()||busy||!bookData||!leaveDraft())return;
   collectionPicker('Choose a section divider',addPage,coverId=>{
-   view.replaceChildren();heading('Name your section',[button('‹ Choose another cover',chooseDivider),button('Cancel',addPage)]);
+   stopStationeryObserver();view.replaceChildren();heading('Name your section',[button('‹ Choose another cover',chooseDivider),button('Cancel',addPage)]);
    const details=make('div','template-details'),label=make('label','','Section title (optional)'),input=make('input');input.id='snb-divider-title';input.maxLength=250;input.placeholder='Enter a section title';label.htmlFor=input.id;details.append(label,input);
    const frame=make('div','page-frame'),refresh=()=>frame.replaceChildren(coverImage(input.value.trim(),coverId));input.oninput=refresh;refresh();
    const add=button('Add divider page',()=>bookWrite(d=>{d.pages.push({id:newId(),type:coverType,coverId,title:input.value.trim(),text:[]})},()=>showBook(bookData.pages.length-1,true)),true);
@@ -2294,7 +2310,7 @@ try {
   if(!Array.isArray(d.templates))throw Error('Saved notebook templates could not be read.');
   const seen=new Set();
   for(const [items,isTemplate] of [[d.pages,false],[d.templates,true]])for(const p of items){
-   if(!p||!idOK(p.id)||seen.has(p.id)||!Number.isInteger(p.type)||p.type<0||p.type>=types.length||(p.type===coverType&&(!coverIdOK(p.coverId)||!p.coverId||isTemplate))||typeof p.title!=='string'||p.title.length>250||!Array.isArray(p.text)||p.text.length>40||p.text.some(t=>typeof t!=='string'||t.length>200000)||(isTemplate&&!nameOK(p.name)))throw Error('Saved notebook '+(isTemplate?'template':'page')+' could not be read.');
+   if(!p||!idOK(p.id)||seen.has(p.id)||!Number.isInteger(p.type)||p.type<0||p.type>=types.length||(p.type===coverType&&(!coverIdOK(p.coverId)||!p.coverId||isTemplate))||typeof p.title!=='string'||p.title.length>250||!Array.isArray(p.text)||p.text.length>40||p.text.some(t=>typeof t!=='string'||t.length>200000)||(isTemplate&&!nameOK(p.name))||(p.backgroundId!==undefined&&(!coverIdOK(p.backgroundId)||p.type===coverType)))throw Error('Saved notebook '+(isTemplate?'template':'page')+' could not be read.');
    seen.add(p.id);
   }
   return d;
@@ -2307,10 +2323,10 @@ try {
  function dirty(){if(futureLetterDraft)return !!(futureLetterDraft.open||futureLetterDraft.record.text[0]);return templateDraft?JSON.stringify(templateDraft)!==JSON.stringify(bookData?.templates.find(t=>t.id===templateDraft.id)):!!draft&&JSON.stringify(draft)!==JSON.stringify(bookData?.pages[page])}
  function leaveDraft(){return !dirty()||confirm('Leave this '+(futureLetterDraft?'letter':templateDraft?'template':'page')+' without saving your changes?')}
  function clear(){stopStationeryObserver();stationeryCache.clear();futureLetterDraft=null;futureEntries=[];liveFormat=null;epoch++;busy=false;ready=false;library=null;section=null;book=null;bookData=null;page=-1;draft=null;templateDraft=null;templatePage=-1;covers=[];coverLoaded=false;coverError=false;coverArtworkRevision=0;
-  const dlg=get('dialog');if(dlg.open){dlg.onclose=null;dlg.close('cancel')}get('dialog-input').value='';view.replaceChildren();panel.hidden=true;noteStatus('');controls(false)}
+  const dlg=get('dialog');if(dlg.open){dlg.onclose=null;dlg.close('cancel')}get('dialog-input').value='';stopStationeryObserver();view.replaceChildren();panel.hidden=true;noteStatus('');controls(false)}
  function exit(){if(busy){alert('Please wait for the current notebook action to finish.');return}if(!leaveDraft())return;clear();homeView.hidden=false;window.scrollTo(0,0)}
  async function open(){if(!permitted()||busy)return;clear();homeView.hidden=true;panel.hidden=false;window.scrollTo(0,0);await loadLibrary()}
- async function loadLibrary(){if(!active()||busy)return;const g=epoch;view.replaceChildren(make('h2','','Notebooks'));controls(true);noteStatus('Loading notebooks…');try{const [snap]=await Promise.all([getDocFromServer(libraryRef),loadCoverPack(g)]);if(!active(g))return;library=decodeLibrary(snap);ready=true;controls(false);home();noteStatus('')}catch(err){if(active(g)){controls(false);ready=false;view.replaceChildren(make('h2','','Notebooks'),button('Retry',loadLibrary,true));noteStatus(fail(err))}}}
+ async function loadLibrary(){if(!active()||busy)return;const g=epoch;stopStationeryObserver();view.replaceChildren(make('h2','','Notebooks'));controls(true);noteStatus('Loading notebooks…');try{const [snap]=await Promise.all([getDocFromServer(libraryRef),loadCoverPack(g)]);if(!active(g))return;library=decodeLibrary(snap);ready=true;controls(false);home();noteStatus('')}catch(err){if(active(g)){controls(false);ready=false;stopStationeryObserver();view.replaceChildren(make('h2','','Notebooks'),button('Retry',loadLibrary,true));noteStatus(fail(err))}}}
  async function libraryWrite(change,after){
   if(!active()||!ready||busy)return;const g=epoch,rev=library.rev;controls(true);noteStatus('Saving…');
   try{const next=await runTransaction(db,async tx=>{if(!active(g))throw Error('Notebooks closed.');const snap=await tx.get(libraryRef),d=decodeLibrary(snap);if(!active(g))throw Error('Notebooks closed.');if(d.rev!==rev)throw Error('changed on another device');await change(d,tx);if(!active(g))throw Error('Notebooks closed.');d.rev++;validateLibrary(d);tx.set(libraryRef,encode(d,libraryKind,'Notebooks',!snap.exists()),{merge:true});return d});
@@ -2467,13 +2483,36 @@ function arrange(grid,layout,zones){let cols='1fr',rows='1fr';switch(layout){cas
   return editor;
  }
 
-function paper(type,thumb=false,record=null){if(type===coverType)return coverImage(record?.title||'',record?.coverId||0,thumb?null:record);const [name,pattern,layout='single',showTitle=true]=types[type],p=make('div','paper'+(thumb?' thumbnail':'')),format=record?formatBar():null;if(showTitle){const header=make('div','paper-header');if(record)header.append(richField(record,'title','Page title',format,true));p.append(header)}const area=make('div','paper-content');let list=pattern.split(',');if(layout==='month')list=Array(35).fill('blank');if(layout==='year')list=Array(12).fill('blank');const zones=list.map((kind,i)=>{const z=make('div','zone '+kind);if(record){const label=(layout==='cornellDoubleSummary'||layout==='cornellDouble')?['Left notes','Main writing area','Right notes','Summary'][i]:name+' writing area '+(i+1);z.append(richField(record,String(i),label,format))}return z});arrange(area,layout,zones);zones.forEach(z=>area.append(z));p.append(area);if(format){const wrapper=make('div','editable-paper');wrapper.append(format.bar,p);return wrapper}return p}
+function paper(type,thumb=false,record=null,backgroundId=record?.backgroundId||0){if(type===coverType)return coverImage(record?.title||'',record?.coverId||0,thumb?null:record);const [name,pattern,layout='single',showTitle=true]=types[type],p=make('div','paper'+(thumb?' thumbnail':'')),format=record?formatBar():null;if(backgroundId){p.classList.add('paper-background');p.setAttribute('data-page-background',String(backgroundId));const item=covers.find(c=>c.id===backgroundId);if(item){const art=make('img','stationery-art');art.alt='';art.loading=thumb?'lazy':'eager';art.decoding='async';p.append(art);attachStationeryArtwork(item,art,thumb)}else p.title='Saved background unavailable; your page content is unchanged.'}if(showTitle){const header=make('div','paper-header');if(record)header.append(richField(record,'title','Page title',format,true));p.append(header)}const area=make('div','paper-content');let list=pattern.split(',');if(layout==='month')list=Array(35).fill('blank');if(layout==='year')list=Array(12).fill('blank');const zones=list.map((kind,i)=>{const z=make('div','zone '+kind);if(record){const label=(layout==='cornellDoubleSummary'||layout==='cornellDouble')?['Left notes','Main writing area','Right notes','Summary'][i]:name+' writing area '+(i+1);z.append(richField(record,String(i),label,format))}return z});arrange(area,layout,zones);zones.forEach(z=>area.append(z));p.append(area);if(format){const wrapper=make('div','editable-paper');wrapper.append(format.bar,p);return wrapper}return p}
+function setPageBackground(record,id){if(id)record.backgroundId=id;else delete record.backgroundId}
+function pageAppearance(type,back,onSelect,preferred=0){
+ if(!active()||busy||type===coverType||!paperTypes.includes(type))return;
+ stopStationeryObserver();view.replaceChildren();
+ const actions=[button('‹ Back',back),button('Normal',()=>onSelect(0),true),button('Choose a background',()=>choosePageBackground(type,()=>pageAppearance(type,back,onSelect,preferred),onSelect,preferred))];
+ if(preferred)actions.push(button('Use saved background',()=>onSelect(preferred)));
+ heading(types[type][0],actions);
+ const frame=make('div','page-frame');frame.append(paper(type));view.append(frame);
+}
+function choosePageBackground(type,back,onSelect,current=0){
+ if(!active()||busy||!paperTypes.includes(type))return;
+ stopStationeryObserver();view.replaceChildren();heading('Choose a background',[button('‹ Back',back),button('Normal (no background)',()=>onSelect(0))]);
+ view.append(make('div','muted',types[type][0]));
+ if(!covers.length){view.append(make('div','empty',coverError?'Backgrounds could not be loaded. Reopen Notebooks to retry.':'No background collection available. You can still use a normal page.'));return}
+ const grid=make('div','cover-gallery notebook-background-gallery');grid.setAttribute('aria-label','Backgrounds for '+types[type][0]);
+ for(const c of covers){
+  const tile=button('',()=>onSelect(c.id));tile.className='template-tile';
+  tile.setAttribute('aria-label','Background '+c.id);
+  if(c.id===current){tile.classList.add('selected-background');tile.setAttribute('aria-current','true')}
+  tile.append(paper(type,true,null,c.id),make('span','','Background '+c.id));grid.append(tile);
+ }
+ view.append(grid);noteStatus('');
+}
 function gallery(onSelect){const g=make('div','gallery');paperTypes.forEach(i=>{const [label]=types[i];const b=button('',()=>onSelect(i));b.className='template-tile';b.append(paper(i,true),make('span','',label));g.append(b)});view.append(g)}
-function showTemplate(){view.replaceChildren();heading('Notebook template',[button('‹ Notebooks',home)]);const intro=make('div','muted','Choose a paper layout to see it full size.');view.append(intro);const top=make('div','preview-cover');top.append(cover('Notebook'));view.append(top,button('View cover collection',collectionView));view.append(make('h3','','Page templates'));gallery(i=>templateFull(i))}
-function templateFull(i){templatePage=i;view.replaceChildren();heading(types[i][0],[button('‹ All templates',showTemplate)]);const nav=make('div','toolbar');const n=paperTypes.indexOf(i);nav.append(make('span','page-label','Template '+(n+1)+' of '+paperTypes.length));const b=make('div','navbuttons');if(n>0)b.append(button('‹ Previous',()=>templateFull(paperTypes[n-1])));if(n<paperTypes.length-1)b.append(button('Next ›',()=>templateFull(paperTypes[n+1])));nav.append(b);view.append(nav);const frame=make('div','page-frame');frame.append(paper(i));view.append(frame)}
+function showTemplate(){stopStationeryObserver();view.replaceChildren();heading('Notebook template',[button('‹ Notebooks',home)]);const intro=make('div','muted','Choose a paper layout to see it full size.');view.append(intro);const top=make('div','preview-cover');top.append(cover('Notebook'));view.append(top,button('View cover collection',collectionView));view.append(make('h3','','Page templates'));gallery(i=>templateFull(i))}
+function templateFull(i,backgroundId=0){templatePage=i;stopStationeryObserver();view.replaceChildren();heading(types[i][0],[button('‹ All templates',showTemplate),button('Normal',()=>templateFull(i,0)),button('Choose a background',()=>choosePageBackground(i,()=>templateFull(i,backgroundId),id=>templateFull(i,id),backgroundId),true)]);const nav=make('div','toolbar');const n=paperTypes.indexOf(i);nav.append(make('span','page-label','Template '+(n+1)+' of '+paperTypes.length));const b=make('div','navbuttons');if(n>0)b.append(button('‹ Previous',()=>templateFull(paperTypes[n-1])));if(n<paperTypes.length-1)b.append(button('Next ›',()=>templateFull(paperTypes[n+1])));nav.append(b);view.append(nav);const frame=make('div','page-frame');frame.append(paper(i,false,null,backgroundId));view.append(frame)}
  function home(){
   if(!active()||!ready||busy||!leaveDraft())return;futureLetterDraft=null;futureEntries=[];liveFormat=null;section=null;book=null;bookData=null;draft=null;templateDraft=null;page=-1;
-  view.replaceChildren();heading('Notebooks',[button('Cover collection',collectionView),button('+ New section',()=>ask('Create a section','','',name=>{const id=newId();libraryWrite(d=>d.sections.push({id,name,books:[]}),home)},'Create'),true)]);
+  stopStationeryObserver();view.replaceChildren();heading('Notebooks',[button('Cover collection',collectionView),button('+ New section',()=>ask('Create a section','','',name=>{const id=newId();libraryWrite(d=>d.sections.push({id,name,books:[]}),home)},'Create'),true)]);
   const t=make('div','grid');t.append(itemTile('Notebook template',cover('Notebook template'),showTemplate,'Covers & '+paperTypes.length+' paper layouts'),itemTile('All page templates',folderArt(),()=>showAllTemplates(),'Saved templates from all notebooks'),itemTile('Letters to My Future Self',futureArt(),()=>showFutureLetters(),'Letters for a future date'));view.append(t,make('h3','','My sections'));
   const g=make('div','grid');library.sections.forEach(s=>g.append(itemTile(s.name,folderArt(),()=>openSection(s.id),s.books.length+' '+(s.books.length===1?'notebook':'notebooks'),[
     button('Edit',()=>ask('Rename section',s.name,'',name=>libraryWrite(d=>{d.sections.find(x=>x.id===s.id).name=name},home))),
@@ -2486,7 +2525,7 @@ function templateFull(i){templatePage=i;view.replaceChildren();heading(types[i][
   if(!active()||!ready||busy||(!force&&!leaveDraft()))return;
   section=null;book=null;bookData=null;draft=null;templateDraft=null;page=-1;liveFormat=null;
   const g=epoch;
-  view.replaceChildren();heading('All page templates',[button('‹ Notebooks',home)]);
+  stopStationeryObserver();view.replaceChildren();heading('All page templates',[button('‹ Notebooks',home)]);
   controls(true);noteStatus('Loading saved page templates…');
   try{
    const fresh=decodeLibrary(await getDocFromServer(libraryRef));
@@ -2504,7 +2543,7 @@ function templateFull(i){templatePage=i;view.replaceChildren();heading(types[i][
     }));
     if(!active(g))return;results.push(...batch);
    }
-   controls(false);view.replaceChildren();
+   controls(false);stopStationeryObserver();view.replaceChildren();
    heading('All page templates',[button('‹ Notebooks',home),button('Refresh',()=>showAllTemplates())]);
    let count=0,failed=0;
    for(const s of library.sections){
@@ -2530,7 +2569,7 @@ function templateFull(i){templatePage=i;view.replaceChildren();heading(types[i][
    if(failed)noteStatus('Some notebooks could not be loaded. Use Refresh to try again.');
    else noteStatus(saved?'Saved.':'');
   }catch(err){
-   if(active(g)){controls(false);view.replaceChildren();heading('All page templates',[button('‹ Notebooks',home),button('Retry',()=>showAllTemplates(),true)]);noteStatus(fail(err))}
+   if(active(g)){controls(false);stopStationeryObserver();view.replaceChildren();heading('All page templates',[button('‹ Notebooks',home),button('Retry',()=>showAllTemplates(),true)]);noteStatus(fail(err))}
   }
  }
  async function editTemplateFromAll(sectionId,bookId,templateId){
@@ -2589,13 +2628,13 @@ function templateFull(i){templatePage=i;view.replaceChildren();heading(types[i][
  async function showFutureLetters(force=false,message=''){
   if(!active()||busy||!ready||(!force&&!leaveDraft()))return;
   futureLetterDraft=null;futureEntries=[];draft=null;templateDraft=null;section=null;book=null;bookData=null;page=-1;liveFormat=null;
-  const g=epoch;view.replaceChildren();heading('Letters to My Future Self',[button('‹ Notebooks',home)]);
+  const g=epoch;stopStationeryObserver();view.replaceChildren();heading('Letters to My Future Self',[button('‹ Notebooks',home)]);
   controls(true);noteStatus('Loading letters…');
   try{
    const data=readFutureIndex(await getDocFromServer(futureIndexRef));
    if(!active(g))return;futureEntries=data.letters;controls(false);renderFutureList();noteStatus(message);
   }catch(err){
-   if(active(g)){controls(false);view.replaceChildren();heading('Letters to My Future Self',[button('‹ Notebooks',home),button('Retry',()=>showFutureLetters(),true)]);noteStatus('Could not load your letters. Please try again.')}
+   if(active(g)){controls(false);stopStationeryObserver();view.replaceChildren();heading('Letters to My Future Self',[button('‹ Notebooks',home),button('Retry',()=>showFutureLetters(),true)]);noteStatus('Could not load your letters. Please try again.')}
   }
  }
  // Use the owner's existing cover collection as full-sheet stationery backgrounds. Only the
@@ -2874,7 +2913,7 @@ function stationeryNeedsDesign(id){return id>=1&&id<=130||id===140||id>=173&&id<
    const raw=snap.data();if(raw.extraKind!==futureBodyKind||typeof raw.body!=='string')throw Error('Letter storage conflict.');
    const p=JSON.parse(raw.body),r=p?.record;
    if(!p||p.id!==entry.id||p.sent!==entry.sent||p.open!==entry.open||!canOpenFuture(p)||(p.paperId!==undefined&&!coverIdOK(p.paperId))||!r||!Array.isArray(r.text)||r.text.length!==1||typeof r.text[0]!=='string'||r.text[0].length>200000)throw Error('Letter unavailable.');
-   controls(false);view.replaceChildren();heading('Letters to My Future Self',[button('‹ All letters',()=>showFutureLetters())]);
+   controls(false);stopStationeryObserver();view.replaceChildren();heading('Letters to My Future Self',[button('‹ All letters',()=>showFutureLetters())]);
    view.append(futureDates(entry));
    const paperId=p.paperId??0,sheet=futurePaperSheet(paperId),letter=make('div','stationery-reading');renderRuns(letter,r,'0',r.text[0]);sheet.inner.append(letter);view.append(sheet.shell);if(paperId&&!covers.some(c=>c.id===paperId))noteStatus('Your chosen paper is unavailable at the moment. Your letter is still here.');else noteStatus('');
   }catch(err){if(active(g)){controls(false);noteStatus('Could not open this letter. Refresh the list and try again.')}}
@@ -2898,7 +2937,7 @@ function stationeryNeedsDesign(id){return id>=1&&id<=130||id===140||id>=173&&id<
 
  function openSection(id){
   if(!active()||busy||!ready||!leaveDraft())return;section=library.sections.find(s=>s.id===id);book=null;bookData=null;draft=null;templateDraft=null;page=-1;if(!section){home();return}
-  const s=section;view.replaceChildren();heading(s.name,[button('‹ All sections',home),button('+ Create notebook',()=>createNotebook(s),true)]);
+  const s=section;stopStationeryObserver();view.replaceChildren();heading(s.name,[button('‹ All sections',home),button('+ Create notebook',()=>createNotebook(s),true)]);
   const g=make('div','grid');s.books.forEach(b=>g.append(itemTile(b.name,coverImage(b.name,b.coverId),()=>openBook(b.id),'',[
     button('Edit',()=>ask('Rename notebook',b.name,'',name=>libraryWrite(d=>{d.sections.find(x=>x.id===s.id).books.find(x=>x.id===b.id).name=name},()=>openSection(s.id)))),
     button('Change cover',()=>changeNotebookCover(s,b)),
@@ -2907,45 +2946,48 @@ function stationeryNeedsDesign(id){return id>=1&&id<=130||id===140||id>=173&&id<
  }
  async function openBook(id){
   if(!active()||!section||busy||!leaveDraft())return;const meta=section.books.find(b=>b.id===id);if(!meta)return;book=meta;bookData=null;draft=null;templateDraft=null;page=-1;const g=epoch,sectionId=section.id;
-  view.replaceChildren(make('h2','',meta.name));controls(true);noteStatus('Loading notebook…');
+  stopStationeryObserver();view.replaceChildren(make('h2','',meta.name));controls(true);noteStatus('Loading notebook…');
   try{const snap=await getDocFromServer(bookRef(id));if(!active(g))return;bookData=decodeBook(snap,id);controls(false);showBook(-1,true);noteStatus('')}
-  catch(err){if(active(g)){controls(false);view.replaceChildren(make('h2','',meta.name),button('‹ Back',()=>openSection(sectionId)),button('Retry',()=>openBook(id),true));noteStatus(fail(err))}}
+  catch(err){if(active(g)){controls(false);stopStationeryObserver();view.replaceChildren(make('h2','',meta.name),button('‹ Back',()=>openSection(sectionId)),button('Retry',()=>openBook(id),true));noteStatus(fail(err))}}
  }
  // Reusable templates belong to one notebook and are copied, never linked, to new pages.
- function appendPage(type,templateId=null){
+ function appendPage(type,templateId=null,backgroundId=0){
   const id=newId();
   return bookWrite(d=>{
    let next={id,type,title:'',text:[]};
    if(templateId!==null){const t=d.templates.find(x=>x.id===templateId);if(!t)throw Error('changed on another device');next={id,type:t.type,title:t.title,text:clone(t.text),...(t.rich?{rich:clone(t.rich)}:{})}}
-   d.pages.push(next)
+   setPageBackground(next,backgroundId);d.pages.push(next)
   },()=>showBook(bookData.pages.length-1,true));
  }
  function templateTiles(container,onSelect,manage=false){
   const list=make('div','grid');
   bookData.templates.forEach(t=>{
    const actions=manage?[button('Edit',()=>editBookTemplate(t)),button('Delete',()=>ask('Delete “'+t.name+'”?',null,'Pages already created from this template will not change.',()=>bookWrite(d=>{d.templates=d.templates.filter(x=>x.id!==t.id)},()=>showBookTemplates(true)),'Delete'))]:[];
-   list.append(itemTile(t.name,paper(t.type,true),()=>onSelect(t),types[t.type][0],actions));
+   list.append(itemTile(t.name,paper(t.type,true,null,manage?t.backgroundId||0:0),()=>onSelect(t),types[t.type][0],actions));
   });
   if(bookData.templates.length)container.append(list);else container.append(make('div','empty','No saved templates for this notebook yet.'));
  }
  function showBookTemplates(force=false){
   if(!active()||busy||!bookData||(!force&&!leaveDraft()))return;
-  draft=null;templateDraft=null;view.replaceChildren();
+  draft=null;templateDraft=null;stopStationeryObserver();view.replaceChildren();
   heading('Page templates',[button('‹ Back to notebook',()=>showBook(page)),button('+ New template',chooseTemplateLayout,true)]);
   view.append(make('div','muted','Templates saved here are only available in '+book.name+'.'));
   templateTiles(view,t=>editBookTemplate(t),true);
  }
  function chooseTemplateLayout(){
-  if(!active()||busy||!bookData||!leaveDraft())return;draft=null;templateDraft=null;view.replaceChildren();
+  if(!active()||busy||!bookData||!leaveDraft())return;draft=null;templateDraft=null;stopStationeryObserver();view.replaceChildren();
   heading('Choose a template layout',[button('‹ Page templates',()=>showBookTemplates())]);
-  gallery(i=>editBookTemplate({id:newId(),type:i,name:'',title:'',text:[]}));
+  gallery(i=>pageAppearance(i,chooseTemplateLayout,backgroundId=>{const record={id:newId(),type:i,name:'',title:'',text:[]};setPageBackground(record,backgroundId);editBookTemplate(record)}));
  }
  function editBookTemplate(t,fromAll=false){
   if(!active()||busy||!bookData||!leaveDraft())return;
-  draft=null;templateDraft=clone(t);view.replaceChildren();
-  const exists=bookData.templates.some(x=>x.id===t.id);
+  draft=null;templateDraft=clone(t);renderBookTemplate(fromAll);
+ }
+ function renderBookTemplate(fromAll=false){
+  if(!active()||busy||!templateDraft)return;stopStationeryObserver();view.replaceChildren();
+  const exists=bookData.templates.some(x=>x.id===templateDraft.id);
   const returnToList=(force=false,saved=false)=>fromAll?showAllTemplates(force,saved):showBookTemplates(force);
-  heading(exists?'Edit page template':'New page template',[button('Cancel',()=>returnToList()),button('Save template',()=>{
+  heading(exists?'Edit page template':'New page template',[button('Cancel',()=>returnToList()),button('Change background',()=>choosePageBackground(templateDraft.type,()=>renderBookTemplate(fromAll),id=>{setPageBackground(templateDraft,id);renderBookTemplate(fromAll)},templateDraft.backgroundId||0)),button('Save template',()=>{
    const value=clone(templateDraft);value.name=value.name.trim();
    if(!nameOK(value.name)){noteStatus('Enter a name for your template.');nameInput.focus();return}
    return bookWrite(d=>{const i=d.templates.findIndex(x=>x.id===value.id);if(i>=0)d.templates[i]=value;else if(fromAll)throw Error('changed on another device');else d.templates.push(value)},()=>returnToList(true,true));
@@ -2957,18 +2999,21 @@ function stationeryNeedsDesign(id){return id>=1&&id<=130||id===140||id>=173&&id<
   view.append(details);const frame=make('div','page-frame');frame.append(paper(templateDraft.type,false,templateDraft));view.append(frame);
  }
  function addPage(){
-  if(!active()||busy||!bookData||!leaveDraft())return;draft=null;templateDraft=null;view.replaceChildren();
+  if(!active()||busy||!bookData||!leaveDraft())return;draft=null;templateDraft=null;stopStationeryObserver();view.replaceChildren();
   heading('Add a page',[button('Cancel',()=>showBook(page,true)),button('Manage templates',()=>showBookTemplates(true))]);
-  view.append(make('h3','','Notebook templates'));templateTiles(view,t=>appendPage(t.type,t.id));
-  view.append(make('h3','','Fresh page'),button('Choose a cover / section divider',chooseDivider));gallery(i=>appendPage(i));
+  view.append(make('h3','','Notebook templates'));templateTiles(view,t=>pageAppearance(t.type,addPage,id=>appendPage(t.type,t.id,id),t.backgroundId||0));
+  view.append(make('h3','','Fresh page'),button('Choose a cover / section divider',chooseDivider));gallery(i=>pageAppearance(i,addPage,id=>appendPage(i,null,id)));
  }
  function showBook(i,force=false){
-  if(!active()||busy||!book||!bookData||(!force&&!leaveDraft()))return;page=i;templateDraft=null;draft=i<0?null:clone(bookData.pages[i]);view.replaceChildren();heading(book.name,[button('‹ '+section.name,()=>openSection(section.id)),button('Page templates',()=>showBookTemplates()),button('+ Add page',addPage,true)]);
+  if(!active()||busy||!book||!bookData||(!force&&!leaveDraft()))return;page=i;templateDraft=null;draft=i<0?null:clone(bookData.pages[i]);renderBookPage(i);
+ }
+ function renderBookPage(i){
+  if(!active()||busy||!book||!bookData)return;stopStationeryObserver();view.replaceChildren();heading(book.name,[button('‹ '+section.name,()=>openSection(section.id)),button('Page templates',()=>showBookTemplates()),button('+ Add page',addPage,true)]);
   const nav=make('div','toolbar'),buttons=make('div','navbuttons');if(i>=0)buttons.append(button('‹ Previous',()=>showBook(i-1)));buttons.append(make('span','page-label',i===-1?'Cover · '+bookData.pages.length+' pages':'Page '+(i+1)+' of '+bookData.pages.length));
   if(i<bookData.pages.length-1)buttons.append(button('Next ›',()=>showBook(i+1)));nav.append(buttons);
-  if(i>=0){const actions=make('div','navbuttons');actions.append(button('Save page',()=>{const value=clone(draft);bookWrite(d=>{if(d.pages[i]?.id!==value.id)throw Error('changed on another device');d.pages[i]=value},()=>showBook(i,true))},true),button('Delete page',()=>remove('Delete this page?',()=>bookWrite(d=>{if(d.pages[i]?.id!==draft.id)throw Error('changed on another device');d.pages.splice(i,1)},()=>showBook(Math.min(i,bookData.pages.length-1),true)))));nav.append(actions)}
+  if(i>=0){const actions=make('div','navbuttons');if(draft.type!==coverType)actions.append(button('Change background',()=>choosePageBackground(draft.type,()=>renderBookPage(i),id=>{setPageBackground(draft,id);renderBookPage(i)},draft.backgroundId||0)));actions.append(button('Save page',()=>{const value=clone(draft);bookWrite(d=>{if(d.pages[i]?.id!==value.id)throw Error('changed on another device');d.pages[i]=value},()=>showBook(i,true))},true),button('Delete page',()=>remove('Delete this page?',()=>bookWrite(d=>{if(d.pages[i]?.id!==draft.id)throw Error('changed on another device');d.pages.splice(i,1)},()=>showBook(Math.min(i,bookData.pages.length-1),true)))));nav.append(actions)}
   view.append(nav);const frame=make('div',i===-1?'preview-cover':'page-frame');if(i===-1)frame.append(coverImage(book.name,book.coverId));else frame.append(paper(draft.type,false,draft));view.append(frame);
-  if(bookData.pages.length){const list=make('div','gallery');bookData.pages.forEach((p,n)=>{const tile=button('',()=>showBook(n));tile.className='template-tile';tile.append(p.type===coverType?coverImage(p.title,p.coverId):paper(p.type,true),make('span','',(n+1)+'. '+(p.title||types[p.type][0])));if(n===i)tile.style.borderColor='#9970c6';list.append(tile)});view.append(make('h3','','Pages'),list)}
+  if(bookData.pages.length){const list=make('div','gallery');bookData.pages.forEach((p,n)=>{const tile=button('',()=>showBook(n));tile.className='template-tile';tile.append(p.type===coverType?coverImage(p.title,p.coverId):paper(p.type,true,null,p.backgroundId||0),make('span','',(n+1)+'. '+(p.title||types[p.type][0])));if(n===i)tile.style.borderColor='#9970c6';list.append(tile)});view.append(make('h3','','Pages'),list)}
  }
  get('home').onclick=home;
  $('notebooks-back').onclick=exit;
