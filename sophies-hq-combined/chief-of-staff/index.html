@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#9673C9"><meta name="app-version" content="2026-12-30-all-page-templates"><title>Chief of Staff</title><style>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#9673C9"><meta name="app-version" content="2026-12-30-future-letters"><title>Chief of Staff</title><style>
 :root{color-scheme:light;--purple:#9673C9;--dark:#7952B3;--bg:#EDE5F8;--soft:#F8F5FC;--border:#DCCDEB}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#25212B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main{max-width:1400px;margin:auto;padding:16px}header{background:var(--purple);color:white;text-align:center;border-radius:16px;padding:24px 12px}h1{margin:0;font-size:28px}h2{color:var(--dark);font-size:20px;margin:22px 0 14px}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.department{background:white;border:1px solid var(--border);border-radius:16px;min-height:130px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:inherit;font-weight:500;color:inherit;cursor:pointer;text-align:center;word-break:normal;overflow-wrap:normal;hyphens:none}.department:hover{background:var(--soft)}button:focus-visible,input:focus-visible{outline:3px solid var(--dark);outline-offset:2px}.icon{width:32px;height:32px;flex-shrink:0}.icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}hr{border:0;border-top:1px solid var(--border);margin:24px 0}.assistant{background:white;border:1px solid var(--border);border-radius:16px;padding:18px}.heading{display:flex;align-items:center;gap:10px}.heading h2{margin:0}.message{background:var(--soft);padding:16px;border-radius:12px;margin:18px 0 30px;line-height:1.5}form{display:flex;align-items:center;gap:10px}input{min-width:0;flex:1;border:1px solid var(--border);border-radius:25px;padding:13px;font-size:16px;background:white}.attach,.send{border:0;cursor:pointer;font-size:24px;flex-shrink:0}.attach{background:transparent;color:var(--dark);padding:8px}.send{border-radius:50%;background:var(--purple);color:#201333;width:44px;height:44px}@media(max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:750px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:550px){main{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.department{min-height:110px;font-size:14px}h1{font-size:25px}.assistant{padding:14px}}
 [hidden]{display:none!important}.login{max-width:440px;margin:24px auto;background:white;border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center}.auth-button{background:var(--dark);color:white;border:0;border-radius:12px;padding:14px 20px;font:inherit;cursor:pointer}.account{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;flex-wrap:wrap}.account span{overflow-wrap:anywhere}.status{line-height:1.5;overflow-wrap:anywhere}
 
@@ -352,6 +352,20 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 #sophie-notebook-preview .all-template-info{min-width:0;overflow-wrap:anywhere}
 #sophie-notebook-preview .all-template-name{font-weight:600}
 #sophie-notebook-preview .all-template-row button{flex-shrink:0}
+#sophie-notebook-preview .future-art{height:92px;margin:11px 4px 0;border-radius:9px;background:#e8ddf4;border:1px solid #d2bde9;display:grid;place-items:center;overflow:hidden}
+#sophie-notebook-preview .future-envelope{width:68px;height:44px;background:#fffaf5;border:1.5px solid #ba94cc;border-radius:5px;position:relative;overflow:hidden;box-shadow:2px 3px 0 #d4bce3}
+#sophie-notebook-preview .future-envelope:before{content:"";position:absolute;width:48px;height:48px;top:-29px;left:8px;transform:rotate(45deg);background:#f8ecff;border:1px solid #ba94cc;border-radius:3px}
+#sophie-notebook-preview .future-seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);color:#885ba8;background:#e9d6f0;border:1px solid #b48ac5;font-size:15px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center}
+#sophie-notebook-preview .future-letter-card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:15px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+#sophie-notebook-preview .future-letter-dates{display:grid;gap:6px;color:var(--ink)}
+#sophie-notebook-preview .future-date strong{color:var(--purple)}
+#sophie-notebook-preview .future-locked{color:var(--muted);font-weight:600;padding:8px}
+#sophie-notebook-preview .future-details{margin:0 0 18px;max-width:350px}
+#sophie-notebook-preview .future-writing{max-width:800px;margin:16px auto;background:var(--paper);border:1px solid #dcc7b6;border-radius:12px;padding:16px}
+#sophie-notebook-preview .future-writing .rich-field,#sophie-notebook-preview .future-reading{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;font-size:16px;color:var(--ink);min-height:320px;box-sizing:border-box;padding:12px;background:var(--paper);border-radius:6px}
+#sophie-notebook-preview .future-writing .rich-field{border:1px solid #dcc7b6}
+#sophie-notebook-preview .future-writing .rich-field:empty:before{content:attr(data-placeholder);color:var(--muted);pointer-events:none}
+@media(max-width:520px){#sophie-notebook-preview .future-letter-card{align-items:flex-start}#sophie-notebook-preview .future-writing{padding:10px}}
 #sophie-notebook-preview .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 #sophie-notebook-preview .navbuttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #sophie-notebook-preview .page-label{color:#796586;font-size:13px}
@@ -2278,9 +2292,9 @@ try {
  function encode(data,kind,title,created=false){const body=JSON.stringify(data);if(new TextEncoder().encode(body).length>850000)throw Error('Notebook storage limit reached. Your existing pages are unchanged.');return {extraKind:kind,title,body,updatedAt:serverTimestamp(),...(created?{createdAt:serverTimestamp()}: {})}}
  function controls(on){busy=on;for(const node of root.querySelectorAll('button,input,textarea,select'))node.disabled=on;for(const field of root.querySelectorAll('[data-rich-field]'))field.contentEditable=String(!on);$('notebooks-back').disabled=on}
  function fail(err){const m=String(err?.message||'');return m.includes('changed on another device')?'This was changed on another device. Your unsaved text is still here. Copy it if needed, then reopen Notebooks to refresh.':m.includes('storage limit')?m:'Could not save or load Notebooks. Your saved records have not been replaced. Please try again.'}
- function dirty(){return templateDraft?JSON.stringify(templateDraft)!==JSON.stringify(bookData?.templates.find(t=>t.id===templateDraft.id)):!!draft&&JSON.stringify(draft)!==JSON.stringify(bookData?.pages[page])}
- function leaveDraft(){return !dirty()||confirm('Leave this '+(templateDraft?'template':'page')+' without saving your changes?')}
- function clear(){liveFormat=null;epoch++;busy=false;ready=false;library=null;section=null;book=null;bookData=null;page=-1;draft=null;templateDraft=null;templatePage=-1;covers=[];coverLoaded=false;coverError=false;coverArtworkRevision=0;
+ function dirty(){if(futureLetterDraft)return !!(futureLetterDraft.open||futureLetterDraft.record.text[0]);return templateDraft?JSON.stringify(templateDraft)!==JSON.stringify(bookData?.templates.find(t=>t.id===templateDraft.id)):!!draft&&JSON.stringify(draft)!==JSON.stringify(bookData?.pages[page])}
+ function leaveDraft(){return !dirty()||confirm('Leave this '+(futureLetterDraft?'letter':templateDraft?'template':'page')+' without saving your changes?')}
+ function clear(){futureLetterDraft=null;futureEntries=[];liveFormat=null;epoch++;busy=false;ready=false;library=null;section=null;book=null;bookData=null;page=-1;draft=null;templateDraft=null;templatePage=-1;covers=[];coverLoaded=false;coverError=false;coverArtworkRevision=0;
   const dlg=get('dialog');if(dlg.open){dlg.onclose=null;dlg.close('cancel')}get('dialog-input').value='';view.replaceChildren();panel.hidden=true;noteStatus('');controls(false)}
  function exit(){if(busy){alert('Please wait for the current notebook action to finish.');return}if(!leaveDraft())return;clear();homeView.hidden=false;window.scrollTo(0,0)}
  async function open(){if(!permitted()||busy)return;clear();homeView.hidden=true;panel.hidden=false;window.scrollTo(0,0);await loadLibrary()}
@@ -2446,9 +2460,9 @@ function gallery(onSelect){const g=make('div','gallery');paperTypes.forEach(i=>{
 function showTemplate(){view.replaceChildren();heading('Notebook template',[button('‹ Notebooks',home)]);const intro=make('div','muted','Choose a paper layout to see it full size.');view.append(intro);const top=make('div','preview-cover');top.append(cover('Notebook'));view.append(top,button('View cover collection',collectionView));view.append(make('h3','','Page templates'));gallery(i=>templateFull(i))}
 function templateFull(i){templatePage=i;view.replaceChildren();heading(types[i][0],[button('‹ All templates',showTemplate)]);const nav=make('div','toolbar');const n=paperTypes.indexOf(i);nav.append(make('span','page-label','Template '+(n+1)+' of '+paperTypes.length));const b=make('div','navbuttons');if(n>0)b.append(button('‹ Previous',()=>templateFull(paperTypes[n-1])));if(n<paperTypes.length-1)b.append(button('Next ›',()=>templateFull(paperTypes[n+1])));nav.append(b);view.append(nav);const frame=make('div','page-frame');frame.append(paper(i));view.append(frame)}
  function home(){
-  if(!active()||!ready||busy||!leaveDraft())return;section=null;book=null;bookData=null;draft=null;templateDraft=null;page=-1;
+  if(!active()||!ready||busy||!leaveDraft())return;futureLetterDraft=null;futureEntries=[];liveFormat=null;section=null;book=null;bookData=null;draft=null;templateDraft=null;page=-1;
   view.replaceChildren();heading('Notebooks',[button('Cover collection',collectionView),button('+ New section',()=>ask('Create a section','','',name=>{const id=newId();libraryWrite(d=>d.sections.push({id,name,books:[]}),home)},'Create'),true)]);
-  const t=make('div','grid');t.append(itemTile('Notebook template',cover('Notebook template'),showTemplate,'Covers & '+paperTypes.length+' paper layouts'),itemTile('All page templates',folderArt(),()=>showAllTemplates(),'Saved templates from all notebooks'));view.append(t,make('h3','','My sections'));
+  const t=make('div','grid');t.append(itemTile('Notebook template',cover('Notebook template'),showTemplate,'Covers & '+paperTypes.length+' paper layouts'),itemTile('All page templates',folderArt(),()=>showAllTemplates(),'Saved templates from all notebooks'),itemTile('Letters to My Future Self',futureArt(),()=>showFutureLetters(),'Letters for a future date'));view.append(t,make('h3','','My sections'));
   const g=make('div','grid');library.sections.forEach(s=>g.append(itemTile(s.name,folderArt(),()=>openSection(s.id),s.books.length+' '+(s.books.length===1?'notebook':'notebooks'),[
     button('Edit',()=>ask('Rename section',s.name,'',name=>libraryWrite(d=>{d.sections.find(x=>x.id===s.id).name=name},home))),
     button('Delete',()=>remove('Delete “'+s.name+'”?',()=>libraryWrite(async(d,tx)=>{const found=d.sections.find(x=>x.id===s.id);if(found.books.length>400)throw Error('Notebook storage limit reached. Delete individual notebooks first.');const items=await Promise.all(found.books.map(b=>tx.get(bookRef(b.id))));items.forEach((snap,i)=>decodeBook(snap,found.books[i].id));found.books.forEach(b=>tx.delete(bookRef(b.id)));d.sections=d.sections.filter(x=>x.id!==s.id)},home)))
@@ -2521,6 +2535,138 @@ function templateFull(i){templatePage=i;view.replaceChildren();heading(types[i][
    controls(false);editBookTemplate(t,true);noteStatus('');
   }catch(err){if(active(g)){controls(false);noteStatus('Could not load this template. Use Refresh to try again.')}}
  }
+ // Letters are stored separately from regular notebooks. The list contains dates only.
+ const futureIndexKind='future-letter-index-v1',futureBodyKind='future-letter-body-v1';
+ const futureIndexRef=doc(col('note'),'future-letter-index-v1'),futureBodyRef=id=>doc(col('note'),'future-letter-'+id);
+ let futureEntries=[],futureLetterDraft=null;
+ function ukDay(date=new Date()){
+  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
+  const val=type=>parts.find(p=>p.type===type).value;
+  return val('year').padStart(4,'0')+'-'+val('month')+'-'+val('day');
+ }
+ function validFutureDay(s){
+  if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s)||s.slice(0,4)==='0000')return false;
+  const d=new Date(s+'T00:00:00.000Z');return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===s;
+ }
+ const showFutureDay=s=>s.split('-').reverse().join('/');
+ const canOpenFuture=e=>validFutureDay(e.open)&&e.open<=ukDay();
+ function readFutureIndex(snap){
+  if(!snap.exists())return {rev:0,letters:[]};
+  const raw=snap.data();if(raw.extraKind!==futureIndexKind||typeof raw.body!=='string')throw Error('Letter storage conflict.');
+  const d=JSON.parse(raw.body);
+  if(!d||!Number.isSafeInteger(d.rev)||d.rev<0||!Array.isArray(d.letters))throw Error('Could not read letter list.');
+  const seen=new Set();
+  for(const e of d.letters){
+   if(!e||!idOK(e.id)||seen.has(e.id)||!validFutureDay(e.sent)||!validFutureDay(e.open)||e.open<e.sent)throw Error('Could not read letter dates.');
+   seen.add(e.id);
+  }
+  return d;
+ }
+ function futureIndexData(d,created=false){return encode(d,futureIndexKind,'Letters to My Future Self',created)}
+ function futureDates(entry){
+  const dates=make('div','future-letter-dates');
+  for(const [label,key] of [['Date sent','sent'],['Date to open','open']]){
+   const row=make('div','future-date');row.append(make('strong','',label+': '),make('span','',showFutureDay(entry[key])));dates.append(row);
+  }
+  return dates;
+ }
+ function futureArt(){
+  const front=make('div','future-art'),envelope=make('div','future-envelope'),seal=make('span','future-seal','♥');
+  envelope.append(seal);front.append(envelope);return front;
+ }
+ async function showFutureLetters(force=false,message=''){
+  if(!active()||busy||!ready||(!force&&!leaveDraft()))return;
+  futureLetterDraft=null;futureEntries=[];draft=null;templateDraft=null;section=null;book=null;bookData=null;page=-1;liveFormat=null;
+  const g=epoch;view.replaceChildren();heading('Letters to My Future Self',[button('‹ Notebooks',home)]);
+  controls(true);noteStatus('Loading letters…');
+  try{
+   const data=readFutureIndex(await getDocFromServer(futureIndexRef));
+   if(!active(g))return;futureEntries=data.letters;controls(false);renderFutureList();noteStatus(message);
+  }catch(err){
+   if(active(g)){controls(false);view.replaceChildren();heading('Letters to My Future Self',[button('‹ Notebooks',home),button('Retry',()=>showFutureLetters(),true)]);noteStatus('Could not load your letters. Please try again.')}
+  }
+ }
+ function renderFutureList(){
+  if(!active()||busy)return;view.replaceChildren();heading('Letters to My Future Self',[button('‹ Notebooks',home),button('Refresh',()=>showFutureLetters()),button('+ Write a letter',writeFutureLetter,true)]);
+  if(!futureEntries.length){view.append(make('div','empty','No letters yet. Write your first letter to your future self.'));return}
+  for(const e of futureEntries.slice().reverse()){
+   const card=make('div','future-letter-card'),actions=make('div','navbuttons');
+   card.append(futureDates(e));
+   if(canOpenFuture(e)){
+    const open=button('Open letter',()=>openFutureLetter(e.id),true);open.setAttribute('aria-label','Open letter sent '+showFutureDay(e.sent)+' opening '+showFutureDay(e.open));actions.append(open);
+   }else actions.append(make('span','future-locked','🔒 Locked'));
+   const del=button('Delete',()=>ask('Delete this letter?',null,'This letter will be permanently deleted and cannot be recovered.',()=>deleteFutureLetter(e.id),'Delete'));
+   del.setAttribute('aria-label','Delete letter sent '+showFutureDay(e.sent)+' opening '+showFutureDay(e.open));actions.append(del);
+   card.append(actions);view.append(card);
+  }
+ }
+ function writeFutureLetter(){
+  if(!active()||busy||!ready||!leaveDraft())return;
+  futureLetterDraft={open:'',record:{title:'',text:['']}};
+  view.replaceChildren();heading('Write a letter',[button('Cancel',()=>showFutureLetters()),button('Send letter',saveFutureLetter,true)]);
+  const details=make('div','template-details future-details'),label=make('label','','Date to open'),input=make('input');
+  input.id='snb-future-open-date';input.type='date';input.min=ukDay();input.max='9999-12-31';input.required=true;
+  input.setAttribute('aria-label','Date to open');label.htmlFor=input.id;input.oninput=()=>futureLetterDraft.open=input.value;
+  details.append(label,input);view.append(details);
+  const area=make('div','future-writing'),t=formatBar(),editor=richField(futureLetterDraft.record,'0','Your letter',t);
+  editor.setAttribute('data-placeholder','Dear Future Me,');area.append(t.bar,editor);view.append(area);
+  view.append(make('div','muted','Once you send your letter, it cannot be edited or opened until the chosen date.'));
+ }
+ async function saveFutureLetter(){
+  if(!active()||busy||!futureLetterDraft)return;
+  const value=clone(futureLetterDraft),sent=ukDay(),open=value.open;
+  if(!validFutureDay(open)||open<sent){noteStatus('Choose an opening date of today or later.');return}
+  if(!value.record.text[0]?.trim()){noteStatus('Write your letter first.');return}
+  const id=newId(),entry={id,sent,open},g=epoch;
+  controls(true);noteStatus('Sending letter…');
+  try{
+   await runTransaction(db,async tx=>{
+    if(!active(g))throw Error('Letters closed.');
+    const snap=await tx.get(futureIndexRef),data=readFutureIndex(snap);
+    const prior=await tx.get(futureBodyRef(id));
+    if(prior.exists()||data.letters.some(e=>e.id===id))throw Error('Letter storage conflict.');
+    if(!active(g)||open<ukDay())throw Error('Opening date has passed.');
+    const payload={...entry,record:value.record};
+    data.letters.push(entry);data.rev++;
+    tx.set(futureBodyRef(id),encode(payload,futureBodyKind,'Future letter',true));
+    tx.set(futureIndexRef,futureIndexData(data,!snap.exists()),{merge:true});
+   });
+   if(!active(g))return;controls(false);futureLetterDraft=null;await showFutureLetters(true,'Letter sent.');
+  }catch(err){if(active(g)){controls(false);noteStatus('Could not send the letter. Your unsent text is still here. Please try again.')}}
+ }
+ async function openFutureLetter(id){
+  if(!active()||busy||!ready)return;
+  const entry=futureEntries.find(e=>e.id===id);if(!entry||!canOpenFuture(entry)){noteStatus('This letter is not ready to open.');return}
+  const g=epoch;controls(true);noteStatus('Opening letter…');
+  try{
+   const snap=await getDocFromServer(futureBodyRef(id));
+   if(!active(g))return;
+   if(!snap.exists())throw Error('Letter not found.');
+   const raw=snap.data();if(raw.extraKind!==futureBodyKind||typeof raw.body!=='string')throw Error('Letter storage conflict.');
+   const p=JSON.parse(raw.body),r=p?.record;
+   if(!p||p.id!==entry.id||p.sent!==entry.sent||p.open!==entry.open||!canOpenFuture(p)||!r||!Array.isArray(r.text)||r.text.length!==1||typeof r.text[0]!=='string'||r.text[0].length>200000)throw Error('Letter unavailable.');
+   controls(false);view.replaceChildren();heading('Letters to My Future Self',[button('‹ All letters',()=>showFutureLetters())]);
+   view.append(futureDates(entry));
+   const letter=make('div','future-writing future-reading');renderRuns(letter,r,'0',r.text[0]);view.append(letter);noteStatus('');
+  }catch(err){if(active(g)){controls(false);noteStatus('Could not open this letter. Refresh the list and try again.')}}
+ }
+ async function deleteFutureLetter(id){
+  if(!active()||busy||!ready||!futureEntries.some(e=>e.id===id))return;
+  const g=epoch;controls(true);noteStatus('Deleting letter…');
+  try{
+   await runTransaction(db,async tx=>{
+    if(!active(g))throw Error('Letters closed.');
+    const snap=await tx.get(futureIndexRef),data=readFutureIndex(snap);
+    if(!data.letters.some(e=>e.id===id))throw Error('Letter changed.');
+    if(!active(g))throw Error('Letters closed.');
+    data.letters=data.letters.filter(e=>e.id!==id);data.rev++;
+    // Delete the body without fetching or showing its contents.
+    tx.delete(futureBodyRef(id));tx.set(futureIndexRef,futureIndexData(data),{merge:true});
+   });
+   if(!active(g))return;controls(false);await showFutureLetters(true,'Letter deleted.');
+  }catch(err){if(active(g)){controls(false);noteStatus('Could not delete the letter. Refresh the list and try again.')}}
+ }
+
  function openSection(id){
   if(!active()||busy||!ready||!leaveDraft())return;section=library.sections.find(s=>s.id===id);book=null;bookData=null;draft=null;templateDraft=null;page=-1;if(!section){home();return}
   const s=section;view.replaceChildren();heading(s.name,[button('‹ All sections',home),button('+ Create notebook',()=>createNotebook(s),true)]);
