@@ -367,8 +367,8 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 #sophie-notebook-preview .future-writing .rich-field:empty:before{content:attr(data-placeholder);color:var(--muted);pointer-events:none}
 @media(max-width:520px){#sophie-notebook-preview .future-letter-card{align-items:flex-start}#sophie-notebook-preview .future-writing{padding:10px}}
 #sophie-notebook-preview .letter-stationery{position:relative;overflow:hidden;isolation:isolate;box-sizing:border-box;width:min(100%,670px);margin:18px auto;background:#fffdfa;border:1px solid #d8c5b5;border-radius:5px;box-shadow:0 5px 14px #654e7020;padding:clamp(20px,5vw,38px)}
-#sophie-notebook-preview .stationery-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-1;opacity:.38;pointer-events:none}
-#sophie-notebook-preview .letter-stationery .stationery-inner{position:relative;min-width:0;border:0;border-radius:0;background:transparent;padding:0;box-shadow:none;box-sizing:border-box}
+#sophie-notebook-preview .stationery-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;opacity:.38;pointer-events:none}
+#sophie-notebook-preview .letter-stationery .stationery-inner{position:relative;z-index:1;min-width:0;border:0;border-radius:0;background:transparent;padding:0;box-shadow:none;box-sizing:border-box}
 #sophie-notebook-preview .stationery-plain{box-shadow:0 3px 12px #654e7017}
 #sophie-notebook-preview .stationery-inner .rich-field,#sophie-notebook-preview .stationery-reading,#sophie-notebook-preview .stationery-preview{white-space:pre-wrap;overflow-wrap:anywhere;padding:0 4px;min-height:clamp(400px,105vw,690px);font:16px/28px system-ui,sans-serif;color:#30251f;box-sizing:border-box;background-color:transparent;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,rgba(91,68,61,.30) 27px,rgba(91,68,61,.30) 28px)}
 #sophie-notebook-preview .stationery-inner .rich-field{border:0;outline:0}
@@ -2306,7 +2306,7 @@ try {
  function fail(err){const m=String(err?.message||'');return m.includes('changed on another device')?'This was changed on another device. Your unsaved text is still here. Copy it if needed, then reopen Notebooks to refresh.':m.includes('storage limit')?m:'Could not save or load Notebooks. Your saved records have not been replaced. Please try again.'}
  function dirty(){if(futureLetterDraft)return !!(futureLetterDraft.open||futureLetterDraft.record.text[0]);return templateDraft?JSON.stringify(templateDraft)!==JSON.stringify(bookData?.templates.find(t=>t.id===templateDraft.id)):!!draft&&JSON.stringify(draft)!==JSON.stringify(bookData?.pages[page])}
  function leaveDraft(){return !dirty()||confirm('Leave this '+(futureLetterDraft?'letter':templateDraft?'template':'page')+' without saving your changes?')}
- function clear(){futureLetterDraft=null;futureEntries=[];liveFormat=null;epoch++;busy=false;ready=false;library=null;section=null;book=null;bookData=null;page=-1;draft=null;templateDraft=null;templatePage=-1;covers=[];coverLoaded=false;coverError=false;coverArtworkRevision=0;
+ function clear(){stopStationeryObserver();stationeryCache.clear();futureLetterDraft=null;futureEntries=[];liveFormat=null;epoch++;busy=false;ready=false;library=null;section=null;book=null;bookData=null;page=-1;draft=null;templateDraft=null;templatePage=-1;covers=[];coverLoaded=false;coverError=false;coverArtworkRevision=0;
   const dlg=get('dialog');if(dlg.open){dlg.onclose=null;dlg.close('cancel')}get('dialog-input').value='';view.replaceChildren();panel.hidden=true;noteStatus('');controls(false)}
  function exit(){if(busy){alert('Please wait for the current notebook action to finish.');return}if(!leaveDraft())return;clear();homeView.hidden=false;window.scrollTo(0,0)}
  async function open(){if(!permitted()||busy)return;clear();homeView.hidden=true;panel.hidden=false;window.scrollTo(0,0);await loadLibrary()}
@@ -2600,17 +2600,198 @@ function templateFull(i){templatePage=i;view.replaceChildren();heading(types[i][
  }
  // Use the owner's existing cover collection as full-sheet stationery backgrounds. Only the
  // chosen cover ID is saved with a letter; the private artwork stays in its original collection.
+// Render stationery from the existing private cover artwork.
+// No modified source image is stored or sent to a server.
+function renderStationeryPixels(id,input,w,h){
+ const out=new Uint8ClampedArray(input),p=(x,y)=>4*(Math.max(0,Math.min(h-1,Math.round(y)))*w+Math.max(0,Math.min(w-1,Math.round(x))));
+ const sample=(x,y)=>Array.from(input.subarray(p(x*w,y*h),p(x*w,y*h)+3));
+ const set=(x,y,rgb)=>{const i=(y*w+x)*4;out[i]=rgb[0];out[i+1]=rgb[1];out[i+2]=rgb[2];out[i+3]=255};
+ const mix=(a,b,f)=>a.map((v,i)=>v+(b[i]-v)*f);
+ const smooth=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
+ function colourRect(x0,y0,x1,y1,c){for(let y=Math.max(0,Math.floor(y0*h));y<Math.min(h,Math.ceil(y1*h));y++)for(let x=Math.max(0,Math.floor(x0*w));x<Math.min(w,Math.ceil(x1*w));x++)set(x,y,c)}
+ function sourceRect(x0,y0,x1,y1,sx0,sy0,sx1,sy1){let X=Math.max(0,Math.floor(x0*w)),Y=Math.max(0,Math.floor(y0*h)),X1=Math.min(w,Math.ceil(x1*w)),Y1=Math.min(h,Math.ceil(y1*h));for(let y=Y;y<Y1;y++)for(let x=X;x<X1;x++){
+  let sx=(sx0+(sx1-sx0)*(x-X)/Math.max(1,X1-X-1))*w,sy=(sy0+(sy1-sy0)*(y-Y)/Math.max(1,Y1-Y-1))*h;let i=p(sx,sy);set(x,y,[input[i],input[i+1],input[i+2]]);
+ }}
+ // Blend the surrounding colours through an occluded, generally pastel or flat portion.
+ // A boundary interpolation reconstructs the original background, rather than placing
+ // a visible replacement box on the sheet.
+ function restore(x0,y0,x1,y1,style='both',shift=0){
+  let X=Math.max(1,Math.round(x0*w)),Y=Math.max(1,Math.round(y0*h)),R=Math.min(w-2,Math.round(x1*w)),B=Math.min(h-2,Math.round(y1*h));
+  const pix=(x,y)=>{let i=p(x,y);return [input[i],input[i+1],input[i+2]]};
+  const radius=Math.max(2,Math.round(w*.012));
+  const avg=(x,y,axis)=>{let r=0,g=0,b=0,n=0;for(let k=-radius;k<=radius;k+=2){let i=p(x+(axis==='x'?k:0),y+(axis==='y'?k:0));r+=input[i];g+=input[i+1];b+=input[i+2];n++}return [r/n,g/n,b/n]};
+  const L=Array.from({length:B-Y+1},(_,j)=>avg(X-1,Y+j,'y')),Rt=Array.from({length:B-Y+1},(_,j)=>avg(R+1,Y+j,'y'));
+  const T=Array.from({length:w},(_,x)=>avg(x,Y-1,'x')),Bot=Array.from({length:w},(_,x)=>avg(x,B+1,'x'));
+  const tl=T[X-1],tr=T[R+1],bl=Bot[X-1],br=Bot[R+1];
+  const feather=Math.max(3,Math.round(Math.min(w,h)*.037));
+  for(let y=Y;y<=B;y++)for(let x=X;x<=R;x++){
+   let u=(x-X+1)/(R-X+2),v=(y-Y+1)/(B-Y+2),top=T[Math.max(0,Math.min(w-1,Math.round(x-v*shift*w)))],bot=Bot[Math.max(0,Math.min(w-1,Math.round(x+(1-v)*shift*w)))],left=L[y-Y],right=Rt[y-Y];
+   let V=mix(top,bot,v),H=mix(left,right,u),corner=mix(mix(tl,tr,u),mix(bl,br,u),v);
+   let c=V.map((z,k)=>Math.max(0,Math.min(255,z+H[k]-corner[k])));
+   // Feather the fill into the untouched border; keep the centre reconstructed.
+   const edge=Math.min(x-X+1,R-x+1,y-Y+1,B-y+1),f=smooth(edge/feather);
+   if(style==='vertical')c=mix(V,c,smooth(Math.min(u,1-u)*2)*.28);
+   if(style==='horizontal')c=mix(H,c,smooth(Math.min(v,1-v)*2)*.28);
+   if(style==='wrap')c=V;
+   set(x,y,mix(pix(x,y),c,f));
+  }
+ }
+ // Softly extend the surrounding palette into the area previously occupied by
+ // the label. Sampling a neighbourhood avoids stretching stars, leaves or
+ // tiny texture details into vertical streaks.
+ function softCentre(x0,y0,x1,y1,texture=false){
+  const X=Math.round(x0*w),Y=Math.round(y0*h),R=Math.round(x1*w),B=Math.round(y1*h),fx=Math.round(w*.095),fy=Math.round(h*.065);
+  const robust=(x,y)=>{
+   let vals=[[],[],[]];let rad=Math.max(4,Math.round(w*.035));
+   for(let j=-rad;j<=rad;j+=2)for(let k=-rad;k<=rad;k+=2){let i=p(x+k,y+j);for(let q=0;q<3;q++)vals[q].push(input[i+q])}
+   return vals.map(v=>{v.sort((a,b)=>a-b);return v[Math.floor(v.length*.5)]});
+  };
+  const ax=[.10,.32,.50,.68,.90];
+  const rows=[Y-fy-2,B+fy+2].map(y=>ax.map(x=>robust(x*w,y)));
+  const sides=[robust((x0-.06)*w,(Y+B)/2),robust((x1+.06)*w,(Y+B)/2)];
+  const interpol=(row,u)=>{let idx=Math.min(ax.length-2,Math.max(0,ax.findIndex(t=>t>=u)-1));if(u>=ax.at(-1))idx=ax.length-2;return mix(row[idx],row[idx+1],smooth((u-ax[idx])/(ax[idx+1]-ax[idx])))};
+  for(let y=Math.max(0,Y-fy);y<=Math.min(h-1,B+fy);y++)for(let x=Math.max(0,X-fx);x<=Math.min(w-1,R+fx);x++){
+   let u=x/(w-1),v=smooth((y-Y+fy)/(B-Y+2*fy)),c=mix(interpol(rows[0],u),interpol(rows[1],u),v);
+   const sideMix=.23*Math.abs(u-.5)*2;c=mix(c,mix(sides[0],sides[1],u),sideMix);
+   if(texture){let a=p((.055*w)+(x%Math.max(1,Math.round(w*.13))),y),b=p(.12*w,y);c=c.map((z,k)=>z+(input[a+k]-input[b+k])*.48)}
+   const dx=x<X?(X-x)/fx:x>R?(x-R)/fx:0,dy=y<Y?(Y-y)/fy:y>B?(y-B)/fy:0,f=1-smooth(Math.max(dx,dy)),i=p(x,y);
+   set(x,y,mix([input[i],input[i+1],input[i+2]],c,f));
+  }
+ }
+ function plainCentre(x0,y0,x1,y1){
+  const rgb=frequentColour(),X=Math.round(x0*w),R=Math.round(x1*w),Y=Math.round(y0*h),B=Math.round(y1*h),fx=Math.round(w*.035),fy=Math.round(h*.025);
+  for(let y=Math.max(0,Y-fy);y<=Math.min(h-1,B+fy);y++)for(let x=Math.max(0,X-fx);x<=Math.min(w-1,R+fx);x++){
+   let dx=x<X?(X-x)/fx:x>R?(x-R)/fx:0,dy=y<Y?(Y-y)/fy:y>B?(y-B)/fy:0,f=1-smooth(Math.max(dx,dy)),i=p(x,y);set(x,y,mix([input[i],input[i+1],input[i+2]],rgb,f))
+  }
+ }
+ function frequentColour(){
+   const bins=new Map();for(let i=0;i<input.length;i+=4*17){let rgb=[input[i],input[i+1],input[i+2]],key=rgb.map(v=>Math.round(v/3)).join(',');let b=bins.get(key);if(b)b.n++;else bins.set(key,{rgb,n:1})}
+   return [...bins.values()].sort((a,b)=>b.n-a.n)[0].rgb;
+ }
+ // Reuse a genuine section of artwork without the original label. Alternating
+ // reflections make repeats join smoothly when a source texture has no fixed period.
+ function tile(x0,y0,x1,y1,mirror=true){
+  let sx=Math.round(x0*w),sy=Math.round(y0*h),tw=Math.max(1,Math.round((x1-x0)*w)),th=Math.max(1,Math.round((y1-y0)*h));
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   let u=x%tw,v=y%th;if(mirror&&Math.floor(x/tw)%2)u=tw-1-u;if(mirror&&Math.floor(y/th)%2)v=th-1-v;
+   let i=p(sx+u,sy+v);set(x,y,[input[i],input[i+1],input[i+2]]);
+  }
+ }
+ // Exact repeating rows for chevrons and the gingham range. Find the natural repeat
+ // period in a clean section, so the pattern doesn't acquire stretched zigzags.
+ function verticalRepeat(x0,x1,y0,y1){
+  const sx=Math.round(x0*w),ex=Math.round(x1*w),a=Math.round(y0*h),b=Math.round(y1*h);
+  let best=0,score=Infinity;
+  for(let d=Math.max(5,Math.round(h*.012));d<Math.min(Math.round(h*.19),(b-a)/2);d++){
+   let err=0,n=0;
+   for(let y=a;y<b-d;y+=Math.max(2,Math.round(h/100)))for(let x=sx;x<ex;x+=Math.max(3,Math.round(w/40))){
+    const i=p(x,y),j=p(x,y+d);err+=Math.abs(input[i]-input[j])+Math.abs(input[i+1]-input[j+1])+Math.abs(input[i+2]-input[j+2]);n+=3;
+   }
+   err=err/Math.max(1,n)+d*.0005;
+   if(err<score){score=err;best=d}
+  }
+  // Use multiple repeated rows to avoid an overly short section.
+  if(best<5||score>15){tile(x0,y0,x1,y1);return}
+  const mid=Math.round((a+b-best)/2);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let u=sx+(ex-sx-1)*x/(w-1),v=mid+(y%best),i=p(u,v);set(x,y,[input[i],input[i+1],input[i+2]])}
+ }
+ function gradient(accent,base,side='left'){for(let y=0;y<h;y++)for(let x=0;x<w;x++){let t=side==='left'?x/(w-1):1-x/(w-1);set(x,y,mix(accent,base,smooth(Math.min(1,t*2.7))))}}
+ if(id===1||id===6){colourRect(0,0,1,1,sample(.07,.12))}
+ else if(id===2){sourceRect(.17,.18,.83,.40,.17,.63,.83,.85)}
+ else if(id===3){sourceRect(0,0,1,1,0,.49,1,1)}
+ else if(id===4){colourRect(.13,.625,.94,.955,sample(.12,.64))}
+ else if(id===5){sourceRect(.10,.20,.90,.39,.10,.55,.90,.74)}
+ else if(id===7){sourceRect(0,0,1,1,0,0,.83,1)}
+ else if(id>=8&&id<=10){softCentre(.23,.26,.77,.60,true)}
+ else if(id>=11&&id<=26){verticalRepeat(.005,.995,.48,.96)}
+ else if(id===27){colourRect(.20,.21,.80,.32,sample(.11,.22))}
+ else if(id>=28&&id<=32){verticalRepeat(.12,.975,.05,.70)}
+ else if(id>=33&&id<=38){tile(.008,.006,.80,.365,false)}
+ else if(id>=39&&id<=85){
+  // Nearly all these pastel artworks use the same centre label. Some titles are
+  // more subtle, but the restoration covers the title and its name line.
+  if([47,52,54,60,73,85].includes(id))restore(.09,.315,.91,.695,'wrap',.28);
+  else if([55,65].includes(id))restore(.10,.315,.90,.69,'wrap',.12);
+  else if([40,42,44,45,46,50,51,56,57,61,62,63,64,66,67,68,69,75,77,78,79].includes(id))plainCentre(.17,.365,.84,.635);
+  else softCentre(.16,.36,.85,.64);
+ }
+ else if(id>=86&&id<=94||id>=111&&id<=119){gradient(sample(.875,.28),sample(.45,.35),'right')}
+ else if(id>=95&&id<=102){
+  // Remove the title box; the continuous loop is redrawn below by the vector
+  // stationery renderer from colours sampled from this design.
+  colourRect(0,0,1,1,sample(.85,.17));
+ }
+ else if(id>=103&&id<=110){gradient(sample(.025,.12),sample(.48,.12),'left')}
+ else if(id>=120&&id<=124){colourRect(.61,.885,.985,.98,sample(.80,.865))}
+ else if(id>=125&&id<=130){sourceRect(0,0,1,1,0,.305,1,1)}
+ // 131–136 already have their letters removed in the original private collection.
+ else if(id===140){restore(.72,.84,.985,.98)}
+ else if(id>=173&&id<=176){sourceRect(0,0,1,1,.055,0,1,1)}
+ else if(id>=189&&id<=196){colourRect(.035,.02,.32,.34,sample(.50,.20))}
+ else if(id>=197&&id<=208){colourRect(.16,id===204?.445:.43,.84,.575,frequentColour())}
+ else if(id===209){restore(.35,.61,.995,.995,'vertical')}
+ return out;
+}
+function stationeryRibbonColours(input,w,h){
+ const idx=(x,y)=>4*(Math.round(y*(h-1))*w+Math.round(x*(w-1))),base=Array.from(input.subarray(idx(.85,.17),idx(.85,.17)+3));
+ const bins=new Map();
+ for(let y=0;y<h;y+=3)for(let x=0;x<w;x+=3){let i=4*(y*w+x),rgb=Array.from(input.subarray(i,i+3));if(rgb.every((a,k)=>Math.abs(a-base[k])<32)||rgb.every(v=>v>225))continue;let key=rgb.map(v=>Math.round(v/16)).join(',');let b=bins.get(key)||{n:0,rgb};b.n++;bins.set(key,b)}
+ return {base,accent:[...bins.values()].sort((a,b)=>b.n-a.n)[0]?.rgb||[110,110,110]};
+}
+function renderStationeryRibbon(ctx,input,w,h){
+ const {accent}=stationeryRibbonColours(input,w,h);
+ ctx.save();ctx.scale(w,h);ctx.strokeStyle='rgb('+accent.join(',')+')';ctx.lineWidth=.046;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+ ctx.moveTo(.24,-.03);ctx.bezierCurveTo(-.02,.25,.06,.47,.32,.42);ctx.bezierCurveTo(.49,.38,.45,.29,.37,.30);ctx.bezierCurveTo(.19,.34,.28,.66,.54,.66);ctx.bezierCurveTo(.82,.67,.95,.52,.78,.52);ctx.bezierCurveTo(.60,.50,.60,.83,1.03,.90);ctx.stroke();ctx.restore();
+}
+function stationeryNeedsDesign(id){return id>=1&&id<=130||id===140||id>=173&&id<=176||id>=189&&id<=209}
+
+
+ const stationeryCache=new Map(),stationeryJobs=new WeakMap();
+ let stationeryObserver=null;
+ function stopStationeryObserver(){if(stationeryObserver){stationeryObserver.disconnect();stationeryObserver=null}}
+ function attachStationeryArtwork(item,img,thumb){
+  if(!stationeryNeedsDesign(item.id)){img.src=item.image;return}
+  if(typeof Image!=='function'||typeof document.createElement('canvas').getContext!=='function')return;
+  const start=()=>{
+   const key=[item.id,thumb?'thumb':'full',coverArtworkRevision].join(':');let work=stationeryCache.get(key);
+   if(!work){
+    work=new Promise(resolve=>{
+     const source=new Image();
+     source.onerror=()=>resolve(null);
+     source.onload=()=>{
+      try{
+       const canvas=document.createElement('canvas'),scale=Math.min(1,(thumb?320:950)/Math.max(source.naturalWidth,source.naturalHeight));
+       const w=canvas.width=Math.max(1,Math.round(source.naturalWidth*scale)),h=canvas.height=Math.max(1,Math.round(source.naturalHeight*scale));
+       const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx){resolve(null);return}
+       ctx.drawImage(source,0,0,w,h);const data=ctx.getImageData(0,0,w,h),original=new Uint8ClampedArray(data.data);
+       data.data.set(renderStationeryPixels(item.id,original,w,h));ctx.putImageData(data,0,0);
+       if(item.id>=95&&item.id<=102)renderStationeryRibbon(ctx,original,w,h);
+       resolve(canvas.toDataURL('image/png'));
+      }catch(err){resolve(null)}
+     };
+     source.src=item.image;
+    });
+    stationeryCache.set(key,work);
+   }
+   work.then(url=>{if(url&&img.isConnected)img.src=url;else if(!url&&img.isConnected)img.parentElement.title='Letter paper artwork unavailable'});
+  };
+  if(thumb&&typeof IntersectionObserver==='function'){
+   if(!stationeryObserver)stationeryObserver=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){stationeryObserver?.unobserve(entry.target);const job=stationeryJobs.get(entry.target);stationeryJobs.delete(entry.target);if(entry.target.isConnected&&job)job()}},{rootMargin:'260px'});
+   stationeryJobs.set(img,start);stationeryObserver.observe(img);
+  }else start();
+ }
+
  const futurePaperName=id=>id===0?'Plain letter paper':'Letter paper '+id;
  function futurePaperSheet(id,thumb=false){
   const item=covers.find(c=>c.id===id);
   const shell=make('div','letter-stationery'+(thumb?' stationery-thumbnail':'')+(item?' stationery-pattern':' stationery-plain'));
   shell.setAttribute('data-letter-paper',String(id));
-  if(item){const img=make('img','stationery-art');img.src=item.image;img.alt='';img.loading='lazy';img.decoding='async';shell.append(img)}
+  if(item){const img=make('img','stationery-art');img.alt='';img.loading=thumb?'lazy':'eager';img.decoding='async';shell.append(img);attachStationeryArtwork(item,img,thumb)}
   const inner=make('div','stationery-inner');shell.append(inner);return {shell,inner};
  }
  function futurePaperGallery(inDraft=false){
   if(!active()||busy||!ready||(inDraft&&!futureLetterDraft))return;
-  liveFormat=null;view.replaceChildren();heading('Letter paper templates',[button(inDraft?'‹ Back to letter':'‹ All letters',inDraft?renderFutureDraft:()=>showFutureLetters())]);
+  liveFormat=null;stopStationeryObserver();view.replaceChildren();heading('Letter paper templates',[button(inDraft?'‹ Back to letter':'‹ All letters',inDraft?renderFutureDraft:()=>showFutureLetters())]);
   if(!covers.length)view.append(make('div','muted',coverError?'Your cover artwork could not be loaded. Reopen Notebooks to try again.':'Your cover collection is not available yet. Plain letter paper is still available.'));
   const grid=make('div','cover-gallery stationery-gallery');
   for(const id of [0,...covers.map(c=>c.id)]){
@@ -2621,14 +2802,14 @@ function templateFull(i){templatePage=i;view.replaceChildren();heading(types[i][
  }
  function futurePaperPreview(id,inDraft=false){
   if(!active()||busy||!ready||!coverIdOK(id)||(inDraft&&!futureLetterDraft))return;
-  view.replaceChildren();heading(futurePaperName(id),[button('‹ All paper templates',()=>futurePaperGallery(inDraft)),button(inDraft?'Use this paper':'Write a letter on this paper',()=>{
+  stopStationeryObserver();view.replaceChildren();heading(futurePaperName(id),[button('‹ All paper templates',()=>futurePaperGallery(inDraft)),button(inDraft?'Use this paper':'Write a letter on this paper',()=>{
    if(inDraft){futureLetterDraft.paperId=id;renderFutureDraft()}else writeFutureLetter(id);
   },true)]);
   const sheet=futurePaperSheet(id),lined=make('div','stationery-reading stationery-preview');sheet.inner.append(lined);view.append(sheet.shell);noteStatus('');
  }
 
  function renderFutureList(){
-  if(!active()||busy)return;view.replaceChildren();heading('Letters to My Future Self',[button('‹ Notebooks',home),button('Refresh',()=>showFutureLetters()),button('Letter paper templates',()=>futurePaperGallery()),button('+ Write a letter',()=>writeFutureLetter(),true)]);
+  if(!active()||busy)return;stopStationeryObserver();view.replaceChildren();heading('Letters to My Future Self',[button('‹ Notebooks',home),button('Refresh',()=>showFutureLetters()),button('Letter paper templates',()=>futurePaperGallery()),button('+ Write a letter',()=>writeFutureLetter(),true)]);
   if(!futureEntries.length){view.append(make('div','empty','No letters yet. Write your first letter to your future self.'));return}
   for(const e of futureEntries.slice().reverse()){
    const card=make('div','future-letter-card'),actions=make('div','navbuttons');
@@ -2648,7 +2829,7 @@ function templateFull(i){templatePage=i;view.replaceChildren();heading(types[i][
  }
  function renderFutureDraft(){
   if(!active()||busy||!futureLetterDraft)return;
-  view.replaceChildren();heading('Write a letter',[button('Cancel',()=>showFutureLetters()),button('Send letter',saveFutureLetter,true)]);
+  stopStationeryObserver();view.replaceChildren();heading('Write a letter',[button('Cancel',()=>showFutureLetters()),button('Send letter',saveFutureLetter,true)]);
   const details=make('div','template-details future-details'),label=make('label','','Date to open'),input=make('input');
   input.id='snb-future-open-date';input.type='date';input.min=ukDay();input.max='9999-12-31';input.required=true;input.value=futureLetterDraft.open;
   input.setAttribute('aria-label','Date to open');label.htmlFor=input.id;input.oninput=()=>futureLetterDraft.open=input.value;
