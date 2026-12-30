@@ -2163,6 +2163,27 @@ try {
  const nameOK=x=>typeof x==='string'&&x.trim().length>0&&x.length<=180;
  const clone=x=>JSON.parse(JSON.stringify(x));
  let epoch=0,busy=false,ready=false,library=null,section=null,book=null,bookData=null,page=-1,draft=null,templateDraft=null,templatePage=-1;
+ let pendingNotebookShortcut=null;
+ const shortcutName=value=>String(value||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
+ function prepareShortcut(title){pendingNotebookShortcut=permitted()&&nameOK(title)?title:null;}
+ async function openNotebookShortcut(){
+  const title=pendingNotebookShortcut;pendingNotebookShortcut=null;if(!title||!active()||!ready)return;
+  const key=shortcutName(title);
+  const all=library.sections.flatMap(s=>s.books.map(b=>({section:s,book:b})));
+  let matches=all.filter(entry=>shortcutName(entry.book.name)===key);
+  // The requested display title may differ slightly from the existing notebook name.
+  // Only use these explicit alternate titles if the exact title was not found.
+  const aliases={
+   'letters to mum':['letter to mum'],
+   'letters to grandad':['letter to grandad','letters to granddad','letter to granddad'],
+   '52 weeks weekly bible study':['52 week weekly bible study','52 weeks bible study','52 week bible study'],
+   'women of the bible study':['women of the bible'],
+   'letters to younger me':['letter to younger me','letters to my younger self','letter to my younger self','dear younger me','dear past me','letters to my past self','letter to my past self']
+  };
+  if(!matches.length&&Object.hasOwn(aliases,key))matches=all.filter(entry=>aliases[key].includes(shortcutName(entry.book.name)));
+  if(matches.length!==1){noteStatus(matches.length?'More than one notebook matches this shortcut. Choose the correct notebook from your sections.':'This notebook shortcut could not find a matching notebook. Choose it from your sections.');return;}
+  const found=matches[0];openSection(found.section.id);await openBook(found.book.id);
+ }
  const active=(g=epoch)=>g===epoch&&!panel.hidden&&permitted();
  // The supplied artwork is imported into the signed-in owner's private storage.
  // The public site source contains only the picker and storage logic, not the images.
@@ -2326,7 +2347,7 @@ try {
   const dlg=get('dialog');if(dlg.open){dlg.onclose=null;dlg.close('cancel')}get('dialog-input').value='';stopStationeryObserver();view.replaceChildren();panel.hidden=true;noteStatus('');controls(false)}
  function exit(){if(busy){alert('Please wait for the current notebook action to finish.');return}if(!leaveDraft())return;clear();homeView.hidden=false;window.scrollTo(0,0)}
  async function open(){if(!permitted()||busy)return;clear();homeView.hidden=true;panel.hidden=false;window.scrollTo(0,0);await loadLibrary()}
- async function loadLibrary(){if(!active()||busy)return;const g=epoch;stopStationeryObserver();view.replaceChildren(make('h2','','Notebooks'));controls(true);noteStatus('Loading notebooks…');try{const [snap]=await Promise.all([getDocFromServer(libraryRef),loadCoverPack(g)]);if(!active(g))return;library=decodeLibrary(snap);ready=true;controls(false);home();noteStatus('')}catch(err){if(active(g)){controls(false);ready=false;stopStationeryObserver();view.replaceChildren(make('h2','','Notebooks'),button('Retry',loadLibrary,true));noteStatus(fail(err))}}}
+ async function loadLibrary(){if(!active()||busy)return;const g=epoch;stopStationeryObserver();view.replaceChildren(make('h2','','Notebooks'));controls(true);noteStatus('Loading notebooks…');try{const [snap]=await Promise.all([getDocFromServer(libraryRef),loadCoverPack(g)]);if(!active(g))return;library=decodeLibrary(snap);ready=true;controls(false);home();noteStatus('');await openNotebookShortcut()}catch(err){if(active(g)){controls(false);ready=false;stopStationeryObserver();view.replaceChildren(make('h2','','Notebooks'),button('Retry',loadLibrary,true));noteStatus(fail(err))}}}
  async function libraryWrite(change,after){
   if(!active()||!ready||busy)return;const g=epoch,rev=library.rev;controls(true);noteStatus('Saving…');
   try{const next=await runTransaction(db,async tx=>{if(!active(g))throw Error('Notebooks closed.');const snap=await tx.get(libraryRef),d=decodeLibrary(snap);if(!active(g))throw Error('Notebooks closed.');if(d.rev!==rev)throw Error('changed on another device');await change(d,tx);if(!active(g))throw Error('Notebooks closed.');d.rev++;validateLibrary(d);tx.set(libraryRef,encode(d,libraryKind,'Notebooks',!snap.exists()),{merge:true});return d});
@@ -3022,7 +3043,7 @@ function stationeryNeedsDesign(id){return id>=1&&id<=130||id===140||id>=173&&id<
  get('home').onclick=home;
  $('notebooks-back').onclick=exit;
  window.addEventListener('beforeunload',e=>{if(active()&&dirty()){e.preventDefault();e.returnValue=''}});
- return {open,clear,exit};
+ return {open,clear,exit,prepareShortcut};
  })();
  document.addEventListener('open-notebooks',notebookController.open);
 
@@ -3030,7 +3051,7 @@ function stationeryNeedsDesign(id){return id>=1&&id<=130||id===140||id>=173&&id<
  staffShortcutButtons.set('secret-space', $('extra-heading'));
  const staffShortcutKey=new URLSearchParams(location.search).get('staff');
  let staffShortcutOpened=false;
- function openStaffShortcut(){if(!permitted()||staffShortcutOpened||!staffShortcutButtons.has(staffShortcutKey))return;staffShortcutOpened=true;staffShortcutButtons.get(staffShortcutKey).click();}
+ function openStaffShortcut(){if(!permitted()||staffShortcutOpened||!staffShortcutButtons.has(staffShortcutKey))return;staffShortcutOpened=true;if(staffShortcutKey==='notebooks')notebookController.prepareShortcut(new URLSearchParams(location.search).get('notebook'));staffShortcutButtons.get(staffShortcutKey).click();}
 
 // Editable page structure based on Sophie's approved 61-page England planner.
 // The blank form structure is public code; no personal answers are included.
