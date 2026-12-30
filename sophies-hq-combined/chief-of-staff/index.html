@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#9673C9"><meta name="app-version" content="2026-12-30-notebook-text-format"><title>Chief of Staff</title><style>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#9673C9"><meta name="app-version" content="2026-12-30-all-page-templates"><title>Chief of Staff</title><style>
 :root{color-scheme:light;--purple:#9673C9;--dark:#7952B3;--bg:#EDE5F8;--soft:#F8F5FC;--border:#DCCDEB}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#25212B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main{max-width:1400px;margin:auto;padding:16px}header{background:var(--purple);color:white;text-align:center;border-radius:16px;padding:24px 12px}h1{margin:0;font-size:28px}h2{color:var(--dark);font-size:20px;margin:22px 0 14px}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.department{background:white;border:1px solid var(--border);border-radius:16px;min-height:130px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:inherit;font-weight:500;color:inherit;cursor:pointer;text-align:center;word-break:normal;overflow-wrap:normal;hyphens:none}.department:hover{background:var(--soft)}button:focus-visible,input:focus-visible{outline:3px solid var(--dark);outline-offset:2px}.icon{width:32px;height:32px;flex-shrink:0}.icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}hr{border:0;border-top:1px solid var(--border);margin:24px 0}.assistant{background:white;border:1px solid var(--border);border-radius:16px;padding:18px}.heading{display:flex;align-items:center;gap:10px}.heading h2{margin:0}.message{background:var(--soft);padding:16px;border-radius:12px;margin:18px 0 30px;line-height:1.5}form{display:flex;align-items:center;gap:10px}input{min-width:0;flex:1;border:1px solid var(--border);border-radius:25px;padding:13px;font-size:16px;background:white}.attach,.send{border:0;cursor:pointer;font-size:24px;flex-shrink:0}.attach{background:transparent;color:var(--dark);padding:8px}.send{border-radius:50%;background:var(--purple);color:#201333;width:44px;height:44px}@media(max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:750px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:550px){main{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.department{min-height:110px;font-size:14px}h1{font-size:25px}.assistant{padding:14px}}
 [hidden]{display:none!important}.login{max-width:440px;margin:24px auto;background:white;border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center}.auth-button{background:var(--dark);color:white;border:0;border-radius:12px;padding:14px 20px;font:inherit;cursor:pointer}.account{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;flex-wrap:wrap}.account span{overflow-wrap:anywhere}.status{line-height:1.5;overflow-wrap:anywhere}
 
@@ -345,6 +345,13 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 #sophie-notebook-preview .rich-field:focus{outline:1px solid #a98d76;outline-offset:-1px}
 #sophie-notebook-preview .paper-header .rich-title{width:100%;font:600 15px Georgia,serif;color:#765540;background:transparent;border:0;min-width:0;white-space:nowrap;text-overflow:clip;overflow:auto;padding:2px}
 #sophie-notebook-preview .rich-title:empty:before{content:attr(data-placeholder);color:#a18b7c;pointer-events:none}
+
+#sophie-notebook-preview .all-template-book{border:1px solid var(--rule);border-radius:12px;background:#fff;padding:12px;margin:0 0 12px}
+#sophie-notebook-preview .all-template-book h4{font-size:16px;margin:0 0 8px;color:var(--ink)}
+#sophie-notebook-preview .all-template-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--rule)}
+#sophie-notebook-preview .all-template-info{min-width:0;overflow-wrap:anywhere}
+#sophie-notebook-preview .all-template-name{font-weight:600}
+#sophie-notebook-preview .all-template-row button{flex-shrink:0}
 #sophie-notebook-preview .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 #sophie-notebook-preview .navbuttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #sophie-notebook-preview .page-label{color:#796586;font-size:13px}
@@ -2441,11 +2448,78 @@ function templateFull(i){templatePage=i;view.replaceChildren();heading(types[i][
  function home(){
   if(!active()||!ready||busy||!leaveDraft())return;section=null;book=null;bookData=null;draft=null;templateDraft=null;page=-1;
   view.replaceChildren();heading('Notebooks',[button('Cover collection',collectionView),button('+ New section',()=>ask('Create a section','','',name=>{const id=newId();libraryWrite(d=>d.sections.push({id,name,books:[]}),home)},'Create'),true)]);
-  const t=make('div','grid');t.append(itemTile('Notebook template',cover('Notebook template'),showTemplate,'Covers & '+paperTypes.length+' paper layouts'));view.append(t,make('h3','','My sections'));
+  const t=make('div','grid');t.append(itemTile('Notebook template',cover('Notebook template'),showTemplate,'Covers & '+paperTypes.length+' paper layouts'),itemTile('All page templates',folderArt(),()=>showAllTemplates(),'Saved templates from all notebooks'));view.append(t,make('h3','','My sections'));
   const g=make('div','grid');library.sections.forEach(s=>g.append(itemTile(s.name,folderArt(),()=>openSection(s.id),s.books.length+' '+(s.books.length===1?'notebook':'notebooks'),[
     button('Edit',()=>ask('Rename section',s.name,'',name=>libraryWrite(d=>{d.sections.find(x=>x.id===s.id).name=name},home))),
     button('Delete',()=>remove('Delete “'+s.name+'”?',()=>libraryWrite(async(d,tx)=>{const found=d.sections.find(x=>x.id===s.id);if(found.books.length>400)throw Error('Notebook storage limit reached. Delete individual notebooks first.');const items=await Promise.all(found.books.map(b=>tx.get(bookRef(b.id))));items.forEach((snap,i)=>decodeBook(snap,found.books[i].id));found.books.forEach(b=>tx.delete(bookRef(b.id)));d.sections=d.sections.filter(x=>x.id!==s.id)},home)))
   ])));view.append(g);if(!library.sections.length)view.append(make('div','empty','No sections yet. Create a section to organise your notebooks.'));
+ }
+ // The central list reads each notebook through the existing owner-only storage.
+ // Only template metadata is retained in the list; pages are not shown or changed.
+ async function showAllTemplates(force=false,saved=false){
+  if(!active()||!ready||busy||(!force&&!leaveDraft()))return;
+  section=null;book=null;bookData=null;draft=null;templateDraft=null;page=-1;liveFormat=null;
+  const g=epoch;
+  view.replaceChildren();heading('All page templates',[button('‹ Notebooks',home)]);
+  controls(true);noteStatus('Loading saved page templates…');
+  try{
+   const fresh=decodeLibrary(await getDocFromServer(libraryRef));
+   if(!active(g))return;
+   library=fresh;
+   const entries=library.sections.flatMap(s=>s.books.map(b=>({section:s,book:b})));
+   const results=[];
+   // Limit concurrent notebook reads, keeping the order of sections and notebooks.
+   for(let i=0;i<entries.length;i+=6){
+    const batch=await Promise.all(entries.slice(i,i+6).map(async entry=>{
+     try{
+      const d=decodeBook(await getDocFromServer(bookRef(entry.book.id)),entry.book.id);
+      return {...entry,templates:d.templates.map(t=>({id:t.id,name:t.name,type:t.type}))};
+     }catch(err){return {...entry,failed:true,templates:[]}}
+    }));
+    if(!active(g))return;results.push(...batch);
+   }
+   controls(false);view.replaceChildren();
+   heading('All page templates',[button('‹ Notebooks',home),button('Refresh',()=>showAllTemplates())]);
+   let count=0,failed=0;
+   for(const s of library.sections){
+    const group=results.filter(r=>r.section.id===s.id&&(r.failed||r.templates.length));
+    if(!group.length)continue;
+    view.append(make('h3','',s.name));
+    for(const entry of group){
+     const card=make('div','all-template-book');
+     card.append(make('h4','',entry.book.name));
+     if(entry.failed){failed++;card.append(make('div','muted','Templates could not be loaded for this notebook. Use Refresh to try again.'))}
+     for(const t of entry.templates){
+      count++;
+      const row=make('div','all-template-row'),details=make('div','all-template-info');
+      details.append(make('div','all-template-name',t.name),make('div','muted',types[t.type][0]));
+      const edit=button('Edit',()=>editTemplateFromAll(s.id,entry.book.id,t.id));
+      edit.setAttribute('aria-label','Edit '+t.name+' in '+entry.book.name);
+      row.append(details,edit);card.append(row);
+     }
+     view.append(card);
+    }
+   }
+   if(!count&&!failed)view.append(make('div','empty','No saved page templates yet. Create a template inside any notebook and it will appear here.'));
+   if(failed)noteStatus('Some notebooks could not be loaded. Use Refresh to try again.');
+   else noteStatus(saved?'Saved.':'');
+  }catch(err){
+   if(active(g)){controls(false);view.replaceChildren();heading('All page templates',[button('‹ Notebooks',home),button('Retry',()=>showAllTemplates(),true)]);noteStatus(fail(err))}
+  }
+ }
+ async function editTemplateFromAll(sectionId,bookId,templateId){
+  if(!active()||busy||!leaveDraft())return;
+  const parent=library.sections.find(s=>s.id===sectionId),meta=parent?.books.find(b=>b.id===bookId);
+  if(!meta){showAllTemplates(true);return}
+  const g=epoch;controls(true);noteStatus('Loading page template…');
+  try{
+   const data=decodeBook(await getDocFromServer(bookRef(bookId)),bookId);
+   if(!active(g))return;
+   const t=data.templates.find(x=>x.id===templateId);
+   if(!t){controls(false);await showAllTemplates(true);return}
+   section=parent;book=meta;bookData=data;page=-1;draft=null;templateDraft=null;
+   controls(false);editBookTemplate(t,true);noteStatus('');
+  }catch(err){if(active(g)){controls(false);noteStatus('Could not load this template. Use Refresh to try again.')}}
  }
  function openSection(id){
   if(!active()||busy||!ready||!leaveDraft())return;section=library.sections.find(s=>s.id===id);book=null;bookData=null;draft=null;templateDraft=null;page=-1;if(!section){home();return}
@@ -2491,18 +2565,20 @@ function templateFull(i){templatePage=i;view.replaceChildren();heading(types[i][
   heading('Choose a template layout',[button('‹ Page templates',()=>showBookTemplates())]);
   gallery(i=>editBookTemplate({id:newId(),type:i,name:'',title:'',text:[]}));
  }
- function editBookTemplate(t){
+ function editBookTemplate(t,fromAll=false){
   if(!active()||busy||!bookData||!leaveDraft())return;
   draft=null;templateDraft=clone(t);view.replaceChildren();
   const exists=bookData.templates.some(x=>x.id===t.id);
-  heading(exists?'Edit page template':'New page template',[button('Cancel',()=>showBookTemplates()),button('Save template',()=>{
+  const returnToList=(force=false,saved=false)=>fromAll?showAllTemplates(force,saved):showBookTemplates(force);
+  heading(exists?'Edit page template':'New page template',[button('Cancel',()=>returnToList()),button('Save template',()=>{
    const value=clone(templateDraft);value.name=value.name.trim();
    if(!nameOK(value.name)){noteStatus('Enter a name for your template.');nameInput.focus();return}
-   return bookWrite(d=>{const i=d.templates.findIndex(x=>x.id===value.id);if(i>=0)d.templates[i]=value;else d.templates.push(value)},()=>showBookTemplates(true));
+   return bookWrite(d=>{const i=d.templates.findIndex(x=>x.id===value.id);if(i>=0)d.templates[i]=value;else if(fromAll)throw Error('changed on another device');else d.templates.push(value)},()=>returnToList(true,true));
   },true)]);
   const details=make('div','template-details');const label=make('label','','Template name'),nameInput=make('input');
   nameInput.type='text';nameInput.id='snb-template-name';nameInput.maxLength=180;nameInput.value=templateDraft.name;nameInput.placeholder='Give this template a name';label.htmlFor=nameInput.id;
   nameInput.oninput=()=>{templateDraft.name=nameInput.value};details.append(label,nameInput,make('div','muted','Enter any text or page title you want copied into new pages. You can edit those pages separately.'));
+  if(fromAll)view.append(make('div','muted',section.name+' › '+book.name));
   view.append(details);const frame=make('div','page-frame');frame.append(paper(templateDraft.type,false,templateDraft));view.append(frame);
  }
  function addPage(){
