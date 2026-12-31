@@ -542,6 +542,13 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 #goto-view .goto-copy-text{background:white;border:1px solid var(--border);border-radius:12px;padding:15px;min-height:80px;max-height:65vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;user-select:text;-webkit-user-select:text;touch-action:auto;color:#30253e}
 @media(max-width:550px){#goto-view .goto-actions .goto-refresh{margin-left:0}#goto-view .goto-actions button{padding:10px 12px;font-size:14px}#goto-view .goto-card{padding:12px}#goto-view .goto-card-actions{gap:5px}#goto-view .goto-card-actions .nav-back{padding:7px 9px}}
 
+</style><style>
+#sophie-notebook-preview .organise-list{display:grid;gap:10px;margin:12px 0}
+#sophie-notebook-preview .organise-list .all-template-row{flex-wrap:wrap;gap:12px;padding:13px;border:1px solid #ded0ee;border-radius:12px;background:white}
+#sophie-notebook-preview .snb-bookmark-button{display:inline-flex;align-items:center;gap:6px}
+#sophie-notebook-preview .snb-bookmark-button[aria-pressed="true"]{background:#7952b3;color:white;border-color:#7952b3}
+#sophie-notebook-preview .template-details label input[type=password]{display:block;width:100%;box-sizing:border-box;margin-top:6px}
+#sophie-notebook-preview .template-details [hidden]{display:none!important}
 </style></head><body><main><header><a class="hq-home-link" href="https://soph201096-alt.github.io/sophies-hq/" aria-label="Back to Sophie's HQ" title="Back to Sophie's HQ"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z"/></svg></a><h1><button type="button" id="chief-home" aria-label="Chief of Staff — return to home screen">Chief of Staff</button></h1></header><section id="login" class="login"><h2>Welcome</h2><p>Sign in with your Google account to continue.</p><button id="sign-in" class="auth-button" disabled>Sign in with Google</button><p id="auth-status" class="status" role="status">Connecting to Firebase…</p></section><div id="private-app" hidden><div class="account"><span id="account-name"></span><button id="sign-out" class="auth-button">Sign out</button></div><div id="home-view"><section class="assistant po-board" aria-labelledby="po-board-title"><div class="po-board-head"><h2 id="po-board-title">Personal Noticeboard</h2><button id="po-add-notice" class="auth-button" type="button" disabled>+ Add</button><button id="po-refresh" class="nav-back" type="button" aria-label="Refresh notices">Refresh</button></div><div id="po-notices" class="po-notices"></div><p id="po-board-status" class="po-status" role="status"></p></section><section><h2>Staff</h2><div class="grid" id="staff"></div></section><hr><section><h2><button type="button" id="extra-heading" class="extra-heading">Extra Staff</button></h2><div class="grid" id="extra"></div></section><hr><section class="assistant"><div class="heading"><span class="icon" id="assistant-icon" style="color:#9673C9"></span><h2>Chief of Staff Assistant</h2></div><p>Use ChatGPT as your AI assistant without connecting a paid API. Your website records stay here unless you choose to copy and share them.</p><form id="message-form" class="nav-form"><label>What would you like help with?<textarea id="ai-home-text" rows="4" placeholder="Ask your Chief of Staff…"></textarea></label><button class="auth-button" type="submit">Copy question for ChatGPT</button></form><p id="ai-home-status" role="status"></p><p><a id="ai-home-link" class="nav-back" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a></p><details><summary>Set up my dedicated AI assistant</summary><p>Paste your private ChatGPT conversation or Dot address here. Save it once for this browser.</p><form id="ai-link-form" class="nav-form"><label>Private ChatGPT conversation or Dot address<input id="ai-link-input" type="url" autocomplete="off" placeholder="https://chatgpt.com/c/…"></label><button class="auth-button" type="submit">Save assistant link</button><button class="nav-back" id="ai-link-reset" type="button">Remove saved link</button></form><p id="ai-link-status" role="status"></p><p><a id="ai-backup-link" class="nav-back" target="_blank" rel="noopener noreferrer" hidden>Open original chat (backup) ↗</a></p><p>This link is stored on this browser only, not in the public website or database. New tabs open in your current browser unless your device redirects them to the app.</p></details><p>Paste your question into your Chief of Staff assistant. Attach photos or documents there if needed. Nothing is sent automatically.</p></section><section class="assistant" style="margin-top:16px"><h2>Sort with ChatGPT later</h2><p>Save thoughts, questions and things you want to sort out later. Nothing is sent to ChatGPT automatically.</p><form id="ai-later-form" class="nav-form"><label>Your note<textarea id="ai-later-text" rows="4" required maxlength="20000" placeholder="Anything you want to remember…"></textarea></label><button id="ai-later-save" class="auth-button" type="submit" disabled>Save for later</button><button id="ai-later-cancel" class="nav-back" type="button" hidden>Cancel edit</button></form><p id="ai-later-status" role="status"></p><h3>Saved for later</h3><div class="record-actions"><a id="ai-later-link" class="nav-back" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a></div><div id="ai-later-list" class="record-list"></div></section></div>
 <section id="new-view" class="nav-panel" hidden><button id="new-back" class="nav-back" type="button">← Back to Chief of Staff</button><div class="assistant"><h2 id="new-heading"></h2><p id="new-help"></p><form id="new-form" class="nav-form record-form"><div id="new-fields" class="nav-form"></div><button id="new-save" class="auth-button" type="submit">Save entry</button><button id="new-cancel" type="button" class="nav-back" hidden>Cancel edit</button></form><p id="new-status" role="status"></p><div id="new-calc"></div></div><div id="place-search-panel" class="assistant" style="margin-top:16px" hidden><div class="nav-form"><label>Search saved places<input id="place-search" type="search" placeholder="Search by title..." autocomplete="off"></label></div><p id="place-search-status" role="status"></p></div><div id="new-list"></div><div id="new-share" class="assistant" style="margin-top:16px"><h2>Create note to share</h2><div class="record-actions"><button id="new-all" class="nav-back">Select all</button><button id="new-none" class="nav-back">Deselect all</button><button id="new-make" class="auth-button">Create note</button></div><div class="nav-form"><label>Generated note<textarea id="new-note" rows="6"></textarea></label></div><button id="new-copy" class="nav-back">Copy note</button><button id="new-send" class="nav-back">Share note</button></div></section>
 <section id="others-view" class="nav-panel" hidden><button id="others-back" class="nav-back" type="button">← Back to Chief of Staff</button><div class="assistant"><h2>For Others</h2><div class="grid" id="others-teams"></div></div></section><section id="flex-view" class="nav-panel" hidden>
@@ -855,7 +862,7 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 <div class="assistant"><h2>Google Calendar appointments</h2><p id="calendar-period"></p><div id="calendar-results" class="record-list"></div><h3>Potential clashes and duplicates</h3><p id="calendar-conflicts">Connect Google Calendar first.</p><p>Only Google Calendar is checked here. Free time cannot be confirmed without checking Apple Calendar too.</p><button id="calendar-copy" class="nav-back" disabled>Copy schedule for ChatGPT</button><p id="calendar-copy-status" role="status"></p><textarea id="calendar-copy-fallback" rows="5" hidden readonly style="width:100%"></textarea></div>
 <div class="assistant"><h2>Apple Calendar</h2><p>On your iPhone, open the Calendar app to view your Apple calendars. On a tablet or computer you can also open iCloud Calendar. Apple appointments are not loaded into this website.</p><p><a class="nav-back" href="https://www.icloud.com/calendar/" target="_blank" rel="noopener noreferrer">Open iCloud Calendar ↗</a></p><p>Use your existing Chief of Staff chat to review both calendars if connected, check free time, travel and preparation, or request changes for your approval.</p></div>
 </div></section>
-</div><footer id="site-version" style="text-align:center;color:#625373;font-size:12px;margin:24px 0 8px">Site version: 31 December 2026 · Simplified Go-To Things</footer></main><script>
+</div><footer id="site-version" style="text-align:center;color:#625373;font-size:12px;margin:24px 0 8px">Site version: 31 December 2026 · Notebook organisation and Appointment Notes</footer></main><script>
 const icons={goToThings:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/><path d="m8.5 11.5 2.5 2.5 4.5-4.5"/>',notebooks:'<rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M3 7h4M3 12h4M3 17h4M12 8h5M12 12h5"/>',readingLook:'<path d="M3 5c3-1 6 0 9 2 3-2 6-3 9-2v13c-3-1-6 0-9 2-3-2-6-3-9-2Z M12 7v13"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="m21 20 2 2"/>',recipes:'<path d="M4 2v7a3 3 0 0 0 6 0V2M7 2v20M20 2c-4 3-6 6-6 11h6M20 2v20"/>',reading:'<path d="M12 7c-3-3-6-4-10-3v15c4-1 7 0 10 3 3-3 6-4 10-3V4c-4-1-7 0-10 3Z M12 7v15"/>',readingGoals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',readingPurchases:'<path d="M4 7h16l1 14H3L4 7Z M8 8V5a4 4 0 0 1 8 0v3"/>',tvTracker:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 22h8M12 19v3M8 2l4 3 4-3"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M8 14h2M14 14h2M8 17h2"/>',navigation:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',email:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 5 10 8L22 5"/>',reminders:'<path d="m3 6 2 2 4-4M12 6h9M3 13l2 2 4-4M12 13h9M12 20h9"/>',call:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.6 3a2 2 0 0 1-.6 2l-1.3 1.3a16 16 0 0 0 6.2 6.2l1.3-1.3a2 2 0 0 1 1.7-.6l3 .6a2 2 0 0 1 1.7 2Z"/>',messages:'<path d="M21 3H3v15h4v4l5-4h9Z M7 8h10M7 12h7"/>',banking:'<rect x="2" y="5" width="20" height="15" rx="2"/><path d="M22 10h-7v5h7M17 12.5h.1"/>',paperwork:'<path d="M6 2h8l5 5v15H6Z M14 2v6h5M9 12h7M9 16h7"/>',notes:'<path d="M3 3h18v12l-6 6H3Z M15 21v-6h6M7 8h10M7 12h7"/>',baba:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',assistant:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/>'};
 const staff=[['Navigation Staff','navigation','#3485ED'],['Email Staff','email','#3485ED'],['Calendar Staff','calendar','#3485ED'],['Reminders Staff','reminders','#E39B35'],['Call Staff','call','#299B65'],['Messages Staff','messages','#299B65'],['Banking Staff','banking','#9673C9'],['Paperwork Staff','paperwork','#777777'],['Notes Staff','notes','#D5A126'],['Reading Staff','reading','#9673C9']];const extra=[['Things to Take','take','#299B65'],['My Personal Reference File','profile','#7952B3'],['My Places','places','#3485ED'],['Useful Calculators','calculators','#299B65'],['Countdowns & Time Since','countdowns','#DC5274'],['Personal Routines','personalRoutines','#9673C9'],['Weekly Planning','weeklyPlanning','#9673C9'],['TV Tracker','tvTracker','#9673C9'],['Recipes','recipes','#7952B3'],['Notebooks','notebooks','#7952B3'],['My Go-To Things','goToThings','#7952B3'],['For Others','forOthers','#3485ED'],['Spare Staff','spareStaff','#7952B3']];function svg(name){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[({profile:'baba',places:'navigation',calculators:'banking',countdowns:'calendar',danielHub:'notes',take:'notes',forOthers:'messages',shirleyTeam:'messages',dadTeam:'messages',spareStaff:'notes',personalRoutines:'reminders',weeklyPlanning:'calendar'})[name]||name]+'</svg>'}const staffShortcutButtons=new Map();function render(items,id){for(const [name,key,colour] of items){const b=document.createElement('button');b.type='button';b.className='department';const icon=document.createElement('span');icon.className='icon';icon.style.color=colour;icon.innerHTML=svg(key);const label=document.createElement('span');label.textContent=name;b.append(icon,label);b.addEventListener('click',()=>key==='navigation'?showNavigation():['profile','places','calculators','countdowns'].includes(key)?document.dispatchEvent(new CustomEvent('open-new',{detail:key})):key==='personalRoutines'?document.dispatchEvent(new Event('open-personal-routines')):key==='weeklyPlanning'?document.dispatchEvent(new Event('open-weekly-planning')):key==='tvTracker'?document.dispatchEvent(new Event('open-tv-tracker')):key==='reading'?document.dispatchEvent(new Event('open-reading-staff')):key==='recipes'?document.dispatchEvent(new Event('open-recipes')):key==='notebooks'?document.dispatchEvent(new Event('open-notebooks')):key==='goToThings'?document.dispatchEvent(new Event('open-go-to-things')):key==='forOthers'?document.dispatchEvent(new Event('open-others')):['shirleyTeam','dadTeam','spareStaff'].includes(key)?document.dispatchEvent(new CustomEvent('open-flex',{detail:key})):key==='take'?document.dispatchEvent(new Event('open-take')):key==='danielHub'?document.dispatchEvent(new Event('open-daniel-hub')):key==='baba'?document.dispatchEvent(new Event('open-baba')):key==='messages'?document.dispatchEvent(new Event('open-messages')):key==='email'?document.dispatchEvent(new Event('open-email')):key==='banking'?document.dispatchEvent(new Event('open-banking')):key==='calendar'?document.dispatchEvent(new Event('open-calendar')):key==='reminders'?document.dispatchEvent(new Event('open-reminders')):['call','notes','paperwork'].includes(key)?document.dispatchEvent(new CustomEvent('open-records',{detail:key})):alert(name+' will be connected during setup.'));document.getElementById(id).append(b);if(id==='staff'||id==='extra')staffShortcutButtons.set(key,b)}}render(staff,'staff');render([...extra.filter(item=>item[1]!=='spareStaff'),...extra.filter(item=>item[1]==='spareStaff')],'extra');render([["Shirley's Team",'shirleyTeam','#3485ED'],["Dad's Team",'dadTeam','#3485ED']],'others-teams');document.getElementById('assistant-icon').innerHTML=svg('assistant');
 
@@ -1042,7 +1049,7 @@ try {
  const calValid=g=>permitted()&&g===calGen&&!$('calendar-view').hidden;
  function calControls(){ for(const id of ['calendar-range','calendar-from','calendar-to'])$(id).disabled=calBusy;$('calendar-connect').disabled=calBusy;$('calendar-refresh').disabled=calBusy||!calToken;$('calendar-copy').disabled=calBusy||!calSummary;$('calendar-connect').textContent=calToken?'Reconnect Google Calendar':'Connect Google Calendar'; }
  function calClear(){calEvents=[];calSummary='';$('calendar-results').replaceChildren();$('calendar-period').textContent='';$('calendar-conflicts').textContent='No schedule loaded.';$('calendar-copy-status').textContent='';$('calendar-copy-fallback').value='';$('calendar-copy-fallback').hidden=true}
- function closeCalendar(){staffNotesClose('calendar');calGen++;calToken='';calBusy=false;calClear();$('calendar-view').hidden=true;homeView.hidden=false;calControls()}
+ function closeCalendar(){appointmentNotes.clear();staffNotesClose('calendar');calGen++;calToken='';calBusy=false;calClear();$('calendar-view').hidden=true;homeView.hidden=false;calControls()}
  function openCalendar(){if(!permitted())return;closeCalendar();homeView.hidden=true;$('calendar-view').hidden=false;staffNotesOpen('calendar');window.scrollTo(0,0)}
  function calWindow(){const mode=$('calendar-range').value;let start=calDay(today()),end;if(mode==='custom'){if(!$('calendar-from').value||!$('calendar-to').value)throw Error('Choose both dates.');start=calDay($('calendar-from').value);end=calAdd(calDay($('calendar-to').value),1)}else{if(mode==='tomorrow')start=calAdd(start,1);end=calAdd(start,mode==='today'||mode==='tomorrow'?1:Number(mode))}if(!(end>start)||end-start>367*86400000)throw Error('Choose a valid period of up to one year.');return [start,end]}
  async function calPages(path,params,g){let page='',items=[];for(let i=0;i<30;i++){if(!calValid(g))throw Error('Closed');const u=new URL('https://www.googleapis.com/calendar/v3/'+path);for(const [k,v] of Object.entries(params))u.searchParams.set(k,v);if(page)u.searchParams.set('pageToken',page);const r=await fetch(u,{headers:{Authorization:'Bearer '+calToken},cache:'no-store',referrerPolicy:'no-referrer'});if(!r.ok){if(r.status===401){calToken='';throw Error('Google access expired. Reconnect Google Calendar.')}throw Error('Google Calendar returned '+r.status+'. Check calendar permissions and API setup.')}const data=await r.json();items.push(...(data.items||[]));page=data.nextPageToken;if(!page)return items}throw Error('Too many results. Choose a shorter period.')}
@@ -1076,6 +1083,62 @@ try {
  copy.onclick=()=>aiCopy(field.value.trim()?name+' — '+field.value:'',field,status);box.append(copy,status);
  const link=document.createElement('a');link.href='https://chatgpt.com/';link.target='_blank';link.rel='noopener noreferrer';link.className='nav-back';link.textContent='Open ChatGPT ↗';box.append(link);if(id==='records-view')panel.insertBefore(box,$('permanent-open'));else panel.append(box);aiFields.push([field,status,box]);aiLinks.push(link);
  }
+  // Appointment notes are private, separate from ordinary Calendar Staff notes.
+ const appointmentNotes=(()=>{
+  const kind='calendar-appointment-note-v1',prefix='appointment-note-',panel=$('calendar-view'),box=document.createElement('details');
+  box.className='assistant';box.id='appointment-notes';
+  box.innerHTML='<summary>Appointment Notes</summary><form class="nav-form record-form" style="margin-top:16px"><label>Appointment name<input type="text" maxlength="200" required></label><label>Appointment date (optional)<input type="date"></label><label>Notes before your appointment<textarea rows="6" maxlength="20000" required></textarea></label><button type="submit" class="auth-button" disabled>Save note</button><button type="button" class="nav-back" hidden>Cancel edit</button></form><p role="status"></p><h3>Saved appointment notes</h3><div class="record-list" style="display:grid;gap:12px;margin-top:12px"></div>';
+  panel.append(box);
+  const form=box.querySelector('form'),[name,date,notes]=form.querySelectorAll('input,textarea'),save=form.querySelector('[type=submit]'),cancel=form.querySelector('[type=button]'),status=box.querySelector('[role=status]'),list=box.querySelector('.record-list');
+  let rows=[],edit=null,ready=false,busy=false,loading=false,generation=0;
+  const active=(g=generation)=>g===generation&&permitted()&&!panel.hidden;
+  const ref=id=>doc(col('note'),id);
+  const dirty=()=>!!(name.value.trim()||date.value||notes.value.trim());
+  function reset(){form.reset();edit=null;save.textContent='Save note';cancel.hidden=true}
+  function controls(){for(const el of [name,date,notes,cancel])el.disabled=busy||loading;save.disabled=busy||loading||!ready}
+  function clear(){generation++;rows=[];ready=busy=loading=false;reset();list.replaceChildren();status.textContent='';box.open=false;controls()}
+  function decode(snap){
+   if(!snap.exists())throw Error('Appointment note no longer exists.');
+   const raw=snap.data(),v=JSON.parse(raw.body);
+   if(raw.extraKind!==kind||!snap.id.startsWith(prefix)||typeof v.name!=='string'||typeof v.date!=='string'||typeof v.notes!=='string'||!Number.isSafeInteger(v.rev)||v.rev<1)throw Error('Appointment note could not be read.');
+   return {...v,id:snap.id};
+  }
+  function element(tag,value,cls){const e=document.createElement(tag);e.textContent=value;if(cls)e.className=cls;return e}
+  function render(){
+   list.replaceChildren();controls();
+   if(!rows.length){list.append(element('p','No saved appointment notes yet.'));return}
+   for(const r of rows){
+    const card=element('article','','record-card'),body=element('p',r.notes);body.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';
+    card.append(element('h3',r.name));if(r.date)card.append(element('p',r.date.split('-').reverse().join('/')));card.append(body);
+    const actions=element('div','','record-actions'),change=element('button','Edit','nav-back'),del=element('button','Delete','nav-back');
+    change.type=del.type='button';change.disabled=del.disabled=busy||loading||!ready;
+    change.onclick=()=>{if(!active()||busy||loading||!ready)return;if(dirty()&&!confirm('Replace your unsaved appointment note?'))return;edit=r;name.value=r.name;date.value=r.date;notes.value=r.notes;save.textContent='Save changes';cancel.hidden=false;name.focus()};
+    del.onclick=()=>{if(!active()||busy||loading||!ready||!confirm('Delete this appointment note?'))return;write(r,null)};
+    actions.append(change,del);card.append(actions);list.append(card);
+   }
+  }
+  async function load(){
+   if(!active()||loading||busy)return;const g=generation;loading=true;ready=false;controls();status.textContent='Loading appointment notes…';
+   try{const snap=await getDocsFromServer(query(col('note'),where('extraKind','==',kind)));if(!active(g))return;rows=snap.docs.map(decode).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||a.name.localeCompare(b.name));ready=true;status.textContent=''}
+   catch{if(active(g))status.textContent='Could not load appointment notes. Close and reopen this section to retry.'}
+   finally{if(active(g)){loading=false;render()}}
+  }
+  async function write(existing,value){
+   if(!active()||busy||loading||!ready)return;const g=generation,id=existing?.id||prefix+newId();busy=true;render();status.textContent='Saving…';
+   try{
+    await runTransaction(db,async tx=>{if(!active(g))throw Error('Closed');const target=ref(id),snap=await tx.get(target);if(!active(g))throw Error('Closed');if(existing){if(decode(snap).rev!==existing.rev)throw Error('Conflict')}else if(snap.exists())throw Error('Conflict');
+     if(!value)tx.delete(target);else tx.set(target,{extraKind:kind,title:value.name,body:JSON.stringify({...value,rev:(existing?.rev||0)+1}),updatedAt:serverTimestamp(),...(!existing?{createdAt:serverTimestamp()}: {})},{merge:true})});
+    if(!active(g))return;if(value||edit?.id===id)reset();busy=false;await load();if(active(g)&&ready)status.textContent=value?'Appointment note saved.':'Appointment note deleted.';
+   }catch(err){if(active(g)){if(err.message==='Conflict')ready=false;status.textContent=err.message==='Conflict'?'This note changed on another device. Reopen this section before trying again.':'Could not save. Your draft has not been cleared.'}}
+   finally{if(active(g)){busy=false;render()}}
+  }
+  form.onsubmit=e=>{e.preventDefault();const value={name:name.value.trim(),date:date.value,notes:notes.value.trim()};if(value.name&&value.notes)write(edit,value)};
+  cancel.onclick=()=>{if(!busy&&!loading)reset()};
+  box.addEventListener('toggle',()=>{if(box.open&&!ready)load()});
+  $('calendar-back').addEventListener('click',e=>{if(busy||dirty()&&!confirm('Return without saving your appointment note?')){e.preventDefault();e.stopImmediatePropagation();if(busy)alert('Please wait for saving to finish.')}},true);
+  return {clear,dirty,busy:()=>busy};
+ })();
+
  refreshAILinks();
 
  const laterRef=col('note'),laterText=$('ai-later-text'),laterStatus=$('ai-later-status');
@@ -1298,7 +1361,7 @@ try {
 
  $('chief-home').onclick=()=>{
  if(!permitted()||!homeView.hidden)return;if(!$('goto-view').hidden){goToThings.exit();return;}if(!$('notebooks-view').hidden){notebookController.exit();return;}if(!$('plan-view').hidden){planExit(false);return;}if(!$('recipes-view').hidden){recipeHome();return;}if(!$('reading-view').hidden){readingHome();return;}if(!$('tv-view').hidden){tvHome();return;}if(!$('po-view').hidden){poHome();return;}if(new URLSearchParams(location.search).get("area")==="archive"&&!$("daniel-view").hidden)return;
- if(staffNoteBusy||busy||remBusy||bankBusy||mailBusy||babaBusy||calBusy||danLaterBusy||dpBusy||takeBusy||newBusy||flexBusy){alert('Please wait for the current action to finish.');return;}
+ if(staffNoteBusy||appointmentNotes.busy()||busy||remBusy||bankBusy||mailBusy||babaBusy||calBusy||danLaterBusy||dpBusy||takeBusy||newBusy||flexBusy){alert('Please wait for the current action to finish.');return;}
  const panels=[
  ['navigation-view',resetNavigation,['route-from','route-to']],
  ['records-view',closeRecords,['record-title','record-reference','record-body']],
@@ -1319,7 +1382,7 @@ try {
  const [id,close,fields]=active;
  const draft=fields.some(key=>{const el=$(key);return el.type==='file'?el.files.length:el.value.trim()});
  const handover=aiFields.find(([field])=>$(id).contains(field));
- if((staffNoteDraft()||draft||(id==='new-view'&&newDraft())||handover?.[0].value.trim())&&!confirm('Return to the home screen without saving your current draft?'))return;
+ if((staffNoteDraft()||(id==='calendar-view'&&appointmentNotes.dirty())||draft||(id==='new-view'&&newDraft())||handover?.[0].value.trim())&&!confirm('Return to the home screen without saving your current draft?'))return;
  if(handover){handover[0].value='';handover[1].textContent='';handover[2].open=false}
  close();window.scrollTo(0,0);
  };
@@ -2260,13 +2323,14 @@ try {
  const nameOK=x=>typeof x==='string'&&x.trim().length>0&&x.length<=180;
  const clone=x=>JSON.parse(JSON.stringify(x));
  let epoch=0,busy=false,ready=false,library=null,section=null,book=null,bookData=null,page=-1,draft=null,templateDraft=null,templatePage=-1;
- let pendingNotebookShortcut=null;
+ let pendingNotebookShortcut=null, bookArchived=false, bookKey=null;
  const shortcutName=value=>String(value||'').normalize('NFKC').replace(/(?:\s*📁)+\s*$/u,'').trim().replace(/\s+/g,' ').toLowerCase();
  function prepareShortcut(title){pendingNotebookShortcut=permitted()&&nameOK(title)?title:null;}
  async function openNotebookShortcut(){
   const title=pendingNotebookShortcut;pendingNotebookShortcut=null;if(!title||!active()||!ready)return;
   const key=shortcutName(title);
   const all=library.sections.flatMap(s=>s.books.map(b=>({section:s,book:b})));
+  all.push(...library.archived.map(b=>({section:null,book:b})));
   let matches=all.filter(entry=>shortcutName(entry.book.name)===key);
   // The requested display title may differ slightly from the existing notebook name.
   // Only use these explicit alternate titles if the exact title was not found.
@@ -2279,7 +2343,7 @@ try {
   };
   if(!matches.length&&Object.hasOwn(aliases,key))matches=all.filter(entry=>aliases[key].includes(shortcutName(entry.book.name)));
   if(matches.length!==1){noteStatus(matches.length?'More than one notebook matches this shortcut. Choose the correct notebook from your sections.':'This notebook shortcut could not find a matching notebook. Choose it from your sections.');return;}
-  const found=matches[0];openSection(found.section.id);await openBook(found.book.id);
+  const found=matches[0];if(found.section){openSection(found.section.id);await openBook(found.book.id)}else await openSelectedBook(found.book,true);
  }
  const active=(g=epoch)=>g===epoch&&!panel.hidden&&permitted();
  // The supplied artwork is imported into the signed-in owner's private storage.
@@ -2488,8 +2552,21 @@ try {
   heading('Name your notebook',[button('‹ Choose another cover',()=>createNotebook(s)),button('Cancel',()=>openSection(s.id))]);
   const details=make('div','template-details'),label=make('label','','Notebook name'),input=make('input');input.id='snb-new-notebook-name';input.type='text';input.maxLength=180;input.placeholder='Enter notebook name';label.htmlFor=input.id;details.append(label,input);
   const frame=make('div','preview-cover');function refresh(){frame.replaceChildren(coverImage(input.value.trim()||'Your notebook',coverId))}input.oninput=refresh;refresh();
-  const create=button('Create notebook',()=>{const name=input.value.trim();if(!nameOK(name)){noteStatus('Enter a name for your notebook.');input.focus();return}const id=newId();return libraryWrite(async(d,tx)=>{const ref=bookRef(id),snap=await tx.get(ref);if(snap.exists())throw Error('Notebook storage conflict.');const parent=d.sections.find(x=>x.id===s.id);parent.books.push({id,name,coverId});tx.set(ref,encode({id,rev:1,pages:[],templates:[]},bookKind,'Notebook',true));},()=>{section=library.sections.find(x=>x.id===s.id);openBook(id)})},true);
-  details.append(create);view.append(details,frame);input.focus();input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();create.click()}};
+  const passwordLabel=make('label','','Password protect this notebook'),protect=make('input');protect.type='checkbox';protect.style.cssText='width:18px;min-height:18px;height:18px;margin:0;padding:0';passwordLabel.prepend(protect);passwordLabel.style.cssText='display:flex;align-items:center;gap:10px';
+  const fields=make('div','template-details');fields.hidden=true;
+  const pl=make('label','','Choose a password'),password=make('input');password.type='password';password.autocomplete='new-password';password.maxLength=200;pl.append(password);
+  const cl=make('label','','Confirm password'),confirmation=make('input');confirmation.type='password';confirmation.autocomplete='new-password';confirmation.maxLength=200;cl.append(confirmation);
+  fields.append(pl,cl,make('div','muted','Use at least 8 characters. Your notebook contents are encrypted. Keep your password safe: it cannot be recovered. The notebook name and cover remain visible.'));
+  protect.onchange=()=>{fields.hidden=!protect.checked;if(!protect.checked){password.value='';confirmation.value=''}};
+  const create=button('Create notebook',async()=>{
+   const name=input.value.trim(),locked=protect.checked;if(!nameOK(name)){noteStatus('Enter a name for your notebook.');input.focus();return}
+   if(locked&&(password.value.length<8||password.value!==confirmation.value)){noteStatus('Enter a password of at least 8 characters and make sure both passwords match.');password.focus();return}
+   const id=newId(),g=epoch;let context=null;
+   if(locked){controls(true);noteStatus('Preparing password protection…');try{context=await deriveNotebookKey(password.value,crypto.getRandomValues(new Uint8Array(16)),id)}catch{if(active(g)){controls(false);noteStatus('Password protection is unavailable on this device. Please try again.')}return}if(!active(g))return;controls(false)}
+   return libraryWrite(async(d,tx)=>{const ref=bookRef(id),snap=await tx.get(ref);if(snap.exists())throw Error('Notebook storage conflict.');const parent=d.sections.find(x=>x.id===s.id);if(!parent)throw Error('changed on another device');parent.books.push({id,name,coverId,...(locked?{protected:true}:{})});const encoded=await encodeBook({id,rev:1,pages:[],templates:[]},context,true);if(!active(g))throw Error('Notebooks closed.');tx.set(ref,encoded)},()=>{password.value='';confirmation.value='';section=library.sections.find(x=>x.id===s.id);openSelectedBook(section.books.find(x=>x.id===id),false,context)})
+  },true);
+  details.append(passwordLabel,fields,create);view.append(details,frame);input.focus();input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();create.click()}};
+
  }
  function changeNotebookCover(s,b){collectionPicker('Change notebook cover',()=>openSection(s.id),coverId=>libraryWrite(d=>{d.sections.find(x=>x.id===s.id).books.find(x=>x.id===b.id).coverId=coverId},()=>openSection(s.id)),{defaultCover:true})}
  function chooseDivider(){
@@ -2504,12 +2581,15 @@ try {
  }
 
  const noteStatus=text=>get('status').textContent=text;
- const blankLibrary=()=>({rev:0,sections:[]});
+ const blankLibrary=()=>({rev:0,sections:[],archived:[]});
  function validateLibrary(d){
   if(!d||!Number.isSafeInteger(d.rev)||d.rev<0||!Array.isArray(d.sections))throw Error('Saved notebook library could not be read.');
+  if(d.archived===undefined)d.archived=[];
+  if(!Array.isArray(d.archived))throw Error('Saved notebook archive could not be read.');
   const seen=new Set();
-  for(const s of d.sections){if(!idOK(s.id)||seen.has(s.id)||!nameOK(s.name)||!Array.isArray(s.books))throw Error('Saved notebook section could not be read.');seen.add(s.id);
-   for(const b of s.books){if(!idOK(b.id)||seen.has(b.id)||!nameOK(b.name)||(b.coverId!==undefined&&!coverIdOK(b.coverId)))throw Error('Saved notebook could not be read.');seen.add(b.id)}}
+  const checkBook=b=>{if(!b||!idOK(b.id)||seen.has(b.id)||!nameOK(b.name)||(b.coverId!==undefined&&!coverIdOK(b.coverId))||(b.protected!==undefined&&typeof b.protected!=='boolean'))throw Error('Saved notebook could not be read.');seen.add(b.id)};
+  for(const s of d.sections){if(!idOK(s.id)||seen.has(s.id)||!nameOK(s.name)||!Array.isArray(s.books))throw Error('Saved notebook section could not be read.');seen.add(s.id);s.books.forEach(checkBook)}
+  d.archived.forEach(checkBook);
   return d;
  }
  function validateBook(d,id){
@@ -2521,18 +2601,49 @@ try {
   for(const [items,isTemplate] of [[d.pages,false],[d.templates,true]])for(const p of items){
    if(!p||!idOK(p.id)||seen.has(p.id)||!Number.isInteger(p.type)||p.type<0||p.type>=types.length||(p.type===coverType&&(!coverIdOK(p.coverId)||!p.coverId||isTemplate))||typeof p.title!=='string'||p.title.length>250||!Array.isArray(p.text)||p.text.length>40||p.text.some(t=>typeof t!=='string'||t.length>200000)||(isTemplate&&!nameOK(p.name))||(p.backgroundId!==undefined&&(!coverIdOK(p.backgroundId)||p.type===coverType)))throw Error('Saved notebook '+(isTemplate?'template':'page')+' could not be read.');
    if(p.ink!==undefined&&(isTemplate||p.type===coverType||!validPageInk(p.ink)))throw Error('Saved notebook handwriting could not be read.');
+   if(p.bookmarked!==undefined&&(isTemplate||typeof p.bookmarked!=='boolean'))throw Error('Saved notebook bookmark could not be read.');
    seen.add(p.id);
   }
   return d;
  }
  function decodeLibrary(snap){if(!snap.exists())return blankLibrary();const raw=snap.data();if(raw.extraKind!==libraryKind||typeof raw.body!=='string')throw Error('Notebook storage conflict.');return validateLibrary(JSON.parse(raw.body))}
- function decodeBook(snap,id){if(!snap.exists())throw Error('This notebook no longer exists.');const raw=snap.data();if(raw.extraKind!==bookKind||typeof raw.body!=='string')throw Error('Notebook storage conflict.');return validateBook(JSON.parse(raw.body),id)}
+ // Protected notebook contents use a versioned authenticated encryption envelope.
+ function bytes64(bytes){let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(binary)}
+ function from64(value){return Uint8Array.from(atob(value),c=>c.charCodeAt(0))}
+ function bookEnvelope(snap,id,protectedExpected=false){
+  if(!snap.exists())throw Error('This notebook no longer exists.');const raw=snap.data();
+  if(raw.extraKind!==bookKind||typeof raw.body!=='string')throw Error('Notebook storage conflict.');
+  const d=JSON.parse(raw.body);
+  if(protectedExpected){if(d?.encrypted!==1||typeof d.salt!=='string'||typeof d.iv!=='string'||typeof d.ciphertext!=='string'||from64(d.salt).length!==16||from64(d.iv).length!==12||from64(d.ciphertext).length<16)throw Error('Notebook encryption record could not be read.');return d}
+  if(d?.encrypted!==undefined)throw Error('Notebook protection mismatch.');return validateBook(d,id);
+ }
+ function decodeBook(snap,id){return bookEnvelope(snap,id,false)}
+ async function deriveNotebookKey(password,salt,id){
+  const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  return {id,key,salt:bytes64(salt)};
+ }
+ const bookAAD=id=>new TextEncoder().encode('sophie-notebook-encryption-v1:'+id);
+ async function readBook(snap,id,protectedExpected,context){
+  const d=bookEnvelope(snap,id,protectedExpected);
+  if(!protectedExpected)return d;
+  if(!context||context.id!==id||context.salt!==d.salt)throw Error('Notebook password required.');
+  const plaintext=await crypto.subtle.decrypt({name:'AES-GCM',iv:from64(d.iv),additionalData:bookAAD(id)},context.key,from64(d.ciphertext));
+  return validateBook(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(plaintext)),id);
+ }
+ async function encodeBook(data,context,created=false){
+  if(!context)return encode(data,bookKind,'Notebook',created);
+  if(context.id!==data.id)throw Error('Notebook protection mismatch.');
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:bookAAD(data.id)},context.key,new TextEncoder().encode(JSON.stringify(data)));
+  return encode({encrypted:1,salt:context.salt,iv:bytes64(iv),ciphertext:bytes64(new Uint8Array(ciphertext))},bookKind,'Notebook',created);
+ }
  function encode(data,kind,title,created=false){const body=JSON.stringify(data);if(new TextEncoder().encode(body).length>850000)throw Error('Notebook storage limit reached. Your existing pages are unchanged.');return {extraKind:kind,title,body,updatedAt:serverTimestamp(),...(created?{createdAt:serverTimestamp()}: {})}}
  function controls(on){busy=on;for(const node of root.querySelectorAll('button,input,textarea,select'))node.disabled=on;for(const field of root.querySelectorAll('[data-rich-field]'))field.contentEditable=String(!on&&!field.closest('.snb-page-readonly,.snb-not-type'));$('notebooks-back').disabled=on;pageWriting?.applyControls()}
  function fail(err){const m=String(err?.message||'');return m.includes('changed on another device')?'This was changed on another device. Your unsaved text is still here. Copy it if needed, then reopen Notebooks to refresh.':m.includes('storage limit')?m:'Could not save or load Notebooks. Your saved records have not been replaced. Please try again.'}
  function dirty(){if(pageWriting?.inProgress())return true;if(futureLetterDraft)return !!(futureLetterDraft.open||futureLetterDraft.record.text[0]);return templateDraft?JSON.stringify(templateDraft)!==JSON.stringify(bookData?.templates.find(t=>t.id===templateDraft.id)):!!draft&&JSON.stringify(draft)!==JSON.stringify(bookData?.pages[page])}
  function leaveDraft(){return !dirty()||confirm('Leave this '+(futureLetterDraft?'letter':templateDraft?'template':'page')+' without saving your changes?')}
- function clear(){stopStationeryObserver();pageEditing=false;stationeryCache.clear();futureLetterDraft=null;futureEntries=[];liveFormat=null;epoch++;busy=false;ready=false;library=null;section=null;book=null;bookData=null;page=-1;draft=null;templateDraft=null;templatePage=-1;covers=[];originalCovers=[];uploadedCovers=[];coverLoaded=false;coverError=false;uploadedLoaded=false;uploadedError=false;coverArtworkRevision=0;
+ function clear(){bookKey=null;bookArchived=false;stopStationeryObserver();pageEditing=false;stationeryCache.clear();futureLetterDraft=null;futureEntries=[];liveFormat=null;epoch++;busy=false;ready=false;library=null;section=null;book=null;bookData=null;page=-1;draft=null;templateDraft=null;templatePage=-1;covers=[];originalCovers=[];uploadedCovers=[];coverLoaded=false;coverError=false;uploadedLoaded=false;uploadedError=false;coverArtworkRevision=0;
   const dlg=get('dialog');if(dlg.open){dlg.onclose=null;dlg.close('cancel')}get('dialog-input').value='';stopStationeryObserver();view.replaceChildren();panel.hidden=true;noteStatus('');controls(false)}
  function exit(){if(busy){alert('Please wait for the current notebook action to finish.');return}if(!leaveDraft())return;clear();homeView.hidden=false;window.scrollTo(0,0)}
  async function open(){if(!permitted()||busy)return;clear();homeView.hidden=true;panel.hidden=false;window.scrollTo(0,0);await loadLibrary()}
@@ -2544,9 +2655,9 @@ try {
   }catch(err){if(active(g)){controls(false);noteStatus(fail(err))}}
  }
  async function bookWrite(change,after){
-  if(!active()||!ready||busy||!book||!bookData)return;const g=epoch,id=book.id,sectionId=section.id,rev=bookData.rev;controls(true);noteStatus('Saving…');
-  try{const next=await runTransaction(db,async tx=>{if(!active(g))throw Error('Notebooks closed.');const lib=decodeLibrary(await tx.get(libraryRef));const parent=lib.sections.find(s=>s.id===sectionId);if(!parent?.books.some(b=>b.id===id))throw Error('changed on another device');
-    const snap=await tx.get(bookRef(id)),d=decodeBook(snap,id);if(!active(g))throw Error('Notebooks closed.');if(d.rev!==rev)throw Error('changed on another device');change(d);d.rev++;validateBook(d,id);tx.set(bookRef(id),encode(d,bookKind,'Notebook'),{merge:true});return d});
+  if(!active()||!ready||busy||!book||!bookData||bookArchived||!section)return;const g=epoch,id=book.id,sectionId=section.id,rev=bookData.rev,protectedExpected=!!book.protected,context=bookKey;controls(true);noteStatus('Saving…');
+  try{const next=await runTransaction(db,async tx=>{if(!active(g))throw Error('Notebooks closed.');const lib=decodeLibrary(await tx.get(libraryRef));const parent=lib.sections.find(s=>s.id===sectionId);if(!parent?.books.some(b=>b.id===id&&!!b.protected===protectedExpected))throw Error('changed on another device');
+    const snap=await tx.get(bookRef(id)),d=await readBook(snap,id,protectedExpected,context);if(!active(g))throw Error('Notebooks closed.');if(d.rev!==rev)throw Error('changed on another device');change(d);d.rev++;validateBook(d,id);const encoded=await encodeBook(d,context);if(!active(g))throw Error('Notebooks closed.');tx.set(bookRef(id),encoded,{merge:true});return d});
    if(!active(g))return;bookData=next;controls(false);after();noteStatus('Saved.');
   }catch(err){if(active(g)){controls(false);noteStatus(fail(err))}}
  }
@@ -2855,19 +2966,19 @@ function showTemplate(){stopStationeryObserver();view.replaceChildren();heading(
 function templateAppearance(i){pageAppearance(i,showTemplate,id=>templateFull(i,id))}
 function templateFull(i,backgroundId=0){templatePage=i;stopStationeryObserver();view.replaceChildren();heading(types[i][0],[button('‹ All templates',showTemplate),button('‹ Page options',()=>templateAppearance(i)),button('Normal',()=>templateFull(i,0)),button('Choose a background',()=>choosePageBackground(i,()=>templateFull(i,backgroundId),id=>templateFull(i,id),backgroundId),true)]);const nav=make('div','toolbar');const n=paperTypes.indexOf(i);nav.append(make('span','page-label','Template '+(n+1)+' of '+paperTypes.length));const b=make('div','navbuttons');if(n>0)b.append(button('‹ Previous',()=>templateFull(paperTypes[n-1])));if(n<paperTypes.length-1)b.append(button('Next ›',()=>templateFull(paperTypes[n+1])));nav.append(b);view.append(nav);const frame=make('div','page-frame');frame.append(paper(i,false,null,backgroundId));view.append(frame)}
  function home(){
-  if(!active()||!ready||busy||!leaveDraft())return;futureLetterDraft=null;futureEntries=[];liveFormat=null;section=null;book=null;bookData=null;draft=null;templateDraft=null;page=-1;
+  if(!active()||!ready||busy||!leaveDraft())return;bookKey=null;bookArchived=false;futureLetterDraft=null;futureEntries=[];liveFormat=null;section=null;book=null;bookData=null;draft=null;templateDraft=null;page=-1;
   stopStationeryObserver();view.replaceChildren();heading('Notebooks 📁',[button('Cover collection',collectionView),button('+ New section',()=>ask('Create a section','','',name=>{const id=newId();libraryWrite(d=>d.sections.push({id,name,books:[]}),home)},'Create'),true)]);view.querySelector('h2').classList.add('selectable-notebooks-title');
-  const t=make('div','grid');t.append(itemTile('Notebook Template',cover('Notebook template'),showTemplate,'Covers & '+paperTypes.length+' paper layouts'),itemTile('All page templates',folderArt(),()=>showAllTemplates(),'Saved templates from all notebooks'),itemTile('Letters to My Future Self',futureArt(),()=>showFutureLetters(),'Letters for a future date'));view.append(t,make('h3','','My sections'));
+  const t=make('div','grid');t.append(itemTile('Notebook Template',cover('Notebook template'),showTemplate,'Covers & '+paperTypes.length+' paper layouts'),itemTile('All page templates',folderArt(),()=>showAllTemplates(),'Saved templates from all notebooks'),itemTile('Letters to My Future Self',futureArt(),()=>showFutureLetters(),'Letters for a future date'),itemTile('Archive',folderArt(),showArchive,''));view.append(t,make('h3','','My sections'));
   const g=make('div','grid');library.sections.forEach(s=>g.append(itemTile(s.name,folderArt(),()=>openSection(s.id),s.books.length+' '+(s.books.length===1?'notebook':'notebooks'),[
     button('Edit',()=>ask('Rename section',s.name,'',name=>libraryWrite(d=>{d.sections.find(x=>x.id===s.id).name=name},home))),
-    button('Delete',()=>remove('Delete “'+s.name+'”?',()=>libraryWrite(async(d,tx)=>{const found=d.sections.find(x=>x.id===s.id);if(found.books.length>400)throw Error('Notebook storage limit reached. Delete individual notebooks first.');const items=await Promise.all(found.books.map(b=>tx.get(bookRef(b.id))));items.forEach((snap,i)=>decodeBook(snap,found.books[i].id));found.books.forEach(b=>tx.delete(bookRef(b.id)));d.sections=d.sections.filter(x=>x.id!==s.id)},home)))
+    button('Delete',()=>remove('Delete “'+s.name+'”?',()=>libraryWrite(async(d,tx)=>{const found=d.sections.find(x=>x.id===s.id);if(found.books.length>400)throw Error('Notebook storage limit reached. Delete individual notebooks first.');const items=await Promise.all(found.books.map(b=>tx.get(bookRef(b.id))));items.forEach((snap,i)=>bookEnvelope(snap,found.books[i].id,!!found.books[i].protected));found.books.forEach(b=>tx.delete(bookRef(b.id)));d.sections=d.sections.filter(x=>x.id!==s.id)},home)))
   ])));view.append(g);if(!library.sections.length)view.append(make('div','empty','No sections yet. Create a section to organise your notebooks.'));
  }
  // The central list reads each notebook through the existing owner-only storage.
  // Only template metadata is retained in the list; pages are not shown or changed.
  async function showAllTemplates(force=false,saved=false){
   if(!active()||!ready||busy||(!force&&!leaveDraft()))return;
-  section=null;book=null;bookData=null;draft=null;templateDraft=null;page=-1;liveFormat=null;
+  bookKey=null;bookArchived=false;section=null;book=null;bookData=null;draft=null;templateDraft=null;page=-1;liveFormat=null;
   const g=epoch;
   stopStationeryObserver();view.replaceChildren();heading('All page templates',[button('‹ Notebooks',home)]);
   controls(true);noteStatus('Loading saved page templates…');
@@ -2880,6 +2991,7 @@ function templateFull(i,backgroundId=0){templatePage=i;stopStationeryObserver();
    // Limit concurrent notebook reads, keeping the order of sections and notebooks.
    for(let i=0;i<entries.length;i+=6){
     const batch=await Promise.all(entries.slice(i,i+6).map(async entry=>{
+     if(entry.book.protected)return {...entry,locked:true,templates:[]};
      try{
       const d=decodeBook(await getDocFromServer(bookRef(entry.book.id)),entry.book.id);
       return {...entry,templates:d.templates.map(t=>({id:t.id,name:t.name,type:t.type}))};
@@ -2891,12 +3003,13 @@ function templateFull(i,backgroundId=0){templatePage=i;stopStationeryObserver();
    heading('All page templates',[button('‹ Notebooks',home),button('Refresh',()=>showAllTemplates())]);
    let count=0,failed=0;
    for(const s of library.sections){
-    const group=results.filter(r=>r.section.id===s.id&&(r.failed||r.templates.length));
+    const group=results.filter(r=>r.section.id===s.id&&(r.failed||r.locked||r.templates.length));
     if(!group.length)continue;
     view.append(make('h3','',s.name));
     for(const entry of group){
      const card=make('div','all-template-book');
      card.append(make('h4','',entry.book.name));
+     if(entry.locked)card.append(make('div','muted','Password-protected. Open the notebook to view its templates.'));
      if(entry.failed){failed++;card.append(make('div','muted','Templates could not be loaded for this notebook. Use Refresh to try again.'))}
      for(const t of entry.templates){
       count++;
@@ -2909,7 +3022,7 @@ function templateFull(i,backgroundId=0){templatePage=i;stopStationeryObserver();
      view.append(card);
     }
    }
-   if(!count&&!failed)view.append(make('div','empty','No saved page templates yet. Create a template inside any notebook and it will appear here.'));
+   if(!count&&!failed&&!results.some(r=>r.locked))view.append(make('div','empty','No saved page templates yet. Create a template inside any notebook and it will appear here.'));
    if(failed)noteStatus('Some notebooks could not be loaded. Use Refresh to try again.');
    else noteStatus(saved?'Saved.':'');
   }catch(err){
@@ -2919,14 +3032,14 @@ function templateFull(i,backgroundId=0){templatePage=i;stopStationeryObserver();
  async function editTemplateFromAll(sectionId,bookId,templateId){
   if(!active()||busy||!leaveDraft())return;
   const parent=library.sections.find(s=>s.id===sectionId),meta=parent?.books.find(b=>b.id===bookId);
-  if(!meta){showAllTemplates(true);return}
+  if(!meta||meta.protected){showAllTemplates(true);return}
   const g=epoch;controls(true);noteStatus('Loading page template…');
   try{
    const data=decodeBook(await getDocFromServer(bookRef(bookId)),bookId);
    if(!active(g))return;
    const t=data.templates.find(x=>x.id===templateId);
    if(!t){controls(false);await showAllTemplates(true);return}
-   section=parent;book=meta;bookData=data;page=-1;draft=null;templateDraft=null;
+   section=parent;book=meta;bookKey=null;bookArchived=false;bookData=data;page=-1;draft=null;templateDraft=null;
    controls(false);editBookTemplate(t,true);noteStatus('');
   }catch(err){if(active(g)){controls(false);noteStatus('Could not load this template. Use Refresh to try again.')}}
  }
@@ -2971,7 +3084,7 @@ function templateFull(i,backgroundId=0){templatePage=i;stopStationeryObserver();
  }
  async function showFutureLetters(force=false,message=''){
   if(!active()||busy||!ready||(!force&&!leaveDraft()))return;
-  futureLetterDraft=null;futureEntries=[];draft=null;templateDraft=null;section=null;book=null;bookData=null;page=-1;liveFormat=null;
+  bookKey=null;bookArchived=false;futureLetterDraft=null;futureEntries=[];draft=null;templateDraft=null;section=null;book=null;bookData=null;page=-1;liveFormat=null;
   const g=epoch;stopStationeryObserver();view.replaceChildren();heading('Letters to My Future Self',[button('‹ Notebooks',home)]);
   controls(true);noteStatus('Loading letters…');
   try{
@@ -3280,19 +3393,66 @@ function stationeryNeedsDesign(id){return id>=1&&id<=130||id===140||id>=173&&id<
  }
 
  function openSection(id){
-  if(!active()||busy||!ready||!leaveDraft())return;section=library.sections.find(s=>s.id===id);book=null;bookData=null;draft=null;templateDraft=null;page=-1;if(!section){home();return}
+  if(!active()||busy||!ready||!leaveDraft())return;bookKey=null;bookArchived=false;section=library.sections.find(s=>s.id===id);book=null;bookData=null;draft=null;templateDraft=null;page=-1;if(!section){home();return}
   const s=section;stopStationeryObserver();view.replaceChildren();heading(s.name,[button('‹ All sections',home),button('+ Create notebook',()=>createNotebook(s),true)]);
   const g=make('div','grid');s.books.forEach(b=>g.append(itemTile(b.name,coverImage(b.name,b.coverId),()=>openBook(b.id),'',[
     button('Edit',()=>ask('Rename notebook',b.name,'',name=>libraryWrite(d=>{d.sections.find(x=>x.id===s.id).books.find(x=>x.id===b.id).name=name},()=>openSection(s.id)))),
     button('Change cover',()=>changeNotebookCover(s,b)),
-    button('Delete',()=>remove('Delete “'+b.name+'”?',()=>libraryWrite(async(d,tx)=>{const ref=bookRef(b.id),snap=await tx.get(ref);decodeBook(snap,b.id);const parent=d.sections.find(x=>x.id===s.id);parent.books=parent.books.filter(x=>x.id!==b.id);tx.delete(ref)},()=>openSection(s.id))))
+    button('Archive',()=>ask('Archive “'+b.name+'”?',null,'This notebook will move to Archive and all its pages will become read-only.',()=>libraryWrite(d=>{const parent=d.sections.find(x=>x.id===s.id),meta=parent?.books.find(x=>x.id===b.id);if(!meta)throw Error('changed on another device');parent.books=parent.books.filter(x=>x.id!==b.id);d.archived.push({...meta,sectionName:parent.name})},()=>openSection(s.id)),'Archive')),
+    button('Delete',()=>remove('Delete “'+b.name+'”?',()=>libraryWrite(async(d,tx)=>{const ref=bookRef(b.id),snap=await tx.get(ref);bookEnvelope(snap,b.id,!!b.protected);const parent=d.sections.find(x=>x.id===s.id);parent.books=parent.books.filter(x=>x.id!==b.id);tx.delete(ref)},()=>openSection(s.id))))
   ])));view.append(g);if(!s.books.length)view.append(make('div','empty','No notebooks in this section yet.'));
  }
+ function showArchive(){
+  if(!active()||busy||!ready||!leaveDraft())return;
+  bookKey=null;bookArchived=false;section=null;book=null;bookData=null;draft=null;templateDraft=null;page=-1;pageEditing=false;
+  stopStationeryObserver();view.replaceChildren();heading('Archive',[button('‹ Notebooks',home)]);
+  const grid=make('div','grid');
+  library.archived.forEach(b=>grid.append(itemTile(b.name,coverImage(b.name,b.coverId),()=>openSelectedBook(b,true),b.protected?'Read-only · Password protected':'Read-only')));
+  if(library.archived.length)view.append(grid);else view.append(make('div','empty','No archived notebooks yet.'));
+ }
+ function backFromBook(){return bookArchived?showArchive():openSection(section.id)}
  async function openBook(id){
-  if(!active()||!section||busy||!leaveDraft())return;const meta=section.books.find(b=>b.id===id);if(!meta)return;book=meta;bookData=null;draft=null;templateDraft=null;page=-1;const g=epoch,sectionId=section.id;
+  if(!active()||!section||busy||!leaveDraft())return;const meta=section.books.find(b=>b.id===id);if(meta)return openSelectedBook(meta,false);
+ }
+ async function openSelectedBook(meta,archived=false,context=null){
+  if(!active()||busy||!leaveDraft()||!meta)return;
+  bookKey=null;bookArchived=archived;if(archived)section=null;book=meta;bookData=null;draft=null;templateDraft=null;page=-1;pageEditing=false;
+  const g=epoch,id=meta.id;
+  function lockedScreen(){
+   stopStationeryObserver();view.replaceChildren();heading(meta.name,[button('‹ Back',backFromBook)]);
+   const fields=make('div','template-details'),label=make('label','','Notebook password'),input=make('input');input.type='password';input.autocomplete='current-password';input.maxLength=200;label.append(input);
+   const unlock=button('Unlock notebook',async()=>{if(!input.value)return;const password=input.value;input.value='';controls(true);noteStatus('Unlocking…');
+    try{const snap=await getDocFromServer(bookRef(id));if(!active(g))return;const envelope=bookEnvelope(snap,id,true),key=await deriveNotebookKey(password,from64(envelope.salt),id),data=await readBook(snap,id,true,key);if(!active(g))return;bookKey=key;bookData=data;controls(false);showBook(-1,true);noteStatus('')}
+    catch{if(active(g)){controls(false);noteStatus('Could not unlock. Check your password and try again.');input.focus()}}},true);
+   fields.append(make('div','muted','Enter the password to open this notebook.'),label,unlock);view.append(fields);input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();unlock.click()}};input.focus();
+  }
+  if(meta.protected&&!context){lockedScreen();noteStatus('');return}
   stopStationeryObserver();view.replaceChildren(make('h2','',meta.name));controls(true);noteStatus('Loading notebook…');
-  try{const snap=await getDocFromServer(bookRef(id));if(!active(g))return;bookData=decodeBook(snap,id);controls(false);showBook(-1,true);noteStatus('')}
-  catch(err){if(active(g)){controls(false);stopStationeryObserver();view.replaceChildren(make('h2','',meta.name),button('‹ Back',()=>openSection(sectionId)),button('Retry',()=>openBook(id),true));noteStatus(fail(err))}}
+  try{const snap=await getDocFromServer(bookRef(id));if(!active(g))return;const data=await readBook(snap,id,!!meta.protected,context);if(!active(g))return;bookKey=context;bookData=data;controls(false);showBook(-1,true);noteStatus('')}
+  catch(err){if(active(g)){controls(false);stopStationeryObserver();view.replaceChildren(make('h2','',meta.name),button('‹ Back',backFromBook),button('Retry',()=>openSelectedBook(meta,archived),true));noteStatus(fail(err))}}
+ }
+ // Page order and bookmarks use stable page IDs so moving pages never loses bookmarks.
+ function pageName(p){return p.title||types[p.type][0]}
+ function movePage(d,id,offset){const i=d.pages.findIndex(p=>p.id===id),j=i+offset;if(i<0||j<0||j>=d.pages.length)throw Error('changed on another device');[d.pages[i],d.pages[j]]=[d.pages[j],d.pages[i]]}
+ function duplicatePage(d,id,newPageId){const i=d.pages.findIndex(p=>p.id===id);if(i<0)throw Error('changed on another device');const copy=clone(d.pages[i]);copy.id=newPageId;delete copy.bookmarked;d.pages.splice(i+1,0,copy)}
+ function showOrganise(force=false){
+  if(!active()||busy||!bookData||bookArchived||(!force&&!leaveDraft()))return;
+  const selected=bookData.pages[page]?.id;
+  draft=null;templateDraft=null;pageEditing=false;stopStationeryObserver();view.replaceChildren();heading('Organise pages',[button('Done',()=>showBook(page,true),true)]);
+  const list=make('div','organise-list');
+  const after=()=>{page=selected?bookData.pages.findIndex(p=>p.id===selected):-1;showOrganise(true)};
+  bookData.pages.forEach((p,i)=>{
+   const row=make('div','all-template-row'),info=make('div','all-template-info'),actions=make('div','navbuttons');
+   info.append(make('div','all-template-name',(i+1)+'. '+pageName(p)),make('div','muted',types[p.type][0]));
+   const up=button('↑ Up',()=>bookWrite(d=>movePage(d,p.id,-1),after)),down=button('↓ Down',()=>bookWrite(d=>movePage(d,p.id,1),after));up.disabled=i===0;down.disabled=i===bookData.pages.length-1;
+   actions.append(up,down,button('Duplicate',()=>bookWrite(d=>duplicatePage(d,p.id,newId()),after)));row.append(info,actions);list.append(row)
+  });
+  view.append(list);if(!bookData.pages.length)view.append(make('div','empty','No pages to organise yet.'));
+ }
+ function showBookmarks(){
+  if(!active()||busy||!bookData||!leaveDraft())return;
+  draft=null;templateDraft=null;pageEditing=false;stopStationeryObserver();view.replaceChildren();heading('Bookmarks',[button('‹ Back to notebook',()=>showBook(page,true))]);
+  const list=make('div','organise-list');bookData.pages.forEach((p,i)=>{if(!p.bookmarked)return;const row=make('div','all-template-row'),info=make('div','all-template-info');info.append(make('div','all-template-name',pageName(p)),make('div','muted','Page '+(i+1)));row.append(info,button('Open page',()=>showBook(i,true)));list.append(row)});view.append(list);if(!list.children.length)view.append(make('div','empty','No bookmarked pages yet.'));
  }
  // Reusable templates belong to one notebook and are copied, never linked, to new pages.
  function appendPage(type,templateId=null,backgroundId=0){
@@ -3349,14 +3509,15 @@ function stationeryNeedsDesign(id){return id>=1&&id<=130||id===140||id>=173&&id<
   view.append(make('h3','','Fresh page'),button('Choose a cover / section divider',chooseDivider));gallery(i=>pageAppearance(i,addPage,id=>appendPage(i,null,id)));
  }
  function showBook(i,force=false,edit=false){
-  if(!active()||busy||!book||!bookData||(!force&&!leaveDraft()))return;page=i;pageEditing=i>=0&&edit;templateDraft=null;draft=i<0?null:clone(bookData.pages[i]);renderBookPage(i);
+  if(!active()||busy||!book||!bookData||(!force&&!leaveDraft()))return;page=i;pageEditing=!bookArchived&&i>=0&&edit;templateDraft=null;draft=i<0?null:clone(bookData.pages[i]);renderBookPage(i);
  }
  function renderBookPage(i){
-  if(!active()||busy||!book||!bookData)return;stopStationeryObserver();view.replaceChildren();heading(book.name,[button('‹ '+section.name,()=>openSection(section.id)),button('Page templates',()=>showBookTemplates()),button('+ Add page',addPage,true)]);
+  if(!active()||busy||!book||!bookData)return;stopStationeryObserver();view.replaceChildren();heading(book.name,[button('‹ '+(bookArchived?'Archive':section.name),backFromBook),button('Bookmarks',showBookmarks),...(!bookArchived?[button('Organise pages',showOrganise),button('Page templates',()=>showBookTemplates()),button('+ Add page',addPage,true)]:[])]);if(bookArchived)view.append(make('div','muted','Archived · Read-only'));
   const nav=make('div','toolbar'),buttons=make('div','navbuttons');if(i>=0)buttons.append(button('‹ Previous',()=>showBook(i-1)));buttons.append(make('span','page-label',i===-1?'Cover · '+bookData.pages.length+' pages':'Page '+(i+1)+' of '+bookData.pages.length));
   if(i<bookData.pages.length-1)buttons.append(button('Next ›',()=>showBook(i+1)));nav.append(buttons);
-  if(i>=0){
+  if(i>=0&&!bookArchived){
    const actions=make('div','navbuttons');
+   if(!pageEditing){const mark=button(draft.bookmarked?'Remove bookmark':'Bookmark page',()=>bookWrite(d=>{const p=d.pages.find(x=>x.id===draft.id);if(!p)throw Error('changed on another device');p.bookmarked=!p.bookmarked},()=>showBook(i,true)));mark.setAttribute('aria-pressed',String(!!draft.bookmarked));mark.classList.add('snb-bookmark-button');const symbol=make('span');symbol.setAttribute('aria-hidden','true');symbol.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="'+(draft.bookmarked?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';mark.prepend(symbol);actions.append(mark)}
    if(pageEditing){
     if(draft.type!==coverType)actions.append(button('Change background',()=>{
      if(pageWriting?.inProgress()){noteStatus('Finish your handwriting before changing the background.');return}
