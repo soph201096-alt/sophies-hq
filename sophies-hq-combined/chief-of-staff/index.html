@@ -475,6 +475,13 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 #sophie-notebook-preview .cover-filter-label select{padding:9px;border:1px solid #cdbade;border-radius:8px;color:#603e8d;background:var(--paper);font:inherit}
 #sophie-notebook-preview .template-details button{align-self:start;justify-self:start}
 #sophie-notebook-preview .cover-gallery .art-title{display:none}
+#sophie-notebook-preview .uploaded-cover .art-title{display:block;width:77%;padding:5% 3%;border:2px solid var(--design-border);border-radius:7px;background:var(--design-bg);color:var(--design-ink);box-shadow:0 2px 6px #30253830}
+#sophie-notebook-preview .uploaded-cover .art-title textarea,#sophie-notebook-preview .uploaded-cover .art-title span{color:var(--design-ink)}
+#sophie-notebook-preview .cover-gallery .uploaded-cover .art-title{display:block;pointer-events:none}
+#sophie-notebook-preview .cover-gallery .uploaded-cover .art-title span{font-size:clamp(9px,9cqw,16px)}
+#sophie-notebook-preview .uploaded-designs-heading{margin:18px 0 4px}
+#sophie-notebook-preview .cover-gallery .template-tile .design-name{font-size:12px;overflow-wrap:anywhere}
+#sophie-notebook-preview .paper-background[data-uploaded-design] .stationery-art{opacity:.28}
 #sophie-notebook-preview .template-tile .art-cover{box-shadow:none}
 @media(max-width:420px){#sophie-notebook-preview .cover-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
 
@@ -759,7 +766,7 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 <div class="assistant"><h2>Google Calendar appointments</h2><p id="calendar-period"></p><div id="calendar-results" class="record-list"></div><h3>Potential clashes and duplicates</h3><p id="calendar-conflicts">Connect Google Calendar first.</p><p>Only Google Calendar is checked here. Free time cannot be confirmed without checking Apple Calendar too.</p><button id="calendar-copy" class="nav-back" disabled>Copy schedule for ChatGPT</button><p id="calendar-copy-status" role="status"></p><textarea id="calendar-copy-fallback" rows="5" hidden readonly style="width:100%"></textarea></div>
 <div class="assistant"><h2>Apple Calendar</h2><p>On your iPhone, open the Calendar app to view your Apple calendars. On a tablet or computer you can also open iCloud Calendar. Apple appointments are not loaded into this website.</p><p><a class="nav-back" href="https://www.icloud.com/calendar/" target="_blank" rel="noopener noreferrer">Open iCloud Calendar ↗</a></p><p>Use your existing Chief of Staff chat to review both calendars if connected, check free time, travel and preparation, or request changes for your approval.</p></div>
 </div></section>
-</div><footer id="site-version" style="text-align:center;color:#625373;font-size:12px;margin:24px 0 8px">Site version: 30 December 2026 · Notebook Covers</footer></main><script>
+</div><footer id="site-version" style="text-align:center;color:#625373;font-size:12px;margin:24px 0 8px">Site version: 31 December 2026 · Notebook Designs</footer></main><script>
 const icons={notebooks:'<rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M3 7h4M3 12h4M3 17h4M12 8h5M12 12h5"/>',readingLook:'<path d="M3 5c3-1 6 0 9 2 3-2 6-3 9-2v13c-3-1-6 0-9 2-3-2-6-3-9-2Z M12 7v13"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="m21 20 2 2"/>',recipes:'<path d="M4 2v7a3 3 0 0 0 6 0V2M7 2v20M20 2c-4 3-6 6-6 11h6M20 2v20"/>',reading:'<path d="M12 7c-3-3-6-4-10-3v15c4-1 7 0 10 3 3-3 6-4 10-3V4c-4-1-7 0-10 3Z M12 7v15"/>',readingGoals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',readingPurchases:'<path d="M4 7h16l1 14H3L4 7Z M8 8V5a4 4 0 0 1 8 0v3"/>',tvTracker:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 22h8M12 19v3M8 2l4 3 4-3"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M8 14h2M14 14h2M8 17h2"/>',navigation:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',email:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 5 10 8L22 5"/>',reminders:'<path d="m3 6 2 2 4-4M12 6h9M3 13l2 2 4-4M12 13h9M12 20h9"/>',call:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.6 3a2 2 0 0 1-.6 2l-1.3 1.3a16 16 0 0 0 6.2 6.2l1.3-1.3a2 2 0 0 1 1.7-.6l3 .6a2 2 0 0 1 1.7 2Z"/>',messages:'<path d="M21 3H3v15h4v4l5-4h9Z M7 8h10M7 12h7"/>',banking:'<rect x="2" y="5" width="20" height="15" rx="2"/><path d="M22 10h-7v5h7M17 12.5h.1"/>',paperwork:'<path d="M6 2h8l5 5v15H6Z M14 2v6h5M9 12h7M9 16h7"/>',notes:'<path d="M3 3h18v12l-6 6H3Z M15 21v-6h6M7 8h10M7 12h7"/>',baba:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',assistant:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/>'};
 const staff=[['Navigation Staff','navigation','#3485ED'],['Email Staff','email','#3485ED'],['Calendar Staff','calendar','#3485ED'],['Reminders Staff','reminders','#E39B35'],['Call Staff','call','#299B65'],['Messages Staff','messages','#299B65'],['Banking Staff','banking','#9673C9'],['Paperwork Staff','paperwork','#777777'],['Notes Staff','notes','#D5A126'],['Reading Staff','reading','#9673C9']];const extra=[['Things to Take','take','#299B65'],['My Personal Reference File','profile','#7952B3'],['My Places','places','#3485ED'],['Useful Calculators','calculators','#299B65'],['Countdowns & Time Since','countdowns','#DC5274'],['Personal Routines','personalRoutines','#9673C9'],['Weekly Planning','weeklyPlanning','#9673C9'],['TV Tracker','tvTracker','#9673C9'],['Recipes','recipes','#7952B3'],['Notebooks','notebooks','#7952B3'],['For Others','forOthers','#3485ED'],['Spare Staff','spareStaff','#7952B3']];function svg(name){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[({profile:'baba',places:'navigation',calculators:'banking',countdowns:'calendar',danielHub:'notes',take:'notes',forOthers:'messages',shirleyTeam:'messages',dadTeam:'messages',spareStaff:'notes',personalRoutines:'reminders',weeklyPlanning:'calendar'})[name]||name]+'</svg>'}const staffShortcutButtons=new Map();function render(items,id){for(const [name,key,colour] of items){const b=document.createElement('button');b.type='button';b.className='department';const icon=document.createElement('span');icon.className='icon';icon.style.color=colour;icon.innerHTML=svg(key);const label=document.createElement('span');label.textContent=name;b.append(icon,label);b.addEventListener('click',()=>key==='navigation'?showNavigation():['profile','places','calculators','countdowns'].includes(key)?document.dispatchEvent(new CustomEvent('open-new',{detail:key})):key==='personalRoutines'?document.dispatchEvent(new Event('open-personal-routines')):key==='weeklyPlanning'?document.dispatchEvent(new Event('open-weekly-planning')):key==='tvTracker'?document.dispatchEvent(new Event('open-tv-tracker')):key==='reading'?document.dispatchEvent(new Event('open-reading-staff')):key==='recipes'?document.dispatchEvent(new Event('open-recipes')):key==='notebooks'?document.dispatchEvent(new Event('open-notebooks')):key==='forOthers'?document.dispatchEvent(new Event('open-others')):['shirleyTeam','dadTeam','spareStaff'].includes(key)?document.dispatchEvent(new CustomEvent('open-flex',{detail:key})):key==='take'?document.dispatchEvent(new Event('open-take')):key==='danielHub'?document.dispatchEvent(new Event('open-daniel-hub')):key==='baba'?document.dispatchEvent(new Event('open-baba')):key==='messages'?document.dispatchEvent(new Event('open-messages')):key==='email'?document.dispatchEvent(new Event('open-email')):key==='banking'?document.dispatchEvent(new Event('open-banking')):key==='calendar'?document.dispatchEvent(new Event('open-calendar')):key==='reminders'?document.dispatchEvent(new Event('open-reminders')):['call','notes','paperwork'].includes(key)?document.dispatchEvent(new CustomEvent('open-records',{detail:key})):alert(name+' will be connected during setup.'));document.getElementById(id).append(b);if(id==='staff'||id==='extra')staffShortcutButtons.set(key,b)}}render(staff,'staff');render([...extra.filter(item=>item[1]!=='spareStaff'),...extra.filter(item=>item[1]==='spareStaff')],'extra');render([["Shirley's Team",'shirleyTeam','#3485ED'],["Dad's Team",'dadTeam','#3485ED']],'others-teams');document.getElementById('assistant-icon').innerHTML=svg('assistant');
 
@@ -2190,18 +2197,27 @@ try {
  // The public site source contains only the picker and storage logic, not the images.
  const coverPackKind='notebooks-cover-pack-v1',coverChunkKind='notebooks-cover-chunk-v1';
  const coverPackRef=doc(col('note'),'notebooks-cover-pack-v1'),coverChunkRef=i=>doc(col('note'),'notebooks-cover-chunk-v1-'+i);
- const coverCount=209,coverIdOK=id=>Number.isInteger(id)&&id>=0&&id<=coverCount;
- let covers=[],coverLoaded=false,coverError=false,coverArtworkRevision=0;
+ const coverCount=209,uploadedCoverCount=21,coverIdOK=id=>Number.isInteger(id)&&id>=0&&id<=coverCount+uploadedCoverCount;
+ const uploadedPackKind='notebooks-uploaded-design-pack-v1',uploadedChunkKind='notebooks-uploaded-design-chunk-v1';
+ const uploadedPackRef=doc(col('note'),'notebooks-uploaded-design-pack-v1'),uploadedChunkRef=i=>doc(col('note'),'notebooks-uploaded-design-chunk-v1-'+i);
+ let covers=[],originalCovers=[],uploadedCovers=[],coverLoaded=false,coverError=false,uploadedLoaded=false,uploadedError=false,coverArtworkRevision=0;
+ const isUploadedDesign=id=>Number.isInteger(id)&&id>coverCount&&id<=coverCount+uploadedCoverCount;
+ const syncCoverList=()=>{covers=[...uploadedCovers,...originalCovers]};
+ const designName=(c,kind)=>isUploadedDesign(c.id)?kind+' '+c.id+' · '+c.name:kind+' '+c.id;
  const groups=['Classic & patterned','Pastel & abstract','Classic & solid','Geometric & patterned','Seasonal & illustrated','Months'];
  function validCovers(items){
   if(!Array.isArray(items)||items.length!==coverCount)throw Error('Cover collection must contain all 209 covers.');
   const ids=new Set();
-  for(const c of items){if(!c||!coverIdOK(c.id)||c.id===0||ids.has(c.id)||!groups.includes(c.group)||!Number.isInteger(c.width)||!Number.isInteger(c.height)||c.width<100||c.width>800||c.height<100||c.height>800||typeof c.pos!=='number'||c.pos<.18||c.pos>.82||typeof c.image!=='string'||c.image.length>200000||!/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/.test(c.image))throw Error('Invalid cover image.');ids.add(c.id)}
+  for(const c of items){if(!c||!coverIdOK(c.id)||c.id===0||c.id>coverCount||ids.has(c.id)||!groups.includes(c.group)||!Number.isInteger(c.width)||!Number.isInteger(c.height)||c.width<100||c.width>800||c.height<100||c.height>800||typeof c.pos!=='number'||c.pos<.18||c.pos>.82||typeof c.image!=='string'||c.image.length>200000||!/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/.test(c.image))throw Error('Invalid cover image.');ids.add(c.id)}
   if(new TextEncoder().encode(JSON.stringify(items)).length>6500000)throw Error('Cover collection is too large.');
   return items.slice().sort((a,b)=>a.id-b.id);
  }
  async function loadCoverPack(g){
-  coverLoaded=false;coverError=false;covers=[];coverArtworkRevision=0;
+  coverLoaded=false;coverError=false;uploadedLoaded=false;uploadedError=false;originalCovers=[];uploadedCovers=[];covers=[];coverArtworkRevision=0;
+  await Promise.all([loadOriginalCoverPack(g),loadUploadedDesignPack(g)]);
+  if(active(g))syncCoverList();
+ }
+ async function loadOriginalCoverPack(g){
   try{const snap=await getDocFromServer(coverPackRef);if(!active(g))return;
    if(!snap.exists()){coverLoaded=true;return}
    const raw=snap.data(),m=JSON.parse(raw.body);
@@ -2209,11 +2225,66 @@ try {
    const chunks=await Promise.all(Array.from({length:m.chunks},(_,i)=>getDocFromServer(coverChunkRef(i))));
    if(!active(g))return;
    const items=chunks.flatMap(s=>{if(!s.exists()||s.data().extraKind!==coverChunkKind)throw Error('Cover collection incomplete.');return JSON.parse(s.data().body)});
-   covers=validCovers(items);coverLoaded=true;coverArtworkRevision=Number(m.artworkRevision)||0;
-  }catch(e){if(active(g)){coverError=true;coverLoaded=false;covers=[]}}
+   originalCovers=validCovers(items);coverLoaded=true;coverArtworkRevision=Number(m.artworkRevision)||0;
+  }catch(e){if(active(g)){coverError=true;coverLoaded=false;originalCovers=[]}}
+ }
+ // Additional designs have separate, owner-only documents so the original 209-cover pack
+ // and all existing notebook and page references remain unchanged.
+ function validUploadedDesigns(items){
+  if(!Array.isArray(items)||items.length!==uploadedCoverCount)throw Error('The design pack must contain all 21 designs.');
+  const ids=new Set(),hex=x=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x);
+  const clean=items.map(c=>{
+   if(!c||!isUploadedDesign(c.id)||ids.has(c.id)||typeof c.name!=='string'||!c.name.trim()||c.name.length>80||
+    !Number.isInteger(c.width)||!Number.isInteger(c.height)||c.width<100||c.height<100||c.width>1000||c.height>1000||
+    !Number.isFinite(c.pos)||c.pos<.18||c.pos>.82||!hex(c.labelBg)||!hex(c.labelBorder)||!hex(c.labelInk)||
+    typeof c.image!=='string'||c.image.length>200000||!/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/.test(c.image))throw Error('Invalid uploaded design.');
+   ids.add(c.id);
+   return {id:c.id,name:c.name.trim(),width:c.width,height:c.height,pos:c.pos,labelBg:c.labelBg,labelBorder:c.labelBorder,labelInk:c.labelInk,image:c.image};
+  });
+  if(new TextEncoder().encode(JSON.stringify(clean)).length>4200000)throw Error('The design pack is too large.');
+  return clean.sort((a,b)=>a.id-b.id);
+ }
+ function checkUploadedManifest(snap){
+  const raw=snap.data(),m=JSON.parse(raw.body);
+  if(raw.extraKind!==uploadedPackKind||m.count!==uploadedCoverCount||!Number.isInteger(m.chunks)||m.chunks<1||m.chunks>12)throw Error('Uploaded design storage conflict.');
+  return m;
+ }
+ async function loadUploadedDesignPack(g){
+  try{
+   const snap=await getDocFromServer(uploadedPackRef);if(!active(g))return;
+   if(!snap.exists()){uploadedLoaded=true;return}
+   const m=checkUploadedManifest(snap);
+   const chunks=await Promise.all(Array.from({length:m.chunks},(_,i)=>getDocFromServer(uploadedChunkRef(i))));
+   if(!active(g))return;
+   uploadedCovers=validUploadedDesigns(chunks.flatMap(s=>{if(!s.exists()||s.data().extraKind!==uploadedChunkKind)throw Error('Uploaded design storage incomplete.');return JSON.parse(s.data().body)}));
+   uploadedLoaded=true;
+  }catch(e){if(active(g)){uploadedError=true;uploadedLoaded=false;uploadedCovers=[]}}
+ }
+ async function importUploadedDesigns(file,after){
+  if(!active()||busy||!file||!uploadedLoaded||uploadedError||uploadedCovers.length)return;
+  const g=epoch;controls(true);noteStatus('Importing 21 private notebook designs…');
+  try{
+   if(file.size>4500000)throw Error('The design pack is too large.');
+   const p=JSON.parse(await file.text());if(p.format!=='sophie-notebook-designs-v1')throw Error('Please select the prepared notebook design pack.');
+   const items=validUploadedDesigns(p.designs),chunks=[];let part=[],length=2;
+   for(const c of items){const n=new TextEncoder().encode(JSON.stringify(c)).length+1;if(length+n>600000&&part.length){chunks.push(part);part=[];length=2}part.push(c);length+=n}if(part.length)chunks.push(part);
+   if(chunks.length>12)throw Error('The design pack is too large.');
+   if(!active(g))return;
+   await runTransaction(db,async tx=>{
+    if(!active(g))throw Error('Notebooks closed.');
+    const prior=await tx.get(uploadedPackRef);
+    if(prior.exists())throw Error('Designs already imported. Reopen Notebooks.');
+    const existing=await Promise.all(chunks.map((_,i)=>tx.get(uploadedChunkRef(i))));
+    if(existing.some(s=>s.exists()))throw Error('Uploaded design storage conflict.');
+    if(!active(g))throw Error('Notebooks closed.');
+    chunks.forEach((items,i)=>tx.set(uploadedChunkRef(i),{extraKind:uploadedChunkKind,title:'Uploaded notebook designs',body:JSON.stringify(items),createdAt:serverTimestamp(),updatedAt:serverTimestamp()}));
+    tx.set(uploadedPackRef,{extraKind:uploadedPackKind,title:'Uploaded notebook designs',body:JSON.stringify({count:uploadedCoverCount,chunks:chunks.length}),createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+   });
+   if(!active(g))return;uploadedCovers=items;syncCoverList();uploadedLoaded=true;controls(false);after();noteStatus('All 21 designs added to covers and paper backgrounds.');
+  }catch(e){if(active(g)){controls(false);const message=String(e?.message||'');noteStatus(/design pack|uploaded design|designs already imported|prepared notebook design/i.test(message)?message:'The new designs could not be imported. No notebook records were changed. Try again.')}}
  }
  async function importCoverPack(file,after){
-  if(!active()||busy||!file||covers.length||!coverLoaded)return;
+  if(!active()||busy||!file||originalCovers.length||!coverLoaded)return;
   const g=epoch;controls(true);noteStatus('Importing your private cover collection…');
   try{if(file.size>7000000)throw Error('The cover collection file is too large.');
    const p=JSON.parse(await file.text());if(p.format!=='sophie-notebook-covers-v1')throw Error('Please select the prepared notebook cover collection file.');
@@ -2230,11 +2301,11 @@ try {
     chunks.forEach((items,i)=>tx.set(coverChunkRef(i),{extraKind:coverChunkKind,title:'Notebook cover collection',body:JSON.stringify(items),createdAt:serverTimestamp(),updatedAt:serverTimestamp()}));
     tx.set(coverPackRef,{extraKind:coverPackKind,title:'Notebook cover collection',body:JSON.stringify({count:coverCount,chunks:chunks.length}),createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
    });
-   if(!active(g))return;covers=items;coverLoaded=true;controls(false);after();noteStatus('All 209 covers imported privately.');
+   if(!active(g))return;originalCovers=items;syncCoverList();coverLoaded=true;controls(false);after();noteStatus('All 209 covers imported privately.');
   }catch(e){if(active(g)){controls(false);noteStatus(String(e?.message||'').includes('collection')?String(e.message):'Cover collection could not be imported. No notebook records were changed. Try again.')}}
  }
  async function updateCoverArtwork(file,after){
-  if(!active()||busy||!file||!coverLoaded||covers.length!==coverCount||coverArtworkRevision>=1)return;
+  if(!active()||busy||!file||!coverLoaded||originalCovers.length!==coverCount||coverArtworkRevision>=1)return;
   const g=epoch;controls(true);noteStatus('Updating six cover designs…');
   try{
    if(file.size>1200000)throw Error('Artwork update file is too large.');
@@ -2261,7 +2332,7 @@ try {
     tx.set(coverPackRef,{body:JSON.stringify({...m,artworkRevision:1}),updatedAt:serverTimestamp()},{merge:true});
     return next;
    });
-   if(!active(g))return;covers=updated;coverArtworkRevision=1;controls(false);after();noteStatus('Six cover designs updated.');
+   if(!active(g))return;originalCovers=updated;syncCoverList();coverArtworkRevision=1;controls(false);after();noteStatus('Six cover designs updated.');
   }catch(e){if(active(g)){controls(false);noteStatus('Cover artwork could not be updated. No notebook records were changed. Try again.')}}
  }
  function artCover(name,id,record=null){
@@ -2269,32 +2340,50 @@ try {
   if(item){c.style.aspectRatio=item.width+' / '+item.height;const img=make('img');img.src=item.image;img.alt='Cover '+id;img.loading='lazy';img.decoding='async';c.append(img)}
   else {c.style.aspectRatio='3/4';c.append(make('div','cover-unavailable',id?'Cover '+id+' · artwork unavailable':'Notebook'))}
   const label=make('div','art-title');label.style.top=((item?.pos||.54)*100)+'%';
+  const uploaded=!!item&&isUploadedDesign(item.id);
+  if(uploaded){
+   c.classList.add('uploaded-cover');
+   c.style.setProperty('--design-bg',item.labelBg);c.style.setProperty('--design-border',item.labelBorder);c.style.setProperty('--design-ink',item.labelInk);
+  }
   if(record){const input=make('textarea');input.rows=2;input.maxLength=250;input.placeholder='Section title';input.setAttribute('aria-label','Section title');input.value=record.title||'';input.oninput=()=>record.title=input.value;label.append(input);c.append(label)}
-  else if(name){label.append(make('span','',name));c.append(label)}
+  else if(name||uploaded){label.append(make('span','',name||'Notebook title'));c.append(label)}
   return c;
  }
  function coverImage(name,id,record=null){return id?artCover(name,id,record):record?artCover(name,0,record):cover(name)}
  function collectionPicker(title,back,onSelect,options={}){
   if(!active()||busy)return;stopStationeryObserver();view.replaceChildren();heading(title,[button('‹ Back',back)]);
-  if(!covers.length){
+  if(!originalCovers.length){
    const status=make('div','empty',coverError?'Your cover collection could not be loaded. Reopen Notebooks to retry.':'Your 209-cover collection has not been imported yet.');
    view.append(status);
    if(coverLoaded&&!coverError){const input=make('input');input.type='file';input.accept='.json,application/json';input.hidden=true;
     input.onchange=()=>{const f=input.files?.[0];if(f)importCoverPack(f,()=>collectionPicker(title,back,onSelect,options));};view.append(input,button('Import cover collection',()=>input.click(),true))}
   }
+  if(options.showArtworkUpdate){
+   if(uploadedError)view.append(make('div','empty','The uploaded designs could not be loaded. Reopen Notebooks to retry.'));
+   if(uploadedLoaded&&!uploadedError&&!uploadedCovers.length){
+    const input=make('input');input.type='file';input.accept='.json,application/json';input.hidden=true;
+    input.onchange=()=>{const f=input.files?.[0];if(f)importUploadedDesigns(f,()=>collectionPicker(title,back,onSelect,options));input.value=''};
+    view.append(input,button('Import 21 new designs',()=>input.click(),true));
+   }
+  }
   const grid=make('div','cover-gallery');
   if(options.defaultCover){const b=button('',()=>onSelect(0));b.className='template-tile cover-choice';b.append(cover('Notebook'),make('span','','Original cover'));grid.append(b)}
-  if(covers.length){for(const c of covers){const tile=button('',()=>onSelect(c.id));tile.className='template-tile cover-choice';tile.append(artCover('',c.id),make('span','','Cover '+c.id));grid.append(tile)}}
+  if(uploadedCovers.length){
+   const newGrid=make('div','cover-gallery');newGrid.setAttribute('aria-label','Uploaded notebook covers');
+   for(const c of uploadedCovers){const tile=button('',()=>onSelect(c.id));tile.className='template-tile cover-choice';tile.setAttribute('aria-label',designName(c,'Cover'));tile.append(artCover('',c.id),make('span','design-name',designName(c,'Cover')));newGrid.append(tile)}
+   view.append(make('h3','uploaded-designs-heading','Your uploaded designs'),newGrid,make('h3','uploaded-designs-heading','Original covers'));
+  }
+  for(const c of originalCovers){const tile=button('',()=>onSelect(c.id));tile.className='template-tile cover-choice';tile.append(artCover('',c.id),make('span','','Cover '+c.id));grid.append(tile)}
   if(covers.length)view.append(make('div','muted',covers.length+' covers'));
-  if(options.showArtworkUpdate&&covers.length===coverCount&&coverArtworkRevision<1){
+  if(options.showArtworkUpdate&&originalCovers.length===coverCount&&coverArtworkRevision<1){
    const update=make('input');update.type='file';update.accept='.json,application/json';update.hidden=true;
    update.onchange=()=>{const f=update.files?.[0];if(f)updateCoverArtwork(f,()=>collectionPicker(title,back,onSelect,options));update.value=''};
    view.append(update,button('Apply cover artwork update',()=>update.click(),true));
   }
-  if(covers.length||options.defaultCover)view.append(grid);
+  if(originalCovers.length||options.defaultCover)view.append(grid);
 
  }
- function collectionView(){collectionPicker('Cover collection',home,id=>{stopStationeryObserver();view.replaceChildren();heading('Cover '+id,[button('‹ All covers',collectionView)]);const frame=make('div','page-frame');frame.append(artCover('',id));view.append(frame)},{showArtworkUpdate:true})}
+ function collectionView(){collectionPicker('Cover collection',home,id=>{stopStationeryObserver();view.replaceChildren();heading(isUploadedDesign(id)?designName(covers.find(c=>c.id===id),'Cover'):'Cover '+id,[button('‹ All covers',collectionView)]);const frame=make('div','page-frame');frame.append(artCover('',id));view.append(frame)},{showArtworkUpdate:true})}
  function createNotebook(s){collectionPicker('Choose a notebook cover',()=>openSection(s.id),id=>nameNotebook(s,id),{defaultCover:true})}
  function nameNotebook(s,coverId){
   if(!active()||busy)return;stopStationeryObserver();view.replaceChildren();
@@ -2344,7 +2433,7 @@ try {
  function fail(err){const m=String(err?.message||'');return m.includes('changed on another device')?'This was changed on another device. Your unsaved text is still here. Copy it if needed, then reopen Notebooks to refresh.':m.includes('storage limit')?m:'Could not save or load Notebooks. Your saved records have not been replaced. Please try again.'}
  function dirty(){if(futureLetterDraft)return !!(futureLetterDraft.open||futureLetterDraft.record.text[0]);return templateDraft?JSON.stringify(templateDraft)!==JSON.stringify(bookData?.templates.find(t=>t.id===templateDraft.id)):!!draft&&JSON.stringify(draft)!==JSON.stringify(bookData?.pages[page])}
  function leaveDraft(){return !dirty()||confirm('Leave this '+(futureLetterDraft?'letter':templateDraft?'template':'page')+' without saving your changes?')}
- function clear(){stopStationeryObserver();stationeryCache.clear();futureLetterDraft=null;futureEntries=[];liveFormat=null;epoch++;busy=false;ready=false;library=null;section=null;book=null;bookData=null;page=-1;draft=null;templateDraft=null;templatePage=-1;covers=[];coverLoaded=false;coverError=false;coverArtworkRevision=0;
+ function clear(){stopStationeryObserver();stationeryCache.clear();futureLetterDraft=null;futureEntries=[];liveFormat=null;epoch++;busy=false;ready=false;library=null;section=null;book=null;bookData=null;page=-1;draft=null;templateDraft=null;templatePage=-1;covers=[];originalCovers=[];uploadedCovers=[];coverLoaded=false;coverError=false;uploadedLoaded=false;uploadedError=false;coverArtworkRevision=0;
   const dlg=get('dialog');if(dlg.open){dlg.onclose=null;dlg.close('cancel')}get('dialog-input').value='';stopStationeryObserver();view.replaceChildren();panel.hidden=true;noteStatus('');controls(false)}
  function exit(){if(busy){alert('Please wait for the current notebook action to finish.');return}if(!leaveDraft())return;clear();homeView.hidden=false;window.scrollTo(0,0)}
  async function open(){if(!permitted()||busy)return;clear();homeView.hidden=true;panel.hidden=false;window.scrollTo(0,0);await loadLibrary()}
@@ -2505,7 +2594,7 @@ function arrange(grid,layout,zones){let cols='1fr',rows='1fr';switch(layout){cas
   return editor;
  }
 
-function paper(type,thumb=false,record=null,backgroundId=record?.backgroundId||0){if(type===coverType)return coverImage(record?.title||'',record?.coverId||0,thumb?null:record);const [name,pattern,layout='single',showTitle=true]=types[type],p=make('div','paper'+(thumb?' thumbnail':'')),format=record?formatBar():null;if(backgroundId){p.classList.add('paper-background');p.setAttribute('data-page-background',String(backgroundId));const item=covers.find(c=>c.id===backgroundId);if(item){const art=make('img','stationery-art');art.alt='';art.loading=thumb?'lazy':'eager';art.decoding='async';p.append(art);attachStationeryArtwork(item,art,thumb)}else p.title='Saved background unavailable; your page content is unchanged.'}if(showTitle){const header=make('div','paper-header');if(record)header.append(richField(record,'title','Page title',format,true));p.append(header)}const area=make('div','paper-content');let list=pattern.split(',');if(layout==='month')list=Array(35).fill('blank');if(layout==='year')list=Array(12).fill('blank');const zones=list.map((kind,i)=>{const z=make('div','zone '+kind);if(record){const label=(layout==='cornellDoubleSummary'||layout==='cornellDouble')?['Left notes','Main writing area','Right notes','Summary'][i]:name+' writing area '+(i+1);z.append(richField(record,String(i),label,format))}return z});arrange(area,layout,zones);zones.forEach(z=>area.append(z));p.append(area);if(format){const wrapper=make('div','editable-paper');wrapper.append(format.bar,p);return wrapper}return p}
+function paper(type,thumb=false,record=null,backgroundId=record?.backgroundId||0){if(type===coverType)return coverImage(record?.title||'',record?.coverId||0,thumb?null:record);const [name,pattern,layout='single',showTitle=true]=types[type],p=make('div','paper'+(thumb?' thumbnail':'')),format=record?formatBar():null;if(backgroundId){p.classList.add('paper-background');p.setAttribute('data-page-background',String(backgroundId));const item=covers.find(c=>c.id===backgroundId);if(item){if(isUploadedDesign(item.id))p.setAttribute('data-uploaded-design','');const art=make('img','stationery-art');art.alt='';art.loading=thumb?'lazy':'eager';art.decoding='async';p.append(art);attachStationeryArtwork(item,art,thumb)}else p.title='Saved background unavailable; your page content is unchanged.'}if(showTitle){const header=make('div','paper-header');if(record)header.append(richField(record,'title','Page title',format,true));p.append(header)}const area=make('div','paper-content');let list=pattern.split(',');if(layout==='month')list=Array(35).fill('blank');if(layout==='year')list=Array(12).fill('blank');const zones=list.map((kind,i)=>{const z=make('div','zone '+kind);if(record){const label=(layout==='cornellDoubleSummary'||layout==='cornellDouble')?['Left notes','Main writing area','Right notes','Summary'][i]:name+' writing area '+(i+1);z.append(richField(record,String(i),label,format))}return z});arrange(area,layout,zones);zones.forEach(z=>area.append(z));p.append(area);if(format){const wrapper=make('div','editable-paper');wrapper.append(format.bar,p);return wrapper}return p}
 function setPageBackground(record,id){if(id)record.backgroundId=id;else delete record.backgroundId}
 function pageAppearance(type,back,onSelect,preferred=0){
  if(!active()||busy||type===coverType||!paperTypes.includes(type))return;
@@ -2526,9 +2615,9 @@ function choosePageBackground(type,back,onSelect,current=0){
  const grid=make('div','cover-gallery notebook-background-gallery');grid.setAttribute('aria-label','Backgrounds for '+types[type][0]);
  for(const c of covers){
   const tile=button('',()=>onSelect(c.id));tile.className='template-tile';
-  tile.setAttribute('aria-label','Background '+c.id);
+  tile.setAttribute('aria-label',designName(c,'Background'));
   if(c.id===current){tile.classList.add('selected-background');tile.setAttribute('aria-current','true')}
-  tile.append(paper(type,true,null,c.id),make('span','','Background '+c.id));grid.append(tile);
+  tile.append(paper(type,true,null,c.id),make('span',isUploadedDesign(c.id)?'design-name':'',designName(c,'Background')));grid.append(tile);
  }
  view.append(grid);noteStatus('');
 }
@@ -2846,7 +2935,7 @@ function stationeryNeedsDesign(id){return id>=1&&id<=130||id===140||id>=173&&id<
   }else start();
  }
 
- const futurePaperName=id=>id===0?'Plain letter paper':'Letter paper '+id;
+ const futurePaperName=id=>id===0?'Plain letter paper':(isUploadedDesign(id)&&covers.some(c=>c.id===id)?designName(covers.find(c=>c.id===id),'Letter paper'):'Letter paper '+id);
  function futurePaperSheet(id,thumb=false){
   const item=covers.find(c=>c.id===id);
   const shell=make('div','letter-stationery'+(thumb?' stationery-thumbnail':'')+(item?' stationery-pattern':' stationery-plain'));
