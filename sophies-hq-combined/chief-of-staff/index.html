@@ -479,7 +479,6 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 #sophie-notebook-preview .uploaded-cover .art-title textarea,#sophie-notebook-preview .uploaded-cover .art-title span{color:var(--design-ink)}
 #sophie-notebook-preview .cover-gallery .uploaded-cover .art-title{display:block;pointer-events:none}
 #sophie-notebook-preview .cover-gallery .uploaded-cover .art-title span{font-size:clamp(9px,9cqw,16px)}
-#sophie-notebook-preview .uploaded-designs-heading{margin:18px 0 4px}
 #sophie-notebook-preview .design-import-paste{margin:10px 0;color:#684a88;font-size:13px}
 #sophie-notebook-preview .design-import-paste summary{cursor:pointer;font-weight:600}
 #sophie-notebook-preview .design-import-paste textarea{width:100%;display:block;margin:8px 0;padding:8px;border:1px solid #cdbade;border-radius:6px;background:#fff;white-space:pre;overflow:auto;resize:vertical}
@@ -2379,19 +2378,20 @@ try {
   }
   const grid=make('div','cover-gallery');
   if(options.defaultCover){const b=button('',()=>onSelect(0));b.className='template-tile cover-choice';b.append(cover('Notebook'),make('span','','Original cover'));grid.append(b)}
-  if(uploadedCovers.length){
-   const newGrid=make('div','cover-gallery');newGrid.setAttribute('aria-label','Uploaded notebook covers');
-   for(const c of uploadedCovers){const tile=button('',()=>onSelect(c.id));tile.className='template-tile cover-choice';tile.setAttribute('aria-label',designName(c,'Cover'));tile.append(artCover('',c.id),make('span','design-name',designName(c,'Cover')));newGrid.append(tile)}
-   view.append(make('h3','uploaded-designs-heading','Your uploaded designs'),newGrid,make('h3','uploaded-designs-heading','Original covers'));
+  grid.setAttribute('aria-label','Notebook covers');
+  for(const c of covers){
+   const tile=button('',()=>onSelect(c.id));tile.className='template-tile cover-choice';
+   const uploaded=isUploadedDesign(c.id);
+   if(uploaded)tile.setAttribute('aria-label',designName(c,'Cover'));
+   tile.append(artCover('',c.id),make('span',uploaded?'design-name':'',designName(c,'Cover')));grid.append(tile);
   }
-  for(const c of originalCovers){const tile=button('',()=>onSelect(c.id));tile.className='template-tile cover-choice';tile.append(artCover('',c.id),make('span','','Cover '+c.id));grid.append(tile)}
   if(covers.length)view.append(make('div','muted',covers.length+' covers'));
   if(options.showArtworkUpdate&&originalCovers.length===coverCount&&coverArtworkRevision<1){
    const update=make('input');update.type='file';update.accept='.json,application/json';update.hidden=true;
    update.onchange=()=>{const f=update.files?.[0];if(f)updateCoverArtwork(f,()=>collectionPicker(title,back,onSelect,options));update.value=''};
    view.append(update,button('Apply cover artwork update',()=>update.click(),true));
   }
-  if(originalCovers.length||options.defaultCover)view.append(grid);
+  if(covers.length||options.defaultCover)view.append(grid);
 
  }
  function collectionView(){collectionPicker('Cover collection',home,id=>{stopStationeryObserver();view.replaceChildren();heading(isUploadedDesign(id)?designName(covers.find(c=>c.id===id),'Cover'):'Cover '+id,[button('‹ All covers',collectionView)]);const frame=make('div','page-frame');frame.append(artCover('',id));view.append(frame)},{showArtworkUpdate:true})}
