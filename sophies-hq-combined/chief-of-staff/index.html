@@ -2204,7 +2204,7 @@ try {
  const uploadedPackRef=doc(col('note'),'notebooks-uploaded-design-pack-v1'),uploadedChunkRef=i=>doc(col('note'),'notebooks-uploaded-design-chunk-v1-'+i);
  let covers=[],originalCovers=[],uploadedCovers=[],coverLoaded=false,coverError=false,uploadedLoaded=false,uploadedError=false,coverArtworkRevision=0;
  const isUploadedDesign=id=>Number.isInteger(id)&&id>coverCount&&id<=coverCount+uploadedCoverCount;
- const syncCoverList=()=>{covers=[...uploadedCovers,...originalCovers]};
+ const syncCoverList=()=>{covers=[...originalCovers,...uploadedCovers].sort((a,b)=>a.id-b.id)};
  const designName=(c,kind)=>isUploadedDesign(c.id)?kind+' '+c.id+' · '+c.name:kind+' '+c.id;
  const groups=['Classic & patterned','Pastel & abstract','Classic & solid','Geometric & patterned','Seasonal & illustrated','Months'];
  function validCovers(items){
