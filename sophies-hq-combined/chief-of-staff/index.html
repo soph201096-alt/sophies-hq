@@ -351,11 +351,11 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
    and letters retain their original formatting toolbar. */
 #sophie-notebook-preview .editable-paper [hidden]{display:none!important}
 #sophie-notebook-preview .snb-writing-toolbar{display:grid;gap:9px;padding:10px;margin-bottom:10px;background:#f5effb;border:1px solid #d9c9e7;border-radius:12px}
-#sophie-notebook-preview .snb-writing-modes{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:5px;align-items:stretch}
+#sophie-notebook-preview .snb-writing-modes{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-items:stretch}
 #sophie-notebook-preview .snb-writing-modes button{font-size:13px;line-height:1.15;min-height:42px;white-space:normal;padding:7px 5px;color:#654793}
 #sophie-notebook-preview .snb-writing-modes button[aria-pressed=true]{background:#8059b4;color:white;border-color:#8059b4}
-#sophie-notebook-preview .snb-pen-row,#sophie-notebook-preview .snb-conv-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-#sophie-notebook-preview .snb-pen-row>button,#sophie-notebook-preview .snb-conv-actions button{font-size:13px;min-height:37px;padding:7px 9px}
+#sophie-notebook-preview .snb-pen-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#sophie-notebook-preview .snb-pen-row>button{font-size:13px;min-height:37px;padding:7px 9px}
 #sophie-notebook-preview .snb-pens{display:flex;align-items:center;gap:7px}
 #sophie-notebook-preview button.snb-pen-swatch,#sophie-notebook-preview .snb-custom-colour{box-sizing:border-box;width:31px;height:31px;min-height:31px;padding:0;border:2px solid white;border-radius:5px;box-shadow:0 0 0 1px #cbb9dc;flex:none}
 #sophie-notebook-preview button.snb-pen-swatch{background:var(--pen-colour)!important}
@@ -370,14 +370,7 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 #sophie-notebook-preview .snb-hand-mode:not(.snb-page-readonly) .zone .snb-ink{pointer-events:auto;touch-action:none;cursor:crosshair}
 #sophie-notebook-preview .snb-page-readonly .rich-title:empty:before{content:none}
 #sophie-notebook-preview .snb-page-readonly .rich-field{outline:0!important}
-#sophie-notebook-preview .snb-conversion{display:grid;gap:8px;padding:10px;background:#fff;border:1px solid #dfd0eb;border-radius:10px;color:#563a7b}
-#sophie-notebook-preview .snb-conversion .muted{font-size:12px;line-height:1.4}
-#sophie-notebook-preview .snb-conversion-pad{height:116px;position:relative;border:1px solid #d9c4b4;border-radius:7px;background:linear-gradient(to bottom,#fffdf9 calc(73% - 1px),#d6c7b9 calc(73% - 1px),#d6c7b9 73%,#fffdf9 73%);overflow:hidden}
-#sophie-notebook-preview .snb-pad-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
-#sophie-notebook-preview .snb-target{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px}
-#sophie-notebook-preview .snb-target select,#sophie-notebook-preview .snb-recognised{width:100%;max-width:100%;border:1px solid #d8c9e5;border-radius:8px;color:#47372e;background:white;font:inherit;padding:8px}
-#sophie-notebook-preview .snb-ocr-status{font-size:13px;line-height:1.4;color:#654793}
-#sophie-notebook-preview .snb-recognised{resize:vertical;min-height:48px}
+
 
 #sophie-notebook-preview .all-template-book{border:1px solid var(--rule);border-radius:12px;background:#fff;padding:12px;margin:0 0 12px}
 #sophie-notebook-preview .all-template-book h4{font-size:16px;margin:0 0 8px;color:var(--ink)}
@@ -2475,9 +2468,9 @@ try {
  function encode(data,kind,title,created=false){const body=JSON.stringify(data);if(new TextEncoder().encode(body).length>850000)throw Error('Notebook storage limit reached. Your existing pages are unchanged.');return {extraKind:kind,title,body,updatedAt:serverTimestamp(),...(created?{createdAt:serverTimestamp()}: {})}}
  function controls(on){busy=on;for(const node of root.querySelectorAll('button,input,textarea,select'))node.disabled=on;for(const field of root.querySelectorAll('[data-rich-field]'))field.contentEditable=String(!on&&!field.closest('.snb-page-readonly,.snb-not-type'));$('notebooks-back').disabled=on;pageWriting?.applyControls()}
  function fail(err){const m=String(err?.message||'');return m.includes('changed on another device')?'This was changed on another device. Your unsaved text is still here. Copy it if needed, then reopen Notebooks to refresh.':m.includes('storage limit')?m:'Could not save or load Notebooks. Your saved records have not been replaced. Please try again.'}
- function dirty(){if(pageWriting?.hasPending()||pageWriting?.inProgress())return true;if(futureLetterDraft)return !!(futureLetterDraft.open||futureLetterDraft.record.text[0]);return templateDraft?JSON.stringify(templateDraft)!==JSON.stringify(bookData?.templates.find(t=>t.id===templateDraft.id)):!!draft&&JSON.stringify(draft)!==JSON.stringify(bookData?.pages[page])}
+ function dirty(){if(pageWriting?.inProgress())return true;if(futureLetterDraft)return !!(futureLetterDraft.open||futureLetterDraft.record.text[0]);return templateDraft?JSON.stringify(templateDraft)!==JSON.stringify(bookData?.templates.find(t=>t.id===templateDraft.id)):!!draft&&JSON.stringify(draft)!==JSON.stringify(bookData?.pages[page])}
  function leaveDraft(){return !dirty()||confirm('Leave this '+(futureLetterDraft?'letter':templateDraft?'template':'page')+' without saving your changes?')}
- function clear(){stopStationeryObserver();stopRecognitionWorker();pageEditing=false;stationeryCache.clear();futureLetterDraft=null;futureEntries=[];liveFormat=null;epoch++;busy=false;ready=false;library=null;section=null;book=null;bookData=null;page=-1;draft=null;templateDraft=null;templatePage=-1;covers=[];originalCovers=[];uploadedCovers=[];coverLoaded=false;coverError=false;uploadedLoaded=false;uploadedError=false;coverArtworkRevision=0;
+ function clear(){stopStationeryObserver();pageEditing=false;stationeryCache.clear();futureLetterDraft=null;futureEntries=[];liveFormat=null;epoch++;busy=false;ready=false;library=null;section=null;book=null;bookData=null;page=-1;draft=null;templateDraft=null;templatePage=-1;covers=[];originalCovers=[];uploadedCovers=[];coverLoaded=false;coverError=false;uploadedLoaded=false;uploadedError=false;coverArtworkRevision=0;
   const dlg=get('dialog');if(dlg.open){dlg.onclose=null;dlg.close('cancel')}get('dialog-input').value='';stopStationeryObserver();view.replaceChildren();panel.hidden=true;noteStatus('');controls(false)}
  function exit(){if(busy){alert('Please wait for the current notebook action to finish.');return}if(!leaveDraft())return;clear();homeView.hidden=false;window.scrollTo(0,0)}
  async function open(){if(!permitted()||busy)return;clear();homeView.hidden=true;panel.hidden=false;window.scrollTo(0,0);await loadLibrary()}
@@ -2665,26 +2658,22 @@ function arrange(grid,layout,zones){let cols='1fr',rows='1fr';switch(layout){cas
   }
   ctx.globalCompositeOperation='source-over';
  }
- let pageEditing=false,pageWriting=null,recognitionWorker=null;
+ let pageEditing=false,pageWriting=null;
  function disposePageWriting(){if(pageWriting){pageWriting.dispose();pageWriting=null}}
- function stopRecognitionWorker(){if(recognitionWorker){recognitionWorker.terminate();recognitionWorker=null}}
  window.addEventListener('resize',()=>pageWriting?.redraw());
  // Every page retains its paper layout, editable text runs, and optional ink.
- // The recognition pad is intentionally separate from the ink on the page:
- // a failed or cancelled recognition cannot erase anything already written.
  function installPageWriting(record,paperNode,zones,format,wrapper){
   const editable=pageEditing;
   const canvases=zones.map((zone,i)=>{
    const c=make('canvas','snb-ink');c.setAttribute('aria-label','Handwriting area '+(i+1));c.setAttribute('aria-hidden',String(!editable));zone.append(c);return c;
   });
   const fields=zones.map(z=>z.querySelector('.rich-field'));
-  let mode='type',colour='#000000',eraser=false,disposed=false,live=null,queued=0,recognising=false,padStrokes=[],history=[],padUndo=[],timer=0,job=0;
-  let toolbar=null,pad=null,review=null,conversion=null,target=null,convertBtn=null,cancelBtn=null,keepBtn=null,undoBtn=null,eraseBtn=null,clearPadBtn=null,ocrStatus=null,modeBtns=[],swatches=[],custom=null;
-  const api={redraw:schedule,hasPending:()=>!!(padStrokes.length||review?.value.trim()||recognising||(live?.key==='pad')),inProgress:()=>!!live,dispose:()=>{disposed=true;if(queued)cancelAnimationFrame(queued);clearTimeout(timer);if(recognising)stopRecognitionWorker();live=null;observer?.disconnect()},applyControls:()=>refresh()};
+  let mode='type',colour='#000000',eraser=false,disposed=false,live=null,queued=0,history=[];
+  let toolbar=null,undoBtn=null,eraseBtn=null,modeBtns=[],swatches=[],custom=null;
+  const api={redraw:schedule,inProgress:()=>!!live,dispose:()=>{disposed=true;if(queued)cancelAnimationFrame(queued);live=null;observer?.disconnect()},applyControls:()=>refresh()};
   pageWriting=api;
-  function strokesFor(key){return key==='pad'?padStrokes:(record.ink?.[key]||[])}
+  function strokesFor(key){return record.ink?.[key]||[]}
   function setStrokes(key,next){
-   if(key==='pad'){padStrokes=next;return}
    const ink={...(record.ink||{})};if(next.length)ink[key]=next;else delete ink[key];
    if(!validPageInk(ink)){noteStatus('Handwriting limit reached. Your previous writing is unchanged.');return false}
    if(Object.keys(ink).length)record.ink=ink;else delete record.ink;return true;
@@ -2699,14 +2688,14 @@ function arrange(grid,layout,zones){let cols='1fr',rows='1fr';switch(layout){cas
    const ctx=c.getContext('2d');if(!ctx)return;
    ctx.setTransform(bw/w,0,0,bh/h,0,0);paintInk(ctx,w,h,pending?[...saved,pending]:saved);
   }
-  function redraw(){queued=0;if(disposed||!wrapper.isConnected)return;canvases.forEach((c,i)=>draw(c,String(i)));if(pad&&mode==='convert')draw(pad,'pad')}
+  function redraw(){queued=0;if(disposed||!wrapper.isConnected)return;canvases.forEach((c,i)=>draw(c,String(i)))}
   function schedule(){if(!disposed&&!queued)queued=requestAnimationFrame(redraw)}
   const observer=typeof ResizeObserver==='function'?new ResizeObserver(schedule):null;
   observer?.observe(paperNode);
   function attachInk(c,key){
    function point(e){const r=c.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
    c.addEventListener('pointerdown',e=>{
-    if(disposed||busy||!editable||recognising||live||(key==='pad'?mode!=='convert':mode!=='hand')||(e.pointerType==='mouse'&&e.button!==0))return;
+    if(disposed||busy||!editable||live||mode!=='hand'||(e.pointerType==='mouse'&&e.button!==0))return;
     e.preventDefault();const sel=window.getSelection();sel?.removeAllRanges();document.activeElement?.blur?.();
     const [x,y]=point(e);live={key,id:e.pointerId,c,stroke:[eraser?'':colour,packInk(x,y)],prev:[x,y]};try{c.setPointerCapture(e.pointerId)}catch{};schedule();refresh();
    });
@@ -2721,10 +2710,7 @@ function arrange(grid,layout,zones){let cols='1fr',rows='1fr';switch(layout){cas
    const finish=e=>{
     if(live?.c!==c||live.id!==e.pointerId)return;
     const stroke=live.stroke,previous=strokesFor(key),next=[...previous,stroke];live=null;
-    if(key==='pad'){
-     if(next.length>600||next.reduce((n,s)=>n+s[1].length,0)>120000){ocrStatus.textContent='The conversion pad is full. Convert or clear it first.'}
-     else{padUndo.push(previous);padStrokes=next;review.value='';ocrStatus.textContent=''}
-    }else if(setStrokes(key,next)!==false){history.push({key,previous});if(history.length>200)history.shift()}
+    if(setStrokes(key,next)!==false){history.push({key,previous});if(history.length>200)history.shift()}
     schedule();refresh();
    };
    c.addEventListener('pointerup',finish);c.addEventListener('pointercancel',finish);c.addEventListener('lostpointercapture',finish);
@@ -2739,20 +2725,17 @@ function arrange(grid,layout,zones){let cols='1fr',rows='1fr';switch(layout){cas
    modeBtns.forEach(([key,b])=>b.setAttribute('aria-pressed',String(mode===key)));
    swatches.forEach(([value,b])=>b.setAttribute('aria-pressed',String(!eraser&&colour===value)));
    custom.parentElement.classList.toggle('snb-selected-colour',!eraser&&!swatches.some(([v])=>v===colour));
-   conversion.hidden=mode!=='convert';eraseBtn.hidden=mode==='type';undoBtn.hidden=mode==='type';
-   eraseBtn.setAttribute('aria-pressed',String(eraser));eraseBtn.disabled=busy||recognising||!!live;
-   undoBtn.disabled=busy||recognising||!!live||(mode==='convert'?!padUndo.length:!history.length);
-   convertBtn.disabled=busy||recognising||!!live||!padStrokes.length;cancelBtn.hidden=!recognising;
-   keepBtn.disabled=busy||recognising||!!live||!review.value.trim();
-   clearPadBtn.disabled=busy||recognising||!!live;review.disabled=busy||recognising;target.disabled=busy||recognising;
+   eraseBtn.hidden=mode==='type';undoBtn.hidden=mode==='type';
+   eraseBtn.setAttribute('aria-pressed',String(eraser));eraseBtn.disabled=busy||!!live;
+   undoBtn.disabled=busy||!!live||!history.length;
    schedule();
   }
   if(!editable){format.bar.hidden=true;wrapper.dataset.snbReadonly='true';refresh();return}
   canvases.forEach((c,i)=>attachInk(c,String(i)));
   toolbar=make('div','snb-writing-toolbar');toolbar.setAttribute('aria-label','Page writing tools');
   const modes=make('div','snb-writing-modes');modes.setAttribute('role','group');modes.setAttribute('aria-label','Writing mode');
-  for(const [key,label] of [['type','Type'],['hand','Handwriting'],['convert','Handwrite to text']]){
-   const b=button(label,()=>{if(live||recognising)return;mode=key;eraser=false;refresh()});modeBtns.push([key,b]);modes.append(b);
+  for(const [key,label] of [['type','Type'],['hand','Handwriting']]){
+   const b=button(label,()=>{if(live)return;mode=key;eraser=false;refresh()});modeBtns.push([key,b]);modes.append(b);
   }
   const toolsRow=make('div','snb-pen-row'),palette=make('div','snb-pens');palette.setAttribute('role','group');palette.setAttribute('aria-label','Writing colour');
   function chooseColour(value){colour=value;eraser=false;if(mode==='type')format.apply('foreColor',value);refresh()}
@@ -2762,62 +2745,19 @@ function arrange(grid,layout,zones){let cols='1fr',rows='1fr';switch(layout){cas
   const customLabel=make('label','snb-custom-colour');custom=make('input');custom.type='color';custom.value=colour;custom.title='Custom colour';custom.setAttribute('aria-label','Choose any writing colour');
   custom.onpointerdown=()=>{if(mode==='type')format.preserve()};custom.onchange=()=>chooseColour(custom.value);customLabel.append(custom);palette.append(customLabel);toolsRow.append(palette);
   eraseBtn=button('Eraser',()=>{eraser=!eraser;refresh()});undoBtn=button('Undo',()=>{
-   if(recognising||live)return;
-   if(mode==='convert'){if(padUndo.length){padStrokes=padUndo.pop();review.value='';ocrStatus.textContent=''}}
-   else{const prev=history.pop();if(prev)setStrokes(prev.key,prev.previous)}
+   if(live)return;
+   const prev=history.pop();if(prev)setStrokes(prev.key,prev.previous);
    schedule();refresh();
   });
   const clearBtn=button('Clear page',()=>{
-   if(recognising||live)return;
+   if(live)return;
    if(!confirm('Clear all writing and handwriting on this page? The title and background will stay. Save the page to keep this change.'))return;
-   record.text=[];delete record.ink;history=[];padStrokes=[];padUndo=[];review.value='';ocrStatus.textContent='';
+   record.text=[];delete record.ink;history=[];
    if(record.rich){if(record.rich.title)record.rich={title:record.rich.title};else delete record.rich}
    fields.forEach(f=>f.replaceChildren());format.range=null;format.pending=null;schedule();refresh();noteStatus('Page cleared. Save page to keep the change.');
   });clearBtn.classList.add('snb-clear-page');
   toolsRow.append(eraseBtn,undoBtn,clearBtn);toolbar.append(modes,toolsRow);
-  conversion=make('div','snb-conversion');conversion.append(make('strong','','Write a line, then convert'),make('div','muted','Use your finger or stylus. The first conversion downloads a recognition model (about 65 MB plus runtime). Your handwriting is processed on this device.'));
-  target=make('select');target.setAttribute('aria-label','Writing area for converted text');fields.forEach((f,i)=>{const opt=make('option','',f.getAttribute('aria-label'));opt.value=String(i);target.append(opt)});
-  if(fields.length>1){const targetLabel=make('label','snb-target','Add text to: ');targetLabel.append(target);conversion.append(targetLabel)}
-  const padBox=make('div','snb-conversion-pad');pad=make('canvas','snb-pad-canvas');pad.setAttribute('aria-label','Handwriting recognition pad');padBox.append(pad);conversion.append(padBox);attachInk(pad,'pad');observer?.observe(padBox);
-  const convActions=make('div','snb-conv-actions');convertBtn=button('Convert to text',recognise,true);cancelBtn=button('Cancel conversion',()=>{job++;clearTimeout(timer);stopRecognitionWorker();recognising=false;ocrStatus.textContent='Conversion cancelled. Your handwriting is still here.';refresh()});clearPadBtn=button('Clear pad',()=>{if(!confirm('Clear the handwriting conversion pad?'))return;padStrokes=[];padUndo=[];review.value='';ocrStatus.textContent='';refresh()});
-  convActions.append(convertBtn,cancelBtn,clearPadBtn);conversion.append(convActions);ocrStatus=make('div','snb-ocr-status');ocrStatus.setAttribute('role','status');conversion.append(ocrStatus);
-  const reviewLabel=make('label','','Review converted text');review=make('textarea','snb-recognised');review.placeholder='Converted text will appear here';review.rows=2;review.maxLength=200000;review.setAttribute('aria-label','Review converted text');review.oninput=refresh;
-  keepBtn=button('Keep text on page',()=>{
-   const text=review.value.trim();if(!text||recognising||live)return;
-   const index=Number(target.value||0),key=String(index),plain=record.text[index]||'',runs=clone(safeRuns(record,key,plain)||(plain?[{t:plain}]:[]));const suffix=(plain&&!plain.endsWith('\n')?'\n':'')+text;
-   if(plain.length+suffix.length>200000||runs.length>=20000){ocrStatus.textContent='This writing area is full. Choose another area.';return}
-   runs.push({t:suffix,c:colour});setRuns(record,key,runs);fields[index].replaceChildren();renderRuns(fields[index],record,key,record.text[index]);padStrokes=[];padUndo=[];review.value='';ocrStatus.textContent='Text added to the page. You can write another line.';refresh();
-  },true);
-  conversion.append(reviewLabel,review,keepBtn);toolbar.append(conversion);wrapper.prepend(toolbar);format.bar.querySelector('.format-colour').hidden=true;
-  function recognise(){
-   if(recognising||live||!padStrokes.length)return;
-   // Rasterise only the conversion ink, in black on white; no typed notes,
-   // page title, notebook identifiers, or stationery enter the recogniser.
-   try{
-    const r=pad.getBoundingClientRect(),width=Math.max(1,Math.round(r.width*2)),height=Math.max(1,Math.round(r.height*2));
-    const tmp=make('canvas');tmp.width=width;tmp.height=height;const ctx=tmp.getContext('2d',{willReadFrequently:true});if(!ctx)throw Error('Canvas unavailable');
-    paintInk(ctx,width,height,padStrokes,2,true);const raw=ctx.getImageData(0,0,width,height).data;
-    let left=width,top=height,right=-1,bottom=-1;
-    for(let y=0;y<height;y++)for(let x=0;x<width;x++)if(raw[(y*width+x)*4+3]>24){left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y)}
-    if(right<left||bottom<top){ocrStatus.textContent='Write something in the pad first.';return}
-    const margin=18,w=right-left+1+2*margin,h=bottom-top+1+2*margin,crop=make('canvas');crop.width=w;crop.height=h;const cc=crop.getContext('2d');cc.fillStyle='#ffffff';cc.fillRect(0,0,w,h);cc.drawImage(tmp,left,top,right-left+1,bottom-top+1,margin,margin,right-left+1,bottom-top+1);
-    const img=cc.getImageData(0,0,w,h);
-    recognising=true;ocrStatus.textContent='Loading handwriting recognition…';refresh();const id=++job;
-    if(!recognitionWorker)recognitionWorker=new Worker(new URL('notebook-handwriting-worker.js',location.href),{type:'module'});
-    const fail=message=>{if(disposed||id!==job)return;clearTimeout(timer);recognising=false;stopRecognitionWorker();ocrStatus.textContent=message;refresh()};
-    recognitionWorker.onmessage=e=>{
-     if(disposed||id!==job||e.data.id!==id)return;
-     if(e.data.kind==='progress'){ocrStatus.textContent=e.data.message;return}
-     if(e.data.kind==='error'){fail('Handwriting recognition could not finish on this device. Your handwriting is still here. Try again with a shorter line, or type it.');return}
-     if(e.data.kind==='result'){
-      clearTimeout(timer);recognising=false;review.value=String(e.data.text||'').trim();ocrStatus.textContent=review.value?'Check the text, then tap Keep text on page.':'No text recognised. Try writing a clearer single line.';refresh();
-     }
-    };
-    recognitionWorker.onerror=()=>fail('Handwriting recognition could not load. Check your connection or try another browser. Your handwriting is still here.');
-    timer=setTimeout(()=>fail('Recognition timed out. Your handwriting is still here; try again.'),240000);
-    recognitionWorker.postMessage({id,width:w,height:h,pixels:img.data.buffer},[img.data.buffer]);
-   }catch(err){recognising=false;stopRecognitionWorker();clearTimeout(timer);ocrStatus.textContent='Handwriting recognition is unavailable on this device. Your handwriting is still here.';refresh()}
-  }
+  wrapper.prepend(toolbar);format.bar.querySelector('.format-colour').hidden=true;
   refresh();
  }
 
@@ -3357,11 +3297,11 @@ function stationeryNeedsDesign(id){return id>=1&&id<=130||id===140||id>=173&&id<
    const actions=make('div','navbuttons');
    if(pageEditing){
     if(draft.type!==coverType)actions.append(button('Change background',()=>{
-     if(pageWriting?.inProgress()||pageWriting?.hasPending()){noteStatus('Keep or clear the conversion pad before changing the background.');return}
+     if(pageWriting?.inProgress()){noteStatus('Finish your handwriting before changing the background.');return}
      choosePageBackground(draft.type,()=>renderBookPage(i),id=>{setPageBackground(draft,id);renderBookPage(i)},draft.backgroundId||0)
     }));
     actions.append(button('Save page',()=>{
-     if(pageWriting?.inProgress()||pageWriting?.hasPending()){noteStatus('Finish writing, then keep or clear the conversion pad before saving.');return}
+     if(pageWriting?.inProgress()){noteStatus('Finish your handwriting before saving.');return}
      const value=clone(draft);bookWrite(d=>{if(d.pages[i]?.id!==value.id)throw Error('changed on another device');d.pages[i]=value},()=>showBook(i,true))
     },true),button('Cancel edit',()=>showBook(i)));
    }else actions.append(button('Edit page',()=>{pageEditing=true;renderBookPage(i)},true));
