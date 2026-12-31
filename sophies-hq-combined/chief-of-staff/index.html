@@ -480,6 +480,9 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 #sophie-notebook-preview .cover-gallery .uploaded-cover .art-title{display:block;pointer-events:none}
 #sophie-notebook-preview .cover-gallery .uploaded-cover .art-title span{font-size:clamp(9px,9cqw,16px)}
 #sophie-notebook-preview .uploaded-designs-heading{margin:18px 0 4px}
+#sophie-notebook-preview .design-import-paste{margin:10px 0;color:#684a88;font-size:13px}
+#sophie-notebook-preview .design-import-paste summary{cursor:pointer;font-weight:600}
+#sophie-notebook-preview .design-import-paste textarea{width:100%;display:block;margin:8px 0;padding:8px;border:1px solid #cdbade;border-radius:6px;background:#fff;white-space:pre;overflow:auto;resize:vertical}
 #sophie-notebook-preview .cover-gallery .template-tile .design-name{font-size:12px;overflow-wrap:anywhere}
 #sophie-notebook-preview .paper-background[data-uploaded-design] .stationery-art{opacity:.28}
 #sophie-notebook-preview .template-tile .art-cover{box-shadow:none}
@@ -2363,7 +2366,15 @@ try {
    if(uploadedLoaded&&!uploadedError&&!uploadedCovers.length){
     const input=make('input');input.type='file';input.accept='.json,application/json';input.hidden=true;
     input.onchange=()=>{const f=input.files?.[0];if(f)importUploadedDesigns(f,()=>collectionPicker(title,back,onSelect,options));input.value=''};
-    view.append(input,button('Import 21 new designs',()=>input.click(),true));
+    const pasteBox=make('details','design-import-paste'),summary=make('summary','','Paste design pack instead'),area=make('textarea');
+    area.rows=3;area.wrap='off';area.spellcheck=false;area.autocapitalize='off';area.setAttribute('aria-label','Notebook design pack');area.placeholder='Paste the prepared design pack here';
+    const pasteImport=button('Import pasted designs',()=>{
+     if(!area.value.trim()){noteStatus('Paste the prepared design pack first.');area.focus();return}
+     const pack=new Blob([area.value],{type:'application/json'});
+     return importUploadedDesigns(pack,()=>collectionPicker(title,back,onSelect,options));
+    },true);
+    pasteBox.append(summary,area,pasteImport);
+    view.append(input,button('Import 21 new designs',()=>input.click(),true),pasteBox);
    }
   }
   const grid=make('div','cover-gallery');
