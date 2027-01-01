@@ -862,7 +862,7 @@ header{position:relative}.hq-home-link{position:absolute;left:12px;top:50%;trans
 <div class="assistant"><h2>Google Calendar appointments</h2><p id="calendar-period"></p><div id="calendar-results" class="record-list"></div><h3>Potential clashes and duplicates</h3><p id="calendar-conflicts">Connect Google Calendar first.</p><p>Only Google Calendar is checked here. Free time cannot be confirmed without checking Apple Calendar too.</p><button id="calendar-copy" class="nav-back" disabled>Copy schedule for ChatGPT</button><p id="calendar-copy-status" role="status"></p><textarea id="calendar-copy-fallback" rows="5" hidden readonly style="width:100%"></textarea></div>
 <div class="assistant"><h2>Apple Calendar</h2><p>On your iPhone, open the Calendar app to view your Apple calendars. On a tablet or computer you can also open iCloud Calendar. Apple appointments are not loaded into this website.</p><p><a class="nav-back" href="https://www.icloud.com/calendar/" target="_blank" rel="noopener noreferrer">Open iCloud Calendar ↗</a></p><p>Use your existing Chief of Staff chat to review both calendars if connected, check free time, travel and preparation, or request changes for your approval.</p></div>
 </div></section>
-</div><footer id="site-version" style="text-align:center;color:#625373;font-size:12px;margin:24px 0 8px">Site version: 1 January 2027 · Password setup for existing notebooks</footer></main><script>
+</div><footer id="site-version" style="text-align:center;color:#625373;font-size:12px;margin:24px 0 8px">Site version: 1 January 2027 · Four-digit notebook PINs</footer></main><script>
 const icons={goToThings:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/><path d="m8.5 11.5 2.5 2.5 4.5-4.5"/>',notebooks:'<rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M3 7h4M3 12h4M3 17h4M12 8h5M12 12h5"/>',readingLook:'<path d="M3 5c3-1 6 0 9 2 3-2 6-3 9-2v13c-3-1-6 0-9 2-3-2-6-3-9-2Z M12 7v13"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="m21 20 2 2"/>',recipes:'<path d="M4 2v7a3 3 0 0 0 6 0V2M7 2v20M20 2c-4 3-6 6-6 11h6M20 2v20"/>',reading:'<path d="M12 7c-3-3-6-4-10-3v15c4-1 7 0 10 3 3-3 6-4 10-3V4c-4-1-7 0-10 3Z M12 7v15"/>',readingGoals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',readingPurchases:'<path d="M4 7h16l1 14H3L4 7Z M8 8V5a4 4 0 0 1 8 0v3"/>',tvTracker:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 22h8M12 19v3M8 2l4 3 4-3"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M8 14h2M14 14h2M8 17h2"/>',navigation:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',email:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 5 10 8L22 5"/>',reminders:'<path d="m3 6 2 2 4-4M12 6h9M3 13l2 2 4-4M12 13h9M12 20h9"/>',call:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.6 3a2 2 0 0 1-.6 2l-1.3 1.3a16 16 0 0 0 6.2 6.2l1.3-1.3a2 2 0 0 1 1.7-.6l3 .6a2 2 0 0 1 1.7 2Z"/>',messages:'<path d="M21 3H3v15h4v4l5-4h9Z M7 8h10M7 12h7"/>',banking:'<rect x="2" y="5" width="20" height="15" rx="2"/><path d="M22 10h-7v5h7M17 12.5h.1"/>',paperwork:'<path d="M6 2h8l5 5v15H6Z M14 2v6h5M9 12h7M9 16h7"/>',notes:'<path d="M3 3h18v12l-6 6H3Z M15 21v-6h6M7 8h10M7 12h7"/>',baba:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',assistant:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/>'};
 const staff=[['Navigation Staff','navigation','#3485ED'],['Email Staff','email','#3485ED'],['Calendar Staff','calendar','#3485ED'],['Reminders Staff','reminders','#E39B35'],['Call Staff','call','#299B65'],['Messages Staff','messages','#299B65'],['Banking Staff','banking','#9673C9'],['Paperwork Staff','paperwork','#777777'],['Notes Staff','notes','#D5A126'],['Reading Staff','reading','#9673C9']];const extra=[['Things to Take','take','#299B65'],['My Personal Reference File','profile','#7952B3'],['My Places','places','#3485ED'],['Useful Calculators','calculators','#299B65'],['Countdowns & Time Since','countdowns','#DC5274'],['Personal Routines','personalRoutines','#9673C9'],['Weekly Planning','weeklyPlanning','#9673C9'],['TV Tracker','tvTracker','#9673C9'],['Recipes','recipes','#7952B3'],['Notebooks','notebooks','#7952B3'],['My Go-To Things','goToThings','#7952B3'],['For Others','forOthers','#3485ED'],['Spare Staff','spareStaff','#7952B3']];function svg(name){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[({profile:'baba',places:'navigation',calculators:'banking',countdowns:'calendar',danielHub:'notes',take:'notes',forOthers:'messages',shirleyTeam:'messages',dadTeam:'messages',spareStaff:'notes',personalRoutines:'reminders',weeklyPlanning:'calendar'})[name]||name]+'</svg>'}const staffShortcutButtons=new Map();function render(items,id){for(const [name,key,colour] of items){const b=document.createElement('button');b.type='button';b.className='department';const icon=document.createElement('span');icon.className='icon';icon.style.color=colour;icon.innerHTML=svg(key);const label=document.createElement('span');label.textContent=name;b.append(icon,label);b.addEventListener('click',()=>key==='navigation'?showNavigation():['profile','places','calculators','countdowns'].includes(key)?document.dispatchEvent(new CustomEvent('open-new',{detail:key})):key==='personalRoutines'?document.dispatchEvent(new Event('open-personal-routines')):key==='weeklyPlanning'?document.dispatchEvent(new Event('open-weekly-planning')):key==='tvTracker'?document.dispatchEvent(new Event('open-tv-tracker')):key==='reading'?document.dispatchEvent(new Event('open-reading-staff')):key==='recipes'?document.dispatchEvent(new Event('open-recipes')):key==='notebooks'?document.dispatchEvent(new Event('open-notebooks')):key==='goToThings'?document.dispatchEvent(new Event('open-go-to-things')):key==='forOthers'?document.dispatchEvent(new Event('open-others')):['shirleyTeam','dadTeam','spareStaff'].includes(key)?document.dispatchEvent(new CustomEvent('open-flex',{detail:key})):key==='take'?document.dispatchEvent(new Event('open-take')):key==='danielHub'?document.dispatchEvent(new Event('open-daniel-hub')):key==='baba'?document.dispatchEvent(new Event('open-baba')):key==='messages'?document.dispatchEvent(new Event('open-messages')):key==='email'?document.dispatchEvent(new Event('open-email')):key==='banking'?document.dispatchEvent(new Event('open-banking')):key==='calendar'?document.dispatchEvent(new Event('open-calendar')):key==='reminders'?document.dispatchEvent(new Event('open-reminders')):['call','notes','paperwork'].includes(key)?document.dispatchEvent(new CustomEvent('open-records',{detail:key})):alert(name+' will be connected during setup.'));document.getElementById(id).append(b);if(id==='staff'||id==='extra')staffShortcutButtons.set(key,b)}}render(staff,'staff');render([...extra.filter(item=>item[1]!=='spareStaff'),...extra.filter(item=>item[1]==='spareStaff')],'extra');render([["Shirley's Team",'shirleyTeam','#3485ED'],["Dad's Team",'dadTeam','#3485ED']],'others-teams');document.getElementById('assistant-icon').innerHTML=svg('assistant');
 
@@ -2546,24 +2546,29 @@ try {
 
  }
  function collectionView(){collectionPicker('Cover collection',home,id=>{stopStationeryObserver();view.replaceChildren();heading(isUploadedDesign(id)?designName(covers.find(c=>c.id===id),'Cover'):'Cover '+id,[button('‹ All covers',collectionView)]);const frame=make('div','page-frame');frame.append(artCover('',id));view.append(frame)},{showArtworkUpdate:true})}
+ const validNotebookPin=value=>typeof value==='string'&&/^[0-9]{4}$/.test(value);
+ function configureNotebookPinInput(input,autocomplete='new-password'){
+  input.type='password';input.inputMode='numeric';input.pattern='[0-9]{4}';input.maxLength=4;input.autocomplete=autocomplete;
+  return input;
+ }
  function createNotebook(s){collectionPicker('Choose a notebook cover',()=>openSection(s.id),id=>nameNotebook(s,id),{defaultCover:true})}
  function nameNotebook(s,coverId){
   if(!active()||busy)return;stopStationeryObserver();view.replaceChildren();
   heading('Name your notebook',[button('‹ Choose another cover',()=>createNotebook(s)),button('Cancel',()=>openSection(s.id))]);
   const details=make('div','template-details'),label=make('label','','Notebook name'),input=make('input');input.id='snb-new-notebook-name';input.type='text';input.maxLength=180;input.placeholder='Enter notebook name';label.htmlFor=input.id;details.append(label,input);
   const frame=make('div','preview-cover');function refresh(){frame.replaceChildren(coverImage(input.value.trim()||'Your notebook',coverId))}input.oninput=refresh;refresh();
-  const passwordLabel=make('label','','Password protect this notebook'),protect=make('input');protect.type='checkbox';protect.style.cssText='width:18px;min-height:18px;height:18px;margin:0;padding:0';passwordLabel.prepend(protect);passwordLabel.style.cssText='display:flex;align-items:center;gap:10px';
+  const passwordLabel=make('label','','PIN protect this notebook'),protect=make('input');protect.type='checkbox';protect.style.cssText='width:18px;min-height:18px;height:18px;margin:0;padding:0';passwordLabel.prepend(protect);passwordLabel.style.cssText='display:flex;align-items:center;gap:10px';
   const fields=make('div','template-details');fields.hidden=true;
-  const pl=make('label','','Choose a password'),password=make('input');password.type='password';password.autocomplete='new-password';password.maxLength=200;pl.append(password);
-  const cl=make('label','','Confirm password'),confirmation=make('input');confirmation.type='password';confirmation.autocomplete='new-password';confirmation.maxLength=200;cl.append(confirmation);
-  fields.append(pl,cl,make('div','muted','Use at least 8 characters. Your notebook contents are encrypted. Keep your password safe: it cannot be recovered. The notebook name and cover remain visible.'));
+  const pl=make('label','','Choose a 4-digit PIN'),password=configureNotebookPinInput(make('input'));pl.append(password);
+  const cl=make('label','','Confirm PIN'),confirmation=configureNotebookPinInput(make('input'));cl.append(confirmation);
+  fields.append(pl,cl,make('div','muted','Enter four digits. A PIN is easier to guess than a longer password. Keep your PIN safe: it cannot be recovered. Your notebook name and cover remain visible.'));
   protect.onchange=()=>{fields.hidden=!protect.checked;if(!protect.checked){password.value='';confirmation.value=''}};
   const create=button('Create notebook',async()=>{
    const name=input.value.trim(),locked=protect.checked;if(!nameOK(name)){noteStatus('Enter a name for your notebook.');input.focus();return}
-   if(locked&&(password.value.length<8||password.value!==confirmation.value)){noteStatus('Enter a password of at least 8 characters and make sure both passwords match.');password.focus();return}
+   if(locked&&(!validNotebookPin(password.value)||password.value!==confirmation.value)){noteStatus('Enter a four-digit PIN and make sure both PINs match.');password.focus();return}
    const id=newId(),g=epoch;let context=null;
    if(locked){controls(true);noteStatus('Preparing password protection…');try{context=await deriveNotebookKey(password.value,crypto.getRandomValues(new Uint8Array(16)),id)}catch{if(active(g)){controls(false);noteStatus('Password protection is unavailable on this device. Please try again.')}return}if(!active(g))return;controls(false)}
-   return libraryWrite(async(d,tx)=>{const ref=bookRef(id),snap=await tx.get(ref);if(snap.exists())throw Error('Notebook storage conflict.');const parent=d.sections.find(x=>x.id===s.id);if(!parent)throw Error('changed on another device');parent.books.push({id,name,coverId,...(locked?{protected:true}:{})});const encoded=await encodeBook({id,rev:1,pages:[],templates:[]},context,true);if(!active(g))throw Error('Notebooks closed.');tx.set(ref,encoded)},()=>{password.value='';confirmation.value='';section=library.sections.find(x=>x.id===s.id);openSelectedBook(section.books.find(x=>x.id===id),false,context)})
+   return libraryWrite(async(d,tx)=>{const ref=bookRef(id),snap=await tx.get(ref);if(snap.exists())throw Error('Notebook storage conflict.');const parent=d.sections.find(x=>x.id===s.id);if(!parent)throw Error('changed on another device');parent.books.push({id,name,coverId,...(locked?{protected:true,pin4:true}:{})});const encoded=await encodeBook({id,rev:1,pages:[],templates:[]},context,true);if(!active(g))throw Error('Notebooks closed.');tx.set(ref,encoded)},()=>{password.value='';confirmation.value='';section=library.sections.find(x=>x.id===s.id);openSelectedBook(section.books.find(x=>x.id===id),false,context)})
   },true);
   details.append(passwordLabel,fields,create);view.append(details,frame);input.focus();input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();create.click()}};
 
@@ -2599,7 +2604,7 @@ try {
   if(d.archived===undefined)d.archived=[];
   if(!Array.isArray(d.archived))throw Error('Saved notebook archive could not be read.');
   const seen=new Set();
-  const checkBook=b=>{if(!b||!idOK(b.id)||seen.has(b.id)||!nameOK(b.name)||(b.coverId!==undefined&&!coverIdOK(b.coverId))||(b.protected!==undefined&&typeof b.protected!=='boolean')||(b.passwordRequired!==undefined&&typeof b.passwordRequired!=='boolean'))throw Error('Saved notebook could not be read.');seen.add(b.id)};
+  const checkBook=b=>{if(!b||!idOK(b.id)||seen.has(b.id)||!nameOK(b.name)||(b.coverId!==undefined&&!coverIdOK(b.coverId))||(b.protected!==undefined&&typeof b.protected!=='boolean')||(b.passwordRequired!==undefined&&typeof b.passwordRequired!=='boolean')||(b.pin4!==undefined&&typeof b.pin4!=='boolean')||(b.pin4&&!b.protected))throw Error('Saved notebook could not be read.');seen.add(b.id)};
   for(const s of d.sections){if(!idOK(s.id)||seen.has(s.id)||!nameOK(s.name)||!Array.isArray(s.books))throw Error('Saved notebook section could not be read.');seen.add(s.id);s.books.forEach(checkBook)}
   d.archived.forEach(checkBook);
   if(d.passwordSetupBatch===undefined){
@@ -2662,8 +2667,17 @@ try {
   data.rev++;validateBook(data,id);
   const encoded=await encodeBook(data,context);
   tx.set(ref,encoded,{merge:true});
-  meta.protected=true;delete meta.passwordRequired;
+  meta.protected=true;meta.pin4=true;delete meta.passwordRequired;
   return data;
+ }
+ async function rotateExistingNotebookPin(d,tx,id,archived,oldContext,newContext,expectedRev){
+  const meta=archived?d.archived.find(b=>b.id===id):d.sections.flatMap(s=>s.books).find(b=>b.id===id);
+  if(!meta?.protected||meta.pin4)throw Error('changed on another device');
+  const target=bookRef(id),snapshot=await tx.get(target),data=await readBook(snapshot,id,true,oldContext);
+  if(data.rev!==expectedRev)throw Error('changed on another device');
+  data.rev++;validateBook(data,id);
+  const encoded=await encodeBook(data,newContext);
+  tx.set(target,encoded,{merge:true});meta.pin4=true;return data;
  }
  function encode(data,kind,title,created=false){const body=JSON.stringify(data);if(new TextEncoder().encode(body).length>850000)throw Error('Notebook storage limit reached. Your existing pages are unchanged.');return {extraKind:kind,title,body,updatedAt:serverTimestamp(),...(created?{createdAt:serverTimestamp()}: {})}}
  function controls(on){busy=on;for(const node of root.querySelectorAll('button,input,textarea,select'))node.disabled=on;for(const field of root.querySelectorAll('[data-rich-field]'))field.contentEditable=String(!on&&!field.closest('.snb-page-readonly,.snb-not-type'));$('notebooks-back').disabled=on;pageWriting?.applyControls()}
@@ -3036,7 +3050,7 @@ function templateFull(i,backgroundId=0){templatePage=i;stopStationeryObserver();
     for(const entry of group){
      const card=make('div','all-template-book');
      card.append(make('h4','',entry.book.name));
-     if(entry.locked)card.append(make('div','muted',passwordSetupNeeded(entry.book)?'Password setup required. Open the notebook to set its password.':'Password-protected. Open the notebook to view its templates.'));
+     if(entry.locked)card.append(make('div','muted',passwordSetupNeeded(entry.book)?'PIN setup required. Open the notebook to set its PIN.':'Password-protected. Open the notebook to view its templates.'));
      if(entry.failed){failed++;card.append(make('div','muted','Templates could not be loaded for this notebook. Use Refresh to try again.'))}
      for(const t of entry.templates){
       count++;
@@ -3422,7 +3436,7 @@ function stationeryNeedsDesign(id){return id>=1&&id<=130||id===140||id>=173&&id<
  function openSection(id){
   if(!active()||busy||!ready||!leaveDraft())return;bookKey=null;bookArchived=false;section=library.sections.find(s=>s.id===id);book=null;bookData=null;draft=null;templateDraft=null;page=-1;if(!section){home();return}
   const s=section;stopStationeryObserver();view.replaceChildren();heading(s.name,[button('‹ All sections',home),button('+ Create notebook',()=>createNotebook(s),true)]);
-  const g=make('div','grid');s.books.forEach(b=>g.append(itemTile(b.name,coverImage(b.name,b.coverId),()=>openBook(b.id),passwordSetupNeeded(b)?'Set password':b.protected?'Password protected':'',[
+  const g=make('div','grid');s.books.forEach(b=>g.append(itemTile(b.name,coverImage(b.name,b.coverId),()=>openBook(b.id),passwordSetupNeeded(b)?'Set PIN':b.protected?(b.pin4?'PIN protected':'Password protected'):'',[
     button('Edit',()=>ask('Rename notebook',b.name,'',name=>libraryWrite(d=>{d.sections.find(x=>x.id===s.id).books.find(x=>x.id===b.id).name=name},()=>openSection(s.id)))),
     button('Change cover',()=>changeNotebookCover(s,b)),
     button('Archive',()=>ask('Archive “'+b.name+'”?',null,'This notebook will move to Archive and all its pages will become read-only.',()=>libraryWrite(d=>{const parent=d.sections.find(x=>x.id===s.id),meta=parent?.books.find(x=>x.id===b.id);if(!meta)throw Error('changed on another device');parent.books=parent.books.filter(x=>x.id!==b.id);d.archived.push({...meta,sectionName:parent.name})},()=>openSection(s.id)),'Archive')),
@@ -3434,7 +3448,7 @@ function stationeryNeedsDesign(id){return id>=1&&id<=130||id===140||id>=173&&id<
   bookKey=null;bookArchived=false;section=null;book=null;bookData=null;draft=null;templateDraft=null;page=-1;pageEditing=false;
   stopStationeryObserver();view.replaceChildren();heading('Archive',[button('‹ Notebooks',home)]);
   const grid=make('div','grid');
-  library.archived.forEach(b=>grid.append(itemTile(b.name,coverImage(b.name,b.coverId),()=>openSelectedBook(b,true),passwordSetupNeeded(b)?'Read-only · Set password':b.protected?'Read-only · Password protected':'Read-only')));
+  library.archived.forEach(b=>grid.append(itemTile(b.name,coverImage(b.name,b.coverId),()=>openSelectedBook(b,true),passwordSetupNeeded(b)?'Read-only · Set PIN':b.protected?(b.pin4?'Read-only · PIN protected':'Read-only · Password protected'):'Read-only')));
   if(library.archived.length)view.append(grid);else view.append(make('div','empty','No archived notebooks yet.'));
  }
  function backFromBook(){return bookArchived?showArchive():openSection(section.id)}
@@ -3447,18 +3461,18 @@ function stationeryNeedsDesign(id){return id>=1&&id<=130||id===140||id>=173&&id<
   const g=epoch,id=meta.id;
   function lockedScreen(){
    stopStationeryObserver();view.replaceChildren();heading(meta.name,[button('‹ Back',backFromBook)]);
-   const fields=make('div','template-details'),label=make('label','','Notebook password'),input=make('input');input.type='password';input.autocomplete='current-password';input.maxLength=200;label.append(input);
-   const unlock=button('Unlock notebook',async()=>{if(!input.value)return;const password=input.value;input.value='';controls(true);noteStatus('Unlocking…');
+   const fields=make('div','template-details'),label=make('label','',meta.pin4?'Notebook PIN':'Notebook password'),input=make('input');if(meta.pin4)configureNotebookPinInput(input,'current-password');else{input.type='password';input.autocomplete='current-password';input.maxLength=200;}label.append(input);
+   const unlock=button('Unlock notebook',async()=>{if(!input.value)return;if(meta.pin4&&!validNotebookPin(input.value)){noteStatus('Enter your four-digit PIN.');return}const password=input.value;input.value='';controls(true);noteStatus('Unlocking…');
     try{const snap=await getDocFromServer(bookRef(id));if(!active(g))return;const envelope=bookEnvelope(snap,id,true),key=await deriveNotebookKey(password,from64(envelope.salt),id),data=await readBook(snap,id,true,key);if(!active(g))return;bookKey=key;bookData=data;controls(false);showBook(-1,true);noteStatus('')}
-    catch{if(active(g)){controls(false);noteStatus('Could not unlock. Check your password and try again.');input.focus()}}},true);
-   fields.append(make('div','muted','Enter the password to open this notebook.'),label,unlock);view.append(fields);input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();unlock.click()}};input.focus();
+    catch{if(active(g)){controls(false);noteStatus(meta.pin4?'Could not unlock. Check your PIN and try again.':'Could not unlock. Check your password and try again.');input.focus()}}},true);
+   fields.append(make('div','muted',meta.pin4?'Enter your four-digit PIN to open this notebook.':'Enter the password to open this notebook.'),label,unlock);view.append(fields);input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();unlock.click()}};input.focus();
   }
   function setupScreen(){
    stopStationeryObserver();view.replaceChildren();heading(meta.name,[button('‹ Back',backFromBook)]);
-   const fields=make('div','template-details'),pl=make('label','','Choose a password'),password=make('input');password.type='password';password.autocomplete='new-password';password.maxLength=200;pl.append(password);
-   const cl=make('label','','Confirm password'),confirmation=make('input');confirmation.type='password';confirmation.autocomplete='new-password';confirmation.maxLength=200;cl.append(confirmation);
-   const save=button('Set password and open',async()=>{
-    if(password.value.length<8||password.value!==confirmation.value){noteStatus('Choose a password of at least 8 characters and make sure both passwords match.');password.focus();return}
+   const fields=make('div','template-details'),pl=make('label','','Choose a 4-digit PIN'),password=configureNotebookPinInput(make('input'));pl.append(password);
+   const cl=make('label','','Confirm PIN'),confirmation=configureNotebookPinInput(make('input'));cl.append(confirmation);
+   const save=button('Set PIN and open',async()=>{
+    if(!validNotebookPin(password.value)||password.value!==confirmation.value){noteStatus('Choose a four-digit PIN and make sure both PINs match.');password.focus();return}
     const secret=password.value;password.value='';confirmation.value='';controls(true);noteStatus('Preparing password protection…');
     let key;
     try{key=await deriveNotebookKey(secret,crypto.getRandomValues(new Uint8Array(16)),id)}
@@ -3476,13 +3490,38 @@ function stationeryNeedsDesign(id){return id>=1&&id<=130||id===140||id>=173&&id<
      section=parent;book=updatedMeta;bookArchived=archived;bookKey=key;bookData=updatedData;showBook(-1,true);
     });
    },true);
-   fields.append(make('div','muted','Set a password to protect this existing notebook. Your current pages and templates will be preserved. Keep your password safe — it cannot be recovered. The notebook name and cover will remain visible.'),pl,cl,save);view.append(fields);confirmation.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();save.click()}};password.focus();
+   fields.append(make('div','muted','Set a four-digit PIN for this existing notebook. Your current pages and templates will be preserved. A PIN is easier to guess than a longer password. Keep your PIN safe — it cannot be recovered. The notebook name and cover will remain visible.'),pl,cl,save);view.append(fields);confirmation.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();save.click()}};password.focus();
   }
   if(passwordSetupNeeded(meta)){setupScreen();noteStatus('');return}
   if(meta.protected&&!context){lockedScreen();noteStatus('');return}
   stopStationeryObserver();view.replaceChildren(make('h2','',meta.name));controls(true);noteStatus('Loading notebook…');
   try{const snap=await getDocFromServer(bookRef(id));if(!active(g))return;const data=await readBook(snap,id,!!meta.protected,context);if(!active(g))return;bookKey=context;bookData=data;controls(false);showBook(-1,true);noteStatus('')}
   catch(err){if(active(g)){controls(false);stopStationeryObserver();view.replaceChildren(make('h2','',meta.name),button('‹ Back',backFromBook),button('Retry',()=>openSelectedBook(meta,archived),true));noteStatus(fail(err))}}
+ }
+ function showChangeNotebookPin(){
+  if(!active()||busy||!book?.protected||book.pin4||!bookKey||!bookData||!leaveDraft())return;
+  const g=epoch,id=book.id,archived=bookArchived,oldKey=bookKey,rev=bookData.rev;
+  stopStationeryObserver();view.replaceChildren();heading('Change to a 4-digit PIN',[button('‹ Back',()=>showBook(-1,true))]);
+  const fields=make('div','template-details'),pl=make('label','','Choose a 4-digit PIN'),pin=configureNotebookPinInput(make('input'));pl.append(pin);
+  const cl=make('label','','Confirm PIN'),confirmation=configureNotebookPinInput(make('input'));cl.append(confirmation);
+  const save=button('Save PIN',async()=>{
+   if(!validNotebookPin(pin.value)||pin.value!==confirmation.value){noteStatus('Enter a four-digit PIN and make sure both PINs match.');pin.focus();return}
+   const secret=pin.value;pin.value='';confirmation.value='';controls(true);noteStatus('Preparing PIN protection…');
+   let key;try{key=await deriveNotebookKey(secret,crypto.getRandomValues(new Uint8Array(16)),id)}
+   catch{if(active(g)){controls(false);noteStatus('Could not prepare the new PIN. Your existing password is unchanged.')}return}
+   if(!active(g))return;controls(false);
+   let updated;
+   await libraryWrite(async(d,tx)=>{
+    if(!active(g))throw Error('Notebooks closed.');
+    updated=await rotateExistingNotebookPin(d,tx,id,archived,oldKey,key,rev);
+    if(!active(g))throw Error('Notebooks closed.');
+   },()=>{
+    const parent=archived?null:library.sections.find(s=>s.books.some(b=>b.id===id));
+    section=parent;book=archived?library.archived.find(b=>b.id===id):parent?.books.find(b=>b.id===id);
+    bookKey=key;bookData=updated;showBook(-1,true);
+   });
+  },true);
+  fields.append(make('div','muted','Your existing password will be replaced only after the new PIN is saved. All notebook contents will remain unchanged. A four-digit PIN is easier to guess than a longer password.'),pl,cl,save);view.append(fields);confirmation.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();save.click()}};pin.focus();noteStatus('');
  }
  // Page order and bookmarks use stable page IDs so moving pages never loses bookmarks.
  function pageName(p){return p.title||types[p.type][0]}
@@ -3565,7 +3604,7 @@ function stationeryNeedsDesign(id){return id>=1&&id<=130||id===140||id>=173&&id<
   if(!active()||busy||!book||!bookData||(!force&&!leaveDraft()))return;page=i;pageEditing=!bookArchived&&i>=0&&edit;templateDraft=null;draft=i<0?null:clone(bookData.pages[i]);renderBookPage(i);
  }
  function renderBookPage(i){
-  if(!active()||busy||!book||!bookData)return;stopStationeryObserver();view.replaceChildren();heading(book.name,[button('‹ '+(bookArchived?'Archive':section.name),backFromBook),button('Bookmarks',showBookmarks),...(!bookArchived?[button('Organise pages',showOrganise),button('Page templates',()=>showBookTemplates()),button('+ Add page',addPage,true)]:[])]);if(bookArchived)view.append(make('div','muted','Archived · Read-only'));
+  if(!active()||busy||!book||!bookData)return;stopStationeryObserver();view.replaceChildren();heading(book.name,[button('‹ '+(bookArchived?'Archive':section.name),backFromBook),button('Bookmarks',showBookmarks),...(i===-1&&book.protected&&!book.pin4&&bookKey?[button('Change to 4-digit PIN',showChangeNotebookPin)]:[]),...(!bookArchived?[button('Organise pages',showOrganise),button('Page templates',()=>showBookTemplates()),button('+ Add page',addPage,true)]:[])]);if(bookArchived)view.append(make('div','muted','Archived · Read-only'));
   const nav=make('div','toolbar'),buttons=make('div','navbuttons');if(i>=0)buttons.append(button('‹ Previous',()=>showBook(i-1)));buttons.append(make('span','page-label',i===-1?'Cover · '+bookData.pages.length+' pages':'Page '+(i+1)+' of '+bookData.pages.length));
   if(i<bookData.pages.length-1)buttons.append(button('Next ›',()=>showBook(i+1)));nav.append(buttons);
   if(i>=0&&!bookArchived){
